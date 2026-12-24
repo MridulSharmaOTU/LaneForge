@@ -5,7 +5,10 @@
             "name": "Blazing Scorcher",
             "type": "Unit",
             "domain": "Fury",
-            "attributes": ["Noxus", "Dragon"],
+            "attributes": [
+                "Noxus",
+                "Dragon"
+            ],
             "energy_cost": 5,
             "power": 0,
             "might": 5,
@@ -15,7 +18,10 @@
             "name": "Brazen Buccaneer",
             "type": "Unit",
             "domain": "Fury",
-            "attributes": ["Bilgewater", "Pirate"],
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
             "energy_cost": 6,
             "power": 0,
             "might": 5,
@@ -25,7 +31,9 @@
             "name": "Chemtech Enforcer",
             "type": "Unit",
             "domain": "Fury",
-            "attributes": ["Zaun"],
+            "attributes": [
+                "Zaun"
+            ],
             "energy_cost": 2,
             "power": 0,
             "might": 2,
@@ -39,7 +47,7 @@
             "energy_cost": 1,
             "power": 0,
             "might": 0,
-            "rules_text": "Give a unit [ASSAULT 3] this turn."
+            "rules_text": "[ACTION]. Give a unit [ASSAULT 3] this turn."
         },
         {
             "name": "Disintegrate",
@@ -55,11 +63,23 @@
             "name": "Flame Chompers",
             "type": "Unit",
             "domain": "Fury",
-            "attributes": ["Zaun"],
+            "attributes": [
+                "Zaun"
+            ],
             "energy_cost": 3,
             "power": 0,
             "might": 3,
-            "rules_text": "When you discard me, you may pay [Fury] to play me."
+            "rules_text": "When you discard me, you may pay [FURY] to play me."
+        },
+        {
+            "name": "Fury Rune",
+            "type": "Rune",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
         },
         {
             "name": "Get Excited!",
@@ -70,6 +90,3328 @@
             "power": 1,
             "might": 0,
             "rules_text": "[ACTION]. Discard 1. Deal its Energy cost as damage to a unit at a battlefield."
+        },
+        {
+            "name": "Hextech Ray",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 3 damage to a unit at a battlefield."
+        },
+        {
+            "name": "Legion Rearguard",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[ACCELERATE]."
+        },
+        {
+            "name": "Magma Wurm",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 8,
+            "power": 1,
+            "might": 8,
+            "rules_text": "Other friendly units enter ready."
+        },
+        {
+            "name": "Noxus Hopeful",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "[LEGION] I cost [2] less."
+        },
+        {
+            "name": "Pouty Poro",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Poro"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[DEFLECT]."
+        },
+        {
+            "name": "Sky Splitter",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 8,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. This spell's Energy cost is reduced by the highest Might among units you control. Deal 5 to a unit at a battlefield."
+        },
+        {
+            "name": "Captain Farron",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 5,
+            "rules_text": "Other friendly units here have [ASSAULT 1]."
+        },
+        {
+            "name": "Dangerous Duo",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Bandle City",
+                "Mech"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "[LEGION] – When you play me, give a unit +2 [MIGHT] this turn."
+        },
+        {
+            "name": "Iron Ballista",
+            "type": "Gear",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "This enters exhausted. [EXHAUST]: Deal 2 to a unit at a battlefield."
+        },
+        {
+            "name": "Noxus Saboteur",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "Your opponents' [HIDDEN] cards can't be revealed here."
+        },
+        {
+            "name": "Raging Soul",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "If you've discarded a card this turn, I have [ASSAULT] and [GANKING]."
+        },
+        {
+            "name": "Scrapyard Champion",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Bandle City",
+                "Mech"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[LEGION] When you play me, discard 2, then draw 2."
+        },
+        {
+            "name": "Sun Disc",
+            "type": "Gear",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [LEGION] – The next unit you play this turn enters ready."
+        },
+        {
+            "name": "Thermo Beam",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. Kill all gear."
+        },
+        {
+            "name": "Unlicensed Armory",
+            "type": "Gear",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Discard 1, [EXHAUST]: Choose a friendly unit. The next time it would die this turn, you may pay [FURY] to heal it, exhaust it, and recall it instead."
+        },
+        {
+            "name": "Void Seeker",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 4 to a unit at a battlefield. Draw 1."
+        },
+        {
+            "name": "Blind Fury",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. Each opponent reveals the top card of their Main Deck. Choose one and banish it, then play it, ignoring its cost. Then recycle the rest."
+        },
+        {
+            "name": "Brynhir Thundersong",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 5,
+            "rules_text": "When you play me, opponents can't play cards this turn."
+        },
+        {
+            "name": "Darius, Trifarian",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Darius",
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "When you play your second card in a turn, give me +2 [MIGHT] this turn and ready me."
+        },
+        {
+            "name": "Draven, Showboat",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Draven",
+                "Noxus"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 3,
+            "rules_text": "My might is increased by your points."
+        },
+        {
+            "name": "Falling Star",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Deal 3 to a unit. Deal 3 to a unit."
+        },
+        {
+            "name": "Jinx, Demolitionist",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Jinx",
+                "Zaun"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[ACCELERATE] [ASSAULT 2] When you play me, discard 2."
+        },
+        {
+            "name": "Raging Firebrand",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Mount Targon",
+                "Dragon"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When you play me, the next spell you play this turn costs [5] less."
+        },
+        {
+            "name": "Ravenborn Tome",
+            "type": "Gear",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: The next spell you play this turn deals 1 Bonus Damage."
+        },
+        {
+            "name": "Shakedown",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Choose an enemy unit. Deal 6 to it unless its controller has you draw 2."
+        },
+        {
+            "name": "Tryndamere, Barbarian",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Tryndamere",
+                "Freljord"
+            ],
+            "energy_cost": 7,
+            "power": 2,
+            "might": 8,
+            "rules_text": "When I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you score 1 Point."
+        },
+        {
+            "name": "Vayne, Hunter",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Vayne",
+                "Demacia"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 2,
+            "rules_text": "[ASSAULT 3] If an opponent controls a battlefield, I enter ready. When I conquer, you may pay [1] to return me to my owner's hand."
+        },
+        {
+            "name": "Vi, Destructive",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Vi",
+                "Piltover"
+            ],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 3,
+            "rules_text": "[GANKING] Recycle 1 from your trash: Give me +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Immortal Phoenix",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Spirit"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "[ASSAULT 2] When you kill a unit with a spell, you may pay [1] [FURY] to play me from your trash."
+        },
+        {
+            "name": "Kadregrin the Infernal",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Demacia",
+                "Dragon"
+            ],
+            "energy_cost": 9,
+            "power": 2,
+            "might": 9,
+            "rules_text": "When you play me, draw 1 for each of your [MIGHTY] units."
+        },
+        {
+            "name": "Kai'Sa, Survivor",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Kai'Sa",
+                "The Void"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "[ACCELERATE] When I conquer, draw 1."
+        },
+        {
+            "name": "Seal of Rage",
+            "type": "Gear",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [FURY]."
+        },
+        {
+            "name": "Volibear, Furious",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": [
+                "Volibear",
+                "Freljord"
+            ],
+            "energy_cost": 10,
+            "power": 2,
+            "might": 9,
+            "rules_text": "[DEFLECT 2] When I attack, deal 5 damage split among any number of enemy units here."
+        },
+        {
+            "name": "Calm Rune",
+            "type": "Rune",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
+        },
+        {
+            "name": "Charm",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Move an enemy unit."
+        },
+        {
+            "name": "Clockwork Keeper",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Shurima"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "You may pay [CALM] as an additional cost to play me. When you play me, if you paid the additional cost, draw 1."
+        },
+        {
+            "name": "Defy",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Counter a spell that costs no more than [4] and no more than [RUNE]."
+        },
+        {
+            "name": "En Garde",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Give a friendly unit +1 [MIGHT] this turn, then an additional +1 [MIGHT] this turn if it is the only unit you control there."
+        },
+        {
+            "name": "Find Your Center",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. If an opponent's score is within 3 points of the Victory Score, this costs [2] less. Draw 1 and channel 1 rune exhausted."
+        },
+        {
+            "name": "Meditation",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. As an additional cost to play this, you may exhaust a friendly unit. If you do, draw 2. Otherwise, draw 1."
+        },
+        {
+            "name": "Playful Phantom",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 5,
+            "rules_text": ""
+        },
+        {
+            "name": "Rune Prison",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Stun a unit."
+        },
+        {
+            "name": "Solari Shieldbearer",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 2,
+            "rules_text": "When you play me, stun a unit."
+        },
+        {
+            "name": "Stalwart Poro",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Poro"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[SHIELD 1]."
+        },
+        {
+            "name": "Stand United",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Buff a friendly unit. Buffs give an additional +1 [MIGHT] to friendly units this turn."
+        },
+        {
+            "name": "Sunlit Guardian",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Shurima"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "[SHIELD 1] [TANK]."
+        },
+        {
+            "name": "Wielder of Water",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Ionia"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 2,
+            "rules_text": "While I'm attacking or defending alone, I have +2 [MIGHT]."
+        },
+        {
+            "name": "Adaptatron",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Piltover",
+                "Mech"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When I conquer, you may kill a gear. If you do, buff me."
+        },
+        {
+            "name": "Block",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Give a unit [SHIELD 3] and [TANK] this turn."
+        },
+        {
+            "name": "Discipline",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Give a unit +2 [MIGHT] this turn. Draw 1."
+        },
+        {
+            "name": "Eclipse Herald",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Mount Targon",
+                "Bird"
+            ],
+            "energy_cost": 7,
+            "power": 1,
+            "might": 7,
+            "rules_text": "When you stun an enemy unit, ready me and give me +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Mask of Foresight",
+            "type": "Gear",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When a friendly unit attacks or defends alone, give it +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Poro Herder",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When you play me, if you control a Poro, buff me and draw 1."
+        },
+        {
+            "name": "Reinforce",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Look at the top 5 cards of your Main Deck. You may banish a unit from among them, then play it, reducing its cost by [5]. Recycle the remaining cards."
+        },
+        {
+            "name": "Spirit's Refuge",
+            "type": "Gear",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "When you play this, buff a friendly unit. Friendly buffed units have [DEFLECT] if they didn't already."
+        },
+        {
+            "name": "Wind Wall",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[REACTION]. Counter a spell."
+        },
+        {
+            "name": "Wizened Elder",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Ionia"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "While I'm buffed, I have an additional +1 [MIGHT]."
+        },
+        {
+            "name": "Ahri, Alluring",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Ahri",
+                "Ionia"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When I hold, you score 1 point."
+        },
+        {
+            "name": "Blitzcrank, Impassive",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Blitzcrank",
+                "Zaun",
+                "Mech"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[TANK] When you play me to a battlefield, you may move an enemy unit to here. When I hold, return me to my owner's hand."
+        },
+        {
+            "name": "Caitlyn, Patrolling",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Piltover",
+                "Caitlyn"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "I must be assigned combat damage last. [EXHAUST]: Deal damage equal to my Might to a unit at a battlefield. Use this ability only while I'm at a battlefield."
+        },
+        {
+            "name": "Last Stand",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Double a friendly unit's Might this turn. Give it [TEMPORARY]."
+        },
+        {
+            "name": "Mageseeker Warden",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Demacia"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "While I'm at a battlefield, opponents can only play units to their base. While I'm at a battlefield, spells and abilities can't ready enemy units and gear."
+        },
+        {
+            "name": "Party Favors",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Each other player chooses Cards or Runes. For each player that chooses Cards, you and that player each draw 1. For each player that chooses Runes, you and that player each channel 1 rune exhausted."
+        },
+        {
+            "name": "Solari Shrine",
+            "type": "Gear",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you kill a stunned enemy unit, you may exhaust this to draw 1."
+        },
+        {
+            "name": "Sona, Harmonious",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Sona",
+                "Demacia"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "At the end of your turn, if I'm at a battlefield, ready up to 4 friendly runes."
+        },
+        {
+            "name": "Taric, Protector",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Taric",
+                "Mount Targon"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[SHIELD 1] [TANK] Other friendly units here have [SHIELD]."
+        },
+        {
+            "name": "Tasty Faefolk",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Bandle City",
+                "Fae"
+            ],
+            "energy_cost": 7,
+            "power": 0,
+            "might": 6,
+            "rules_text": "[ACCELERATE] [DEATHKNELL] – Channel 2 runes exhausted and draw 1."
+        },
+        {
+            "name": "Yasuo, Remorseful",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Yasuo",
+                "Ionia"
+            ],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 6,
+            "rules_text": "When I attack, deal damage equal to my Might to an enemy unit here."
+        },
+        {
+            "name": "Zhonya's Hourglass",
+            "type": "Gear",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it."
+        },
+        {
+            "name": "Lee Sin, Ascetic",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Lee Sin",
+                "Ionia"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[SHIELD 1] [EXHAUST]: Buff me. I can have any number of buffs."
+        },
+        {
+            "name": "Leona, Zealot",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Leona",
+                "Mount Targon"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "If an opponent's score is within 3 points of the Victory Score, I enter ready. Stunned enemy units here have -8 [MIGHT], to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Mystic Reversal",
+            "type": "Spell",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 3,
+            "might": 0,
+            "rules_text": "[REACTION]. Gain control of a spell. You may make new choices for it."
+        },
+        {
+            "name": "Seal of Focus",
+            "type": "Gear",
+            "domain": "Calm",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [CALM]."
+        },
+        {
+            "name": "Whiteflame Protector",
+            "type": "Unit",
+            "domain": "Calm",
+            "attributes": [
+                "Mount Targon",
+                "Dragon"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 8,
+            "rules_text": "When you play me, give a unit +8 [MIGHT] this turn."
+        },
+        {
+            "name": "Consult the Past",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [REACTION] Draw 2."
+        },
+        {
+            "name": "Eager Apprentice",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Piltover"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "While I'm at a battlefield, the Energy costs for spells you play is reduced by [1], to a minimum of [1]."
+        },
+        {
+            "name": "Falling Comet",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 6 to a unit at a battlefield."
+        },
+        {
+            "name": "Jeweled Colossus",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 5,
+            "rules_text": "[VISION] [SHIELD 1]."
+        },
+        {
+            "name": "Lecturing Yordle",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Bandle City",
+                "Yordle"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[TANK] When you play me, draw 1."
+        },
+        {
+            "name": "Mega-Mech",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Bandle City",
+                "Mech"
+            ],
+            "energy_cost": 7,
+            "power": 0,
+            "might": 8,
+            "rules_text": ""
+        },
+        {
+            "name": "Mind Rune",
+            "type": "Rune",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
+        },
+        {
+            "name": "Orb of Regret",
+            "type": "Gear",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: Give a unit -1 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Pit Crew",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Bandle City"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When you play a gear, ready me."
+        },
+        {
+            "name": "Riptide Rex",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 6,
+            "rules_text": "When you play me, deal 6 to an enemy unit at a battlefield."
+        },
+        {
+            "name": "Smoke Screen",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Give a unit -4 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Sprite Call",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Play a ready 3 [MIGHT] Sprite unit token with [TEMPORARY]."
+        },
+        {
+            "name": "Stupefy",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Give a unit -1 [MIGHT] this turn, to a minimum of 1 [MIGHT]. Draw 1."
+        },
+        {
+            "name": "Watchful Sentry",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 1,
+            "rules_text": "[DEATHKNELL] – Draw 1."
+        },
+        {
+            "name": "Blastcone Fae",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Bandle City",
+                "Fae"
+            ],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 2,
+            "rules_text": "[HIDDEN] When you play me, give a unit -2 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Energy Conduit",
+            "type": "Gear",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [1]."
+        },
+        {
+            "name": "Garbage Grabber",
+            "type": "Gear",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Recycle 3 from your trash, [1], [EXHAUST]: Draw 1."
+        },
+        {
+            "name": "Gemcraft Seer",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "[VISION] Other friendly units have [VISION]."
+        },
+        {
+            "name": "Mushroom Pouch",
+            "type": "Gear",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "At the start of your Beginning Phase, if you control a facedown card at a battlefield, draw 1."
+        },
+        {
+            "name": "Portal Rescue",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Banish a friendly unit, then its owner plays it to their base, ignoring its cost."
+        },
+        {
+            "name": "Ravenbloom Student",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Noxus"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "When you play a spell, give me +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Retreat",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted."
+        },
+        {
+            "name": "Singularity",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Deal 6 to each of up to two units."
+        },
+        {
+            "name": "Sprite Mother",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Fae"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When you play me, play a ready 3 [MIGHT] Sprite unit token with [TEMPORARY] here."
+        },
+        {
+            "name": "Ava Achiever",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Yordle",
+                "Bandle City"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 4,
+            "rules_text": "When I attack, you may pay [MIND] to play a card with [HIDDEN] from your hand, ignoring its cost. If it’s a unit, play it here."
+        },
+        {
+            "name": "Convergent Mutation",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Choose a friendly unit. This turn, increase its Might to the Might of another friendly unit."
+        },
+        {
+            "name": "Dr. Mundo, Expert",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Dr. Mundo",
+                "Zaun"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 6,
+            "rules_text": "My Might is increased by the number of cards on your trash. At the start of your Beginning Phase, recycle 3 from your trash."
+        },
+        {
+            "name": "Ekko, Recurrent",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Ekko",
+                "Zaun"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[ACCELERATE] [DEATHKNELL] – Recycle me to ready your runes."
+        },
+        {
+            "name": "Heimerdinger, Inventor",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Heimerdinger",
+                "Piltover",
+                "Yordle"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "I have all [EXHAUST] abilities of all friendly legends, units and gear."
+        },
+        {
+            "name": "Kai'Sa, Evolutionary",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Kai'Sa",
+                "The Void"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[GANKING] When I conquer, you may play a spell from your trash with Energy cost less than your points without paying its Energy cost. Then recycle it."
+        },
+        {
+            "name": "Malzahar, Fanatic",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Malzahar",
+                "The Void"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 3,
+            "rules_text": "Kill a friendly unit or gear, [EXHAUST] : [ACTION] – [ADD] [RUNE] [RUNE]."
+        },
+        {
+            "name": "Progress Day",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Draw 4."
+        },
+        {
+            "name": "Promising Future",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Each player looks at the top 5 cards of their Main Deck, banishes one of them, then recycles the rest. Starting with the next player, each player plays those cards, ignoring Energy costs."
+        },
+        {
+            "name": "Thousand-Tailed Watcher",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Ionia"
+            ],
+            "energy_cost": 7,
+            "power": 1,
+            "might": 7,
+            "rules_text": "[ACCELERATE] When you play me, give enemy units -3 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Viktor, Innovator",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Viktor",
+                "Zaun"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When you play a card on an opponent's turn, play a 1 [MIGHT] Recruit unit token in your base."
+        },
+        {
+            "name": "Wraith of Echoes",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "The first time another friendly unit dies each turn, draw 1"
+        },
+        {
+            "name": "Ahri, Inquisitive",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Ahri",
+                "Ionia"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When I attack or defend, give an enemy unit here -2 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Seal of Insight",
+            "type": "Gear",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [MIND]."
+        },
+        {
+            "name": "Teemo, Strategist",
+            "type": "Unit",
+            "domain": "Mind",
+            "attributes": [
+                "Teemo",
+                "Bandle City",
+                "Yordle"
+            ],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 2,
+            "rules_text": "[HIDDEN] When I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with [HIDDEN] revealed this way, then recycle the revealed cards."
+        },
+        {
+            "name": "Time Warp",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 10,
+            "power": 4,
+            "might": 0,
+            "rules_text": "Take a turn after this one. Banish this."
+        },
+        {
+            "name": "Unchecked Power",
+            "type": "Spell",
+            "domain": "Mind",
+            "attributes": [],
+            "energy_cost": 7,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Exhaust all friendly units, then deal 12 to all units at battlefields."
+        },
+        {
+            "name": "Arena Bar",
+            "type": "Gear",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: Buff an exhausted friendly unit."
+        },
+        {
+            "name": "Bilgewater Bully",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Bilgewater"
+            ],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 6,
+            "rules_text": "While I'm buffed, I have [GANKING]."
+        },
+        {
+            "name": "Body Rune",
+            "type": "Rune",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
+        },
+        {
+            "name": "Cannon Barrage",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Deal 2 to all enemy units in combat."
+        },
+        {
+            "name": "Challenge",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Choose a friendly unit and an enemy unit. They deal damage equal to their Mights to each other."
+        },
+        {
+            "name": "Confront",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Units you play this turn enter ready. Draw 1."
+        },
+        {
+            "name": "Crackshot Corsair",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When I attack, deal 1 to an enemy unit here."
+        },
+        {
+            "name": "Dune Drake",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Shurima",
+                "Dragon"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 5,
+            "rules_text": "When I attack, give me +2 [MIGHT] this turn if there is a ready enemy unit here."
+        },
+        {
+            "name": "First Mate",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When you play me, ready another unit."
+        },
+        {
+            "name": "Flurry of Blades",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Deal 1 to all units at battlefields."
+        },
+        {
+            "name": "Mobilize",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Channel 1 rune exhausted. If you can't, draw 1."
+        },
+        {
+            "name": "Pakaa Cub",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Ixtal",
+                "Cat"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "[HIDDEN]."
+        },
+        {
+            "name": "Pit Rookie",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Bilgewater"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "When you play me, buff another friendly unit."
+        },
+        {
+            "name": "Stormclaw Ursine",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 7,
+            "power": 0,
+            "might": 6,
+            "rules_text": "[TANK] When you play me, channel 1 rune exhausted."
+        },
+        {
+            "name": "Catalyst of Aeons",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Channel 2 runes exhausted. If you couldn't channel 2 runes this way, draw 1."
+        },
+        {
+            "name": "Cithria of Cloudfield",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 1,
+            "rules_text": "When you play another unit, buff me."
+        },
+        {
+            "name": "Herald of Scales",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 3,
+            "rules_text": "Your Dragons' Energy costs are reduced by [2], to a minimum of [1]."
+        },
+        {
+            "name": "Kinkou Monk",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Ionia"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When you play me, buff up to two other friendly units."
+        },
+        {
+            "name": "Mountain Drake",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Dragon"
+            ],
+            "energy_cost": 9,
+            "power": 0,
+            "might": 10,
+            "rules_text": ""
+        },
+        {
+            "name": "Pirate's Haven",
+            "type": "Gear",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you ready a friendly unit, give it +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Spoils of War",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. If an enemy unit has died this turn, this costs [2] less. Draw 2."
+        },
+        {
+            "name": "Unyielding Spirit",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Prevent all damage that would be dealt this turn by spells and abilities."
+        },
+        {
+            "name": "Wallop",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. As you play this, you may spend a buff as an additional cost. If you do, ignore this spell's cost. Ready a unit."
+        },
+        {
+            "name": "Wildclaw Shaman",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Freljord"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When you play me, you may spend a buff to buff me and ready me."
+        },
+        {
+            "name": "Anivia, Primal",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Anivia",
+                "Freljord",
+                "Bird"
+            ],
+            "energy_cost": 7,
+            "power": 2,
+            "might": 8,
+            "rules_text": "When I attack, deal 3 to all enemy units here."
+        },
+        {
+            "name": "Carnivorous Snapvine",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Shadow Isles"
+            ],
+            "energy_cost": 5,
+            "power": 2,
+            "might": 6,
+            "rules_text": "When you play me, choose an enemy unit at a battlefield. We deal damage equal to our Mights to each other."
+        },
+        {
+            "name": "Kraken Hunter",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 3,
+            "power": 2,
+            "might": 5,
+            "rules_text": "[ACCELERATE] [ASSAULT 1] As you play me, you may spend any number of buffs as an additional cost. Reduce my cost by [BODY] for each buff you spend."
+        },
+        {
+            "name": "Lee Sin, Centered",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Lee Sin",
+                "Ionia"
+            ],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 6,
+            "rules_text": "[ACCELERATE] Other buffed friendly units at my battlefield have +2 [MIGHT]."
+        },
+        {
+            "name": "Mistfall",
+            "type": "Gear",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you buff a friendly unit, you may pay [BODY] and exhaust this to ready it."
+        },
+        {
+            "name": "Overt Operation",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. For each friendly unit, you may spend its buff to ready it. Then buff all friendly units."
+        },
+        {
+            "name": "Primal Strength",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Give a unit +7 [MIGHT] this turn."
+        },
+        {
+            "name": "Qiyana, Victorious",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Qiyana",
+                "Ixtal"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[DEFLECT] When I conquer, draw 1 or channel 1 rune exhausted."
+        },
+        {
+            "name": "Sabotage",
+            "type": "Spell",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Choose an opponent. They reveal their hand. Choose a non–unit card from it, and recycle that card."
+        },
+        {
+            "name": "Udyr, Wildman",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Udyr",
+                "Freljord"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "Spend my buff: Choose one you've not chosen turn – Deal 2 to a unit at a battlefield. Stun a unit at a battlefield Ready me. Give me [GANKING] this turn."
+        },
+        {
+            "name": "Volibear, Imposing",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Volibear",
+                "Freljord"
+            ],
+            "energy_cost": 12,
+            "power": 2,
+            "might": 10,
+            "rules_text": "[SHIELD 3] [TANK] When an opponent moves to a battlefield other than mine, draw 1."
+        },
+        {
+            "name": "Warwick, Hunter",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Warwick",
+                "Zaun",
+                "Dog"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "I enter ready. When I attack, kill all damaged enemy units here."
+        },
+        {
+            "name": "Dazzling Aurora",
+            "type": "Gear",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 9,
+            "power": 2,
+            "might": 0,
+            "rules_text": "At the end of your turn, reveal cards from the top of your Main Deck until you reveal a unit and banish it. Play it, ignoring its cost, and recycle the rest."
+        },
+        {
+            "name": "Deadbloom Predator",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Shadow Isles"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 8,
+            "rules_text": "[DEFLECT] You may play me to an occupied enemy battlefield."
+        },
+        {
+            "name": "Miss Fortune, Captain",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Miss Fortune",
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[ACCELERATE] [GANKING] The first time I move each turn, you may ready something else that's exhausted."
+        },
+        {
+            "name": "Seal of Strength",
+            "type": "Gear",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [BODY]."
+        },
+        {
+            "name": "Sett, Brawler",
+            "type": "Unit",
+            "domain": "Body",
+            "attributes": [
+                "Sett",
+                "Ionia"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When I'm played and when I conquer, buff me. Spend my buff: Give me +4 [MIGHT] this turn."
+        },
+        {
+            "name": "Cemetery Attendant",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Shadow Isles",
+                "Dog"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When you play me, return a unit from your trash to your hand."
+        },
+        {
+            "name": "Chaos Rune",
+            "type": "Rune",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
+        },
+        {
+            "name": "Ember Monk",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bandle City"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "When you play a card from [HIDDEN], give me +2 [MIGHT] this turn."
+        },
+        {
+            "name": "Fight or Flight",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Move a unit from a battlefield to its base."
+        },
+        {
+            "name": "Gust",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Return a unit at a battlefield with 3 [MIGHT] or less to its owner's hand."
+        },
+        {
+            "name": "Morbid Return",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Return a unit from your trash to your hand."
+        },
+        {
+            "name": "Mystic Poro",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Poro"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[VISION]."
+        },
+        {
+            "name": "Rebuke",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. Return a unit at a battlefield to its owner's hand."
+        },
+        {
+            "name": "Ride the Wind",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Move a friendly unit and ready it."
+        },
+        {
+            "name": "Sai Scout",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Shurima"
+            ],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 5,
+            "rules_text": "[VISION] You may play me to an open battlefield."
+        },
+        {
+            "name": "Shipyard Skulker",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": ""
+        },
+        {
+            "name": "Sneaky Deckhand",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 2,
+            "rules_text": "You may play me to an open battlefield."
+        },
+        {
+            "name": "Stealthy Pursuer",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Shurima"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When a friendly unit moves from my location, I may be moved with it."
+        },
+        {
+            "name": "Undercover Agent",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[DEATHKNELL] – Discard 2, then draw 2."
+        },
+        {
+            "name": "Acceptable Losses",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Each player kills one of their gear."
+        },
+        {
+            "name": "Fading Memories",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Give a unit at a battlefield or a gear [TEMPORARY]."
+        },
+        {
+            "name": "Pack of Wonders",
+            "type": "Gear",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: Return another friendly gear, unit, or facedown card to its owner's hand."
+        },
+        {
+            "name": "Scrapheap",
+            "type": "Gear",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When this is played, discarded, or killed, draw 1."
+        },
+        {
+            "name": "Stacked Deck",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Look at the top 3 cards of your Main Deck. Put 1 into your hand and recycle the rest."
+        },
+        {
+            "name": "The Syren",
+            "type": "Gear",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[1], [EXHAUST]: Move a friendly unit at a battlefield to its base."
+        },
+        {
+            "name": "Traveling Merchant",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bilgewater"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "When I move, discard 1, then draw 1."
+        },
+        {
+            "name": "Treasure Trove",
+            "type": "Gear",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When this leaves the board, draw 1 and channel 1 rune exhausted. [CHAOS],[EXHAUST]: Kill this."
+        },
+        {
+            "name": "Whirlwind",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Starting with the next player, each player may return a unit to its owner's hand."
+        },
+        {
+            "name": "Zaunite Bouncer",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Zaun"
+            ],
+            "energy_cost": 4,
+            "power": 2,
+            "might": 2,
+            "rules_text": "When you play me, return another unit at a battlefield to its owner's hand."
+        },
+        {
+            "name": "Kayn, Unleashed",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Kayn",
+                "Ionia"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[GANKING] If I have moved twice this turn, I don't take damage."
+        },
+        {
+            "name": "Kog'Maw, Caustic",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Kog'Maw",
+                "The Void"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 1,
+            "rules_text": "[DEATHKNELL] – Deal 4 to all units at my battlefield."
+        },
+        {
+            "name": "Maddened Marauder",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 4,
+            "rules_text": "[TANK] When you play me, move a unit from a battlefield to its base."
+        },
+        {
+            "name": "Mindsplitter",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Mount Targon",
+                "Dragon"
+            ],
+            "energy_cost": 7,
+            "power": 2,
+            "might": 7,
+            "rules_text": "When you play me, choose an opponent. They reveal their hand. Choose a card from it, and they discard that card."
+        },
+        {
+            "name": "Miss Fortune, Buccaneer",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Miss Fortune",
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "You may play me to an open battlefield. Friendly units may be played to open battlefields."
+        },
+        {
+            "name": "Nocturne, Horrifying",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Nocturne"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[GANKING] As you look at or reveal me from the top of your deck, you may banish me. If you do, you may play me for [RUNE]."
+        },
+        {
+            "name": "Rhasa the Sunderer",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 10,
+            "power": 1,
+            "might": 6,
+            "rules_text": "I cost [1] less for each card in your trash."
+        },
+        {
+            "name": "Soulgorger",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Spirit",
+                "Shadow Isles"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 5,
+            "rules_text": "When you play me, you may play a unit from your trash, ignoring its Energy cost."
+        },
+        {
+            "name": "Teemo, Scout",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Teemo",
+                "Bandle City",
+                "Yordle"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 1,
+            "rules_text": "[HIDDEN] When you play me, give me +3 [MIGHT] this turn."
+        },
+        {
+            "name": "The Harrowing",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Play a unit from your trash, ignoring its Energy cost."
+        },
+        {
+            "name": "Tideturner",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Bilgewater"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[HIDDEN] When you play me, you may choose a unit you control at another location. Move me to its location and it to my original location."
+        },
+        {
+            "name": "Twisted Fate, Gambler",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Twisted Fate",
+                "Bilgewater"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "When I attack, reveal the top rune of your rune deck, then recycle it. Do one of the following based on its domain: [FURY] – Deal 2 to an enemy unit here and 1 to all other enemy units here. [MIND] – Draw 1. [ORDER] – Stun an enemy unit."
+        },
+        {
+            "name": "Invert Timelines",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Each player discards their hand, then draws 4."
+        },
+        {
+            "name": "Jinx, Rebel",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Jinx",
+                "Zaun"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 5,
+            "rules_text": "When you discard one or more cards, ready me and give me +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Possession",
+            "type": "Spell",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 8,
+            "power": 3,
+            "might": 0,
+            "rules_text": "[ACTION]. Choose an enemy unit at a battlefield. Take control of it and recall it."
+        },
+        {
+            "name": "Seal of Discord",
+            "type": "Gear",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [CHAOS]."
+        },
+        {
+            "name": "Yasuo, Windrider",
+            "type": "Unit",
+            "domain": "Chaos",
+            "attributes": [
+                "Yasuo",
+                "Ionia"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[GANKING] The third time I move in a turn, you score 1 point."
+        },
+        {
+            "name": "Back to Back",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Give two friendly units each +2 [MIGHT] this turn."
+        },
+        {
+            "name": "Call to Glory",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. As you play this, you may spend a buff as an additional cost. If you do, ignore this spell's cost. Give a unit +3 [MIGHT] this turn."
+        },
+        {
+            "name": "Cruel Patron",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Noxus"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 6,
+            "rules_text": "As an additional cost to play me, kill a friendly unit."
+        },
+        {
+            "name": "Cull the Weak",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Each player kills one of their units."
+        },
+        {
+            "name": "Daring Poro",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Poro"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[ASSAULT 1]."
+        },
+        {
+            "name": "Faithful Manufactor",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Piltover"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 2,
+            "rules_text": "When you play me, play a 1 [MIGHT] Recruit unit token here."
+        },
+        {
+            "name": "Forge of the Future",
+            "type": "Gear",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you play this, play a 1 [MIGHT] Recruit unit token at your base. Kill this: Recycle up to 4 cards from trashes."
+        },
+        {
+            "name": "Hidden Blade",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Kill a unit at a battlefield. Its controller draws 2."
+        },
+        {
+            "name": "Order Rune",
+            "type": "Rune",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": ""
+        },
+        {
+            "name": "Petty Officer",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Bilgewater",
+                "Pirate"
+            ],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 5,
+            "rules_text": "[ASSAULT 1]."
+        },
+        {
+            "name": "Soaring Scout",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Freljord",
+                "Bird"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 1,
+            "rules_text": "[DEATHKNELL] – Channel 1 rune exhausted."
+        },
+        {
+            "name": "Trifarian Gloryseeker",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[LEGION] When you play me, buff me."
+        },
+        {
+            "name": "Vanguard Captain",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "[LEGION] – When you play me, play two 1 [MIGHT] Recruit unit token here."
+        },
+        {
+            "name": "Vanguard Sergeant",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": ""
+        },
+        {
+            "name": "Facebreaker",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Stun a friendly unit and an enemy unit at the same battlefield."
+        },
+        {
+            "name": "Imperial Decree",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 5,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. When any unit takes damage this turn, kill it."
+        },
+        {
+            "name": "Noxian Drummer",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When I move to a battlefield, play a 1 [MIGHT] Recruit unit token here."
+        },
+        {
+            "name": "Peak Guardian",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "When you play me, buff me. Then, if I am at a battlefield, buff all other friendly units there."
+        },
+        {
+            "name": "Salvage",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. You may kill up to one gear. Draw 1."
+        },
+        {
+            "name": "Solari Chief",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Mount Targon"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When you play me, choose an enemy unit. If it is stunned, kill it. Otherwise, stun it."
+        },
+        {
+            "name": "Spectral Matron",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 4,
+            "power": 2,
+            "might": 4,
+            "rules_text": "When you play me, you may play a unit costing no more than [3] and no more than [RUNE] from your trash, ignoring its cost."
+        },
+        {
+            "name": "Symbol of the Solari",
+            "type": "Gear",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "If a combat where you are the attacker ends in a tie that would recall any of your units, recall all units at that battlefield instead."
+        },
+        {
+            "name": "Vanguard Helm",
+            "type": "Gear",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When a buffed friendly unit dies, buff another friendly unit."
+        },
+        {
+            "name": "Vengeance",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Kill a unit."
+        },
+        {
+            "name": "Albus Ferros",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Piltover"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When you play me, spend any number of buffs. For each buff spent, channel 1 rune exhausted."
+        },
+        {
+            "name": "Commander Ledros",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit"
+            ],
+            "energy_cost": 6,
+            "power": 4,
+            "might": 8,
+            "rules_text": "As you play me, you may kill any number of friendly units as an additional cost. Reduce my cost by [ORDER] for each killed this way. [DEFLECT] [GANKING]."
+        },
+        {
+            "name": "Fiora, Victorious",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Fiora",
+                "Demacia"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 4,
+            "rules_text": "While I'm [MIGHTY], I have [DEFLECT], [GANKING] and [SHIELD]."
+        },
+        {
+            "name": "Grand Strategem",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 3,
+            "might": 0,
+            "rules_text": "[ACTION]. Give friendly units +5 [MIGHT] this turn."
+        },
+        {
+            "name": "Harnessed Dragon",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Demacia",
+                "Dragon"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 6,
+            "rules_text": "When you play me, kill an enemy unit."
+        },
+        {
+            "name": "Karma, Channeler",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Karma",
+                "Ionia"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[VISION] When you recycle one or more cards to your Main Deck, buff a friendly unit."
+        },
+        {
+            "name": "Karthus, Eternal",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Shadow Isles",
+                "Spirit",
+                "Karthus"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "Your [DEATHKNELL] trigger an additional time"
+        },
+        {
+            "name": "King's Edict",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Starting with the next player, each other player chooses a unit you don't control that hasn't been chosen for this spell. Kill those units."
+        },
+        {
+            "name": "Leona, Determined",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Leona",
+                "Mount Targon"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[SHIELD 1] When I attack, stun an enemy unit here."
+        },
+        {
+            "name": "Machine Evangel",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Piltover"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "[DEATHKNELL] – Play three 1 [MIGHT] Recruit unit tokens into your base."
+        },
+        {
+            "name": "Sett, Kingpin",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Sett",
+                "Ionia"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[TANK] I get +1 [MIGHT] for each buffed friendly unit at my battlefield."
+        },
+        {
+            "name": "Shen, Kinkou",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Shen",
+                "Ionia"
+            ],
+            "energy_cost": 3,
+            "power": 1,
+            "might": 3,
+            "rules_text": "[REACTION] [SHIELD 2] [TANK]."
+        },
+        {
+            "name": "Baited Hook",
+            "type": "Gear",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[1] [ORDER], [EXHAUST]: Kill a friendly unit. Look at the top 5 cards of your Main Deck. You may banish a unit from among them that has Might up to 1 more than the killed unit and play it, ignoring its cost. Then recycle the rest."
+        },
+        {
+            "name": "Darius, Executioner",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Darius",
+                "Noxus",
+                "Trifarian"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[LEGION] – When you play me, ready me. Other friendly units have +1 [MIGHT] here."
+        },
+        {
+            "name": "Divine Judgment",
+            "type": "Spell",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 7,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Each player chooses 2 units, 2 gear, 2 runes, and 2 cards in their hands. Recycle the rest."
+        },
+        {
+            "name": "Seal of Unity",
+            "type": "Gear",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [ORDER]."
+        },
+        {
+            "name": "Viktor, Leader",
+            "type": "Unit",
+            "domain": "Order",
+            "attributes": [
+                "Viktor",
+                "Zaun"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 4,
+            "rules_text": "When another non–Recruit unit you control dies, play a 1 [MIGHT] Recruit unit token into your base."
+        },
+        {
+            "name": "Kai'Sa, Daughter of the Void",
+            "type": "Leader",
+            "domain": "Fury|Mind",
+            "attributes": [
+                "Kai'Sa"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [RUNE]. Use only to play spells."
+        },
+        {
+            "name": "Icathian Rain",
+            "type": "Spell",
+            "domain": "Fury|Mind",
+            "attributes": [
+                "Kai'Sa"
+            ],
+            "energy_cost": 7,
+            "power": 3,
+            "might": 0,
+            "rules_text": "Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit."
+        },
+        {
+            "name": "Volibear, Relentless Storm",
+            "type": "Leader",
+            "domain": "Body|Fury",
+            "attributes": [
+                "Volibear"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you play a [MIGHTY] unit, you may exhaust me to channel 1 rune exhausted."
+        },
+        {
+            "name": "Stormbringer",
+            "type": "Spell",
+            "domain": "Body|Fury",
+            "attributes": [
+                "Volibear"
+            ],
+            "energy_cost": 6,
+            "power": 2,
+            "might": 0,
+            "rules_text": "Choose a friendly unit in your base. Deal damage equal to its Might to all enemy units at a battlefield, then move your unit there."
+        },
+        {
+            "name": "Jinx, Loose Cannon",
+            "type": "Leader",
+            "domain": "Fury|Chaos",
+            "attributes": [
+                "Jinx"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "At start of your Beginning Phase, draw 1 if you have 1 or fewer cards in your hand."
+        },
+        {
+            "name": "Super Mega Death Rocket!",
+            "type": "Spell",
+            "domain": "Fury|Chaos",
+            "attributes": [
+                "Jinx"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Deal 5 to a unit. When you conquer, you may discard 1 to return this from your trash to your hand."
+        },
+        {
+            "name": "Darius, Hand of Noxus",
+            "type": "Leader",
+            "domain": "Fury|Order",
+            "attributes": [
+                "Darius"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST] [REACTION], [LEGION] – [ADD] [1]."
+        },
+        {
+            "name": "Noxian Guillotine",
+            "type": "Spell",
+            "domain": "Fury|Order",
+            "attributes": [
+                "Darius"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Choose a unit. Kill it the next time it takes damage this turn. [LEGION] – Kill it now instead."
+        },
+        {
+            "name": "Ahri, Nine-Tailed Fox",
+            "type": "Leader",
+            "domain": "Calm|Mind",
+            "attributes": [
+                "Ahri"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When an enemy unit attacks a battlefield you control, give it -1 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Fox-Fire",
+            "type": "Spell",
+            "domain": "Calm|Mind",
+            "attributes": [
+                "Ahri"
+            ],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[HIDDEN] [ACTION] Kill any number of units at a battlefield with total Might 4 or less."
+        },
+        {
+            "name": "Lee Sin, Blind Monk",
+            "type": "Leader",
+            "domain": "Body|Calm",
+            "attributes": [
+                "Lee Sin"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[1], [EXHAUST]: Buff a friendly unit."
+        },
+        {
+            "name": "Dragon's Rage",
+            "type": "Spell",
+            "domain": "Body|Calm",
+            "attributes": [
+                "Lee Sin"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Move an enemy unit. Then do this: Choose another enemy unit at its destination. They deal damage equal to their Mights to each other."
+        },
+        {
+            "name": "Yasuo, Unforgiven",
+            "type": "Leader",
+            "domain": "Calm|Chaos",
+            "attributes": [
+                "Yasuo"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[2], [EXHAUST]: Move a friendly unit to or from its base."
+        },
+        {
+            "name": "Last Breath",
+            "type": "Spell",
+            "domain": "Calm|Chaos",
+            "attributes": [
+                "Yasuo"
+            ],
+            "energy_cost": 3,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. Ready a friendly unit. It deals damage equal to its Might to an enemy at a battlefield."
+        },
+        {
+            "name": "Leona, Radiant Dawn",
+            "type": "Leader",
+            "domain": "Calm|Order",
+            "attributes": [
+                "Leona"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you stun one or more enemy units, buff a friendly unit."
+        },
+        {
+            "name": "Zenith Blade",
+            "type": "Spell",
+            "domain": "Calm|Order",
+            "attributes": [
+                "Leona"
+            ],
+            "energy_cost": 3,
+            "power": 2,
+            "might": 0,
+            "rules_text": "[ACTION]. Stun an enemy at a battlefield. You may move a friendly unit to that enemy unit's battlefield."
+        },
+        {
+            "name": "Teemo, Swift Scout",
+            "type": "Leader",
+            "domain": "Mind|Chaos",
+            "attributes": [
+                "Teemo"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "You may pay [1] to hide a card with [HIDDEN] instead of [RUNE]. [1], [EXHAUST]: Put a Teemo unit you own into your hand from your Champion Zone or the board."
+        },
+        {
+            "name": "Guerilla Warfare",
+            "type": "Spell",
+            "domain": "Mind|Chaos",
+            "attributes": [
+                "Teemo"
+            ],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Return up to two cards with [HIDDEN] from your trash to your hand. You can hide ignoring costs this turn."
+        },
+        {
+            "name": "Viktor, Herald of the Arcane",
+            "type": "Leader",
+            "domain": "Order|Mind",
+            "attributes": [
+                "Viktor"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[1], [EXHAUST]: Play a 1 [MIGHT] Recruit unit token."
+        },
+        {
+            "name": "Siphon Power",
+            "type": "Spell",
+            "domain": "Order|Mind",
+            "attributes": [
+                "Viktor"
+            ],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[REACTION]. Choose a battlefield. Give friendly units there +1 [MIGHT] this turn and enemy units there -1 [MIGHT] this turn, to a minimum of 1 [MIGHT]."
+        },
+        {
+            "name": "Miss Fortune, Bounty Hunter",
+            "type": "Leader",
+            "domain": "Body|Chaos",
+            "attributes": [
+                "Miss Fortune"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[EXHAUST]: Give a unit [GANKING] this turn."
+        },
+        {
+            "name": "Bullet Time",
+            "type": "Spell",
+            "domain": "Body|Chaos",
+            "attributes": [
+                "Miss Fortune"
+            ],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Pay any amount of [RUNE] to deal that much damage to all enemy units at a battlefield."
+        },
+        {
+            "name": "Sett, The Boss",
+            "type": "Leader",
+            "domain": "Body|Order",
+            "attributes": [
+                "Sett"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "If a buffed unit you control would die, you may pay [RUNE], exhaust me, and spend its buff to heal it, exhaust it, and recall it instead. When you conquer, ready me."
+        },
+        {
+            "name": "Showstopper",
+            "type": "Spell",
+            "domain": "Body|Order",
+            "attributes": [
+                "Sett"
+            ],
+            "energy_cost": 1,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Buff a friendly unit in your base, then move it to a battlefield."
+        },
+        {
+            "name": "Recruit v2",
+            "type": "Unit",
+            "domain": "None",
+            "attributes": [
+                "Recruit"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 1,
+            "rules_text": ""
+        },
+        {
+            "name": "Recruit v3",
+            "type": "Unit",
+            "domain": "None",
+            "attributes": [
+                "Recruit"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 1,
+            "rules_text": ""
+        },
+        {
+            "name": "Recruit",
+            "type": "Unit",
+            "domain": "None",
+            "attributes": [
+                "Recruit"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 1,
+            "rules_text": ""
+        },
+        {
+            "name": "Sprite",
+            "type": "Unit",
+            "domain": "None",
+            "attributes": [
+                "Fae"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 3,
+            "rules_text": "[TEMPORARY]."
+        },
+        {
+            "name": "Altar to Unity",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, play a 1 [MIGHT] Recruit unit token in your base."
+        },
+        {
+            "name": "Aspirant's Climb",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Increase the points needed to win the game by 1."
+        },
+        {
+            "name": "Back-Alley Bar",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When a unit moves from here, give it +1 [MIGHT] this turn."
+        },
+        {
+            "name": "Bandle Tree",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "You may hide an additional card here."
+        },
+        {
+            "name": "Fortified Position",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you defend here, choose a unit. It gains [SHIELD 2] this combat."
+        },
+        {
+            "name": "Grove of the God-Willow",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, draw 1."
+        },
+        {
+            "name": "Hallowed Tomb",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, you may return your Chosen Champion from your trash to your Champion Zone if it is empty."
+        },
+        {
+            "name": "Monastery of Hirana",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer here, you may spend a buff to draw 1."
+        },
+        {
+            "name": "Navori Fighting Pit",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, buff a unit here."
+        },
+        {
+            "name": "Obelisk of Power",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "At the start of each Player's first Beginning Phase, that player channels 1 rune."
+        },
+        {
+            "name": "Reaver's Row",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you defend here, you may move a friendly unit here to base."
+        },
+        {
+            "name": "Reckoner's Arena",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold this, activate the conquer abilities of units here."
+        },
+        {
+            "name": "Sigil of the Storm",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer here, you must recycle one of your runes."
+        },
+        {
+            "name": "Startipped Peak",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, you may channel 1 rune exhausted."
+        },
+        {
+            "name": "Targon's Peak",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer here, ready up to 2 runes at the end of this turn."
+        },
+        {
+            "name": "The Arena's Greatest",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "At the start of each player's first Beginning Phase, that player gains 1 point."
+        },
+        {
+            "name": "The Candlelit Sanctum",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer here, look at the top two cards of your Main Deck. You may recycle one or both of them. Put those you don't back in any order."
+        },
+        {
+            "name": "The Dreaming Tree",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When a player chooses a friendly unit here with a spell for the first time each turn, they draw 1."
+        },
+        {
+            "name": "The Grand Plaza",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you hold here, if you have 7+ units here, you win the game."
+        },
+        {
+            "name": "Trifarian War Camp",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Units here have +1 [MIGHT]."
+        },
+        {
+            "name": "Vilemaw's Lair",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Units can't move from here to base."
+        },
+        {
+            "name": "Void Gate",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Spells and abilities deal 1 Bonus Damage to units here."
+        },
+        {
+            "name": "Windswept Hillock",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Units here have [GANKING]."
+        },
+        {
+            "name": "Zaun Warrens",
+            "type": "Battlefield",
+            "domain": "None",
+            "attributes": [],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer here, discard 1, then draw 1."
         }
     ]
 }
