@@ -1,0 +1,77 @@
+{
+    "keywords": {
+        "[X]": {
+            "description": "X Energy. In a cost, pay that much Energy. After [ADD], gain that much Energy.",
+            "parameter": {"name": "X", "type": "integer", "minimum": 0}
+        },
+        "[ACCELERATE]": {
+            "description": "As you play this unit, you may pay [1] and one Power matching the unit's domain as an additional cost. If the unit has no domain, use [ANY] for that Power. If you pay the additional cost, the unit enters ready.",
+            "additional_cost": {"energy": 1, "power": 1, "domain": "card.domain", "fallback": "[ANY]"}
+        },
+        "[ACTION]": {
+            "description": "You may play this card or use this ability on your turn or during a showdown, including a showdown on an opponent's turn."
+        },
+        "[ADD]": {
+            "description": "Add the indicated Energy or Power to your rune pool. Players cannot react to an ability that adds resources."
+        },
+        "[ANY]": {
+            "description": "One Power of any region. You may use Power from any domain to pay this cost."
+        },
+        "[ASSAULT X]": {
+            "description": "This unit gets +X [MIGHT] while it is an attacker.",
+            "parameter": {"name": "X", "type": "integer", "minimum": 0, "default": 1}
+        },
+        "[BODY]": {"description": "One Body Power."},
+        "[CALM]": {"description": "One Calm Power."},
+        "[CHAOS]": {"description": "One Chaos Power."},
+        "[DEATHKNELL]": {
+            "description": "When this unit dies, the effect following [DEATHKNELL] triggers."
+        },
+        "[DEFLECT X]": {
+            "description": "An opponent must pay X additional Power of any domain to choose this unit with a spell or ability.",
+            "parameter": {"name": "X", "type": "integer", "minimum": 0, "default": 1}
+        },
+        "[EXHAUST]": {
+            "description": "Turn this ready card sideways to exhaust it. An already exhausted card cannot pay this cost."
+        },
+        "[FURY]": {"description": "One Fury Power."},
+        "[GANKING]": {
+            "description": "This unit can move directly from one battlefield to another without returning to base first."
+        },
+        "[HIDDEN]": {
+            "description": "Pay [ANY] to hide this card face down at a battlefield you control. On a later turn, you may play it from there as a [REACTION] for [0] instead of its normal cost."
+        },
+        "[LEGION]": {
+            "description": "Apply the indicated effect if you have already played another card this turn."
+        },
+        "[MIGHT]": {
+            "description": "A unit's combat strength. Its current Might determines how much damage it normally deals in combat and how much damage is lethal to it."
+        },
+        "[MIGHTY]": {
+            "description": "A unit is Mighty while its current [MIGHT] is 5 or greater, including modifiers."
+        },
+        "[MIND]": {"description": "One Mind Power."},
+        "[ORDER]": {"description": "One Order Power."},
+        "[REACTION]": {
+            "description": "You may play this card or use this ability on any player's turn, including in response to a spell or ability before it resolves. A unit with [REACTION] may also be played directly to a battlefield you control."
+        },
+        "[SHIELD X]": {
+            "description": "This unit gets +X [MIGHT] while it is a defender.",
+            "parameter": {"name": "X", "type": "integer", "minimum": 0, "default": 1}
+        },
+        "[TANK]": {
+            "description": "When assigning combat damage, assign lethal damage to units with [TANK] before assigning damage to other units on the same side. If there is insufficient damage, assign all of it to units with [TANK]."
+        },
+        "[TEMPORARY]": {
+            "description": "Kill this card at the start of its controller's Beginning Phase, before scoring."
+        },
+        "[VISION]": {
+            "description": "When you play this unit, look at the top card of your Main Deck. You may recycle that card. Otherwise, leave it on top."
+        }
+    },
+    "aliases": {
+        "[ASSAULT]": "[ASSAULT 1]",
+        "[SHIELD]": "[SHIELD 1]",
+        "[DEFLECT]": "[DEFLECT 1]"
+    }
+}
