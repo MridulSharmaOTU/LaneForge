@@ -521,7 +521,7 @@
             "energy_cost": 1,
             "power": 1,
             "might": 0,
-            "rules_text": "[REACTION]. Counter a spell that costs no more than [4] and no more than [RUNE]."
+            "rules_text": "[REACTION]. Counter a spell that costs no more than [4] and no more than [ANY]."
         },
         {
             "name": "En Garde",
@@ -1300,7 +1300,7 @@
             "energy_cost": 4,
             "power": 0,
             "might": 3,
-            "rules_text": "Kill a friendly unit or gear, [EXHAUST] : [ACTION] – [ADD] [RUNE] [RUNE]."
+            "rules_text": "Kill a friendly unit or gear, [EXHAUST] : [ACTION] – [ADD] [ANY] [ANY]."
         },
         {
             "name": "Progress Day",
@@ -2227,7 +2227,7 @@
             "energy_cost": 4,
             "power": 1,
             "might": 4,
-            "rules_text": "[GANKING] As you look at or reveal me from the top of your deck, you may banish me. If you do, you may play me for [RUNE]."
+            "rules_text": "[GANKING] As you look at or reveal me from the top of your deck, you may banish me. If you do, you may play me for [ANY]."
         },
         {
             "name": "Rhasa the Sunderer",
@@ -2599,7 +2599,7 @@
             "energy_cost": 4,
             "power": 2,
             "might": 4,
-            "rules_text": "When you play me, you may play a unit costing no more than [3] and no more than [RUNE] from your trash, ignoring its cost."
+            "rules_text": "When you play me, you may play a unit costing no more than [3] and no more than [ANY] from your trash, ignoring its cost."
         },
         {
             "name": "Symbol of the Solari",
@@ -2847,7 +2847,7 @@
             "energy_cost": 0,
             "power": 0,
             "might": 0,
-            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [RUNE]. Use only to play spells."
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [ANY]. Use only to play spells."
         },
         {
             "name": "Icathian Rain",
@@ -3039,7 +3039,7 @@
             "energy_cost": 0,
             "power": 0,
             "might": 0,
-            "rules_text": "You may pay [1] to hide a card with [HIDDEN] instead of [RUNE]. [1], [EXHAUST]: Put a Teemo unit you own into your hand from your Champion Zone or the board."
+            "rules_text": "You may pay [1] to hide a card with [HIDDEN] instead of [ANY]. [1], [EXHAUST]: Put a Teemo unit you own into your hand from your Champion Zone or the board."
         },
         {
             "name": "Guerilla Warfare",
@@ -3099,7 +3099,7 @@
             "energy_cost": 1,
             "power": 0,
             "might": 0,
-            "rules_text": "[ACTION]. Pay any amount of [RUNE] to deal that much damage to all enemy units at a battlefield."
+            "rules_text": "[ACTION]. Pay any amount of [ANY] to deal that much damage to all enemy units at a battlefield."
         },
         {
             "name": "Sett, The Boss",
@@ -3111,7 +3111,7 @@
             "energy_cost": 0,
             "power": 0,
             "might": 0,
-            "rules_text": "If a buffed unit you control would die, you may pay [RUNE], exhaust me, and spend its buff to heal it, exhaust it, and recall it instead. When you conquer, ready me."
+            "rules_text": "If a buffed unit you control would die, you may pay [ANY], exhaust me, and spend its buff to heal it, exhaust it, and recall it instead. When you conquer, ready me."
         },
         {
             "name": "Showstopper",
