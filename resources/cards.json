@@ -137,7 +137,7 @@
             "energy_cost": 4,
             "power": 0,
             "might": 4,
-            "rules_text": "[LEGION] I cost [2] less."
+            "rules_text": "[LEGION] –I cost [2] less."
         },
         {
             "name": "Pouty Poro",
@@ -234,7 +234,7 @@
             "energy_cost": 5,
             "power": 1,
             "might": 5,
-            "rules_text": "[LEGION] When you play me, discard 2, then draw 2."
+            "rules_text": "[LEGION] – When you play me, discard 2, then draw 2."
         },
         {
             "name": "Sun Disc",
@@ -2493,7 +2493,7 @@
             "energy_cost": 2,
             "power": 0,
             "might": 2,
-            "rules_text": "[LEGION] When you play me, buff me."
+            "rules_text": "[LEGION] – When you play me, buff me."
         },
         {
             "name": "Vanguard Captain",
