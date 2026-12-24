@@ -12,6 +12,7 @@ CATALOG_PATH = Path(__file__).resolve().parents[1] / "resources" / "cards.json"
 class CardType(StrEnum):
     LEADER = "Leader"
     BATTLEFIELD = "Battlefield"
+    RUNE = "Rune"
     UNIT = "Unit"
     GEAR = "Gear"
     SPELL = "Spell"
