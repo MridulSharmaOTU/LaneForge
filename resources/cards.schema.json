@@ -1,0 +1,70 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "LaneForge card catalog",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["cards"],
+    "properties": {
+        "$schema": { "type": "string" },
+        "cards": {
+            "type": "array",
+            "description": "Add one entry per card design. Press Ctrl+Space inside the array to insert a template.",
+            "items": {
+                "title": "Card",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "name", "type", "domain", "attributes",
+                    "energy_cost", "power", "might", "rules_text"
+                ],
+                "properties": {
+                    "name": { "type": "string", "pattern": "\\S" },
+                    "type": {
+                        "type": "string",
+                        "enum": ["Leader", "Battlefield", "Rune", "Unit", "Gear", "Spell"]
+                    },
+                    "domain": {
+                        "type": "string",
+                        "enum": [
+                            "Fury", "Calm", "Chaos", "Order", "Body", "Mind",
+                            "Colorless",
+                            "Body|Calm", "Body|Chaos", "Body|Fury", "Body|Order",
+                            "Calm|Chaos", "Calm|Mind", "Calm|Order",
+                            "Fury|Chaos", "Fury|Mind", "Fury|Order",
+                            "Mind|Chaos", "Mind|Order"
+                        ]
+                    },
+                    "attributes": {
+                        "type": "array",
+                        "description": "Use one string per attribute, or leave the list empty.",
+                        "items": { "type": "string" },
+                        "examples": [["Ionia", "Spirit"]]
+                    },
+                    "energy_cost": { "type": "integer" },
+                    "power": { "type": "integer" },
+                    "might": { "type": "integer" },
+                    "rules_text": {
+                        "type": "string",
+                        "description": "Enter the card's rules as plain text. Leave empty for no rules."
+                    }
+                },
+                "defaultSnippets": [
+                    {
+                        "label": "New LaneForge card",
+                        "description": "Insert the eight card fields. Use Tab to move between placeholders.",
+                        "body": {
+                            "name": "${1:Card name}",
+                            "type": "${2|Unit,Leader,Battlefield,Rune,Gear,Spell|}",
+                            "domain": "${3|Fury,Calm,Chaos,Order,Body,Mind|}",
+                            "attributes": [],
+                            "energy_cost": 0,
+                            "power": 0,
+                            "might": 0,
+                            "rules_text": "$0"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

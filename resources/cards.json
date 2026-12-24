@@ -1,0 +1,75 @@
+{
+    "$schema": "./cards.schema.json",
+    "cards": [
+        {
+            "name": "Blazing Scorcher",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": ["Noxus", "Dragon"],
+            "energy_cost": 5,
+            "power": 0,
+            "might": 5,
+            "rules_text": "[ACCELERATE]."
+        },
+        {
+            "name": "Brazen Buccaneer",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": ["Bilgewater", "Pirate"],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 5,
+            "rules_text": "As you play me, you may discard a card as an additional cost. If you do, reduce my cost by [2]."
+        },
+        {
+            "name": "Chemtech Enforcer",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": ["Zaun"],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[ASSAULT 2] When you play me, discard 1."
+        },
+        {
+            "name": "Cleave",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 1,
+            "power": 0,
+            "might": 0,
+            "rules_text": "Give a unit [ASSAULT 3] this turn."
+        },
+        {
+            "name": "Disintegrate",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 3 to a unit at a battlefield. If this kills it, do this: draw 1."
+        },
+        {
+            "name": "Flame Chompers",
+            "type": "Unit",
+            "domain": "Fury",
+            "attributes": ["Zaun"],
+            "energy_cost": 3,
+            "power": 0,
+            "might": 3,
+            "rules_text": "When you discard me, you may pay [Fury] to play me."
+        },
+        {
+            "name": "Get Excited!",
+            "type": "Spell",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Discard 1. Deal its Energy cost as damage to a unit at a battlefield."
+        }
+    ]
+}
