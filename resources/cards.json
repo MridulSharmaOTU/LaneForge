@@ -3056,7 +3056,7 @@
         {
             "name": "Viktor, Herald of the Arcane",
             "type": "Leader",
-            "domain": "Order|Mind",
+            "domain": "Mind|Order",
             "attributes": [
                 "Viktor"
             ],
@@ -3068,7 +3068,7 @@
         {
             "name": "Siphon Power",
             "type": "Spell",
-            "domain": "Order|Mind",
+            "domain": "Mind|Order",
             "attributes": [
                 "Viktor"
             ],
