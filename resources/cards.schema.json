@@ -27,8 +27,8 @@
                         "type": "string",
                         "enum": [
                             "Fury", "Calm", "Chaos", "Order", "Body", "Mind",
-                            "Colorless",
-                            "Body|Calm", "Body|Chaos", "Body|Fury", "Body|Order",
+                            "None",
+                            "Body|Calm" , "Body|Chaos", "Body|Fury", "Body|Order",
                             "Calm|Chaos", "Calm|Mind", "Calm|Order",
                             "Fury|Chaos", "Fury|Mind", "Fury|Order",
                             "Mind|Chaos", "Mind|Order"

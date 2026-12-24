@@ -24,7 +24,7 @@ class Domain(StrEnum):
     ORDER = "Order"
     BODY = "Body"
     MIND = "Mind"
-    COLORLESS = "Colorless"
+    COLORLESS = "None"
     BODY_CALM = "Body|Calm"
     BODY_CHAOS = "Body|Chaos"
     BODY_FURY = "Body|Fury"
