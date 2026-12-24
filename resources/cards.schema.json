@@ -23,16 +23,11 @@
                         "type": "string",
                         "enum": ["Leader", "Battlefield", "Rune", "Unit", "Gear", "Spell"]
                     },
+                    "supertype": {"type": "string", "enum": ["", "Champion", "Basic", "Signature"]},
                     "domain": {
                         "type": "string",
-                        "enum": [
-                            "Fury", "Calm", "Chaos", "Order", "Body", "Mind",
-                            "None",
-                            "Body|Calm" , "Body|Chaos", "Body|Fury", "Body|Order",
-                            "Calm|Chaos", "Calm|Mind", "Calm|Order",
-                            "Fury|Chaos", "Fury|Mind", "Fury|Order",
-                            "Mind|Chaos", "Mind|Order"
-                        ]
+                        "enum": ["Fury", "Calm", "Chaos", "Order", "Body", "Mind",
+                            "Body|Calm", "Body|Chaos", "Body|Fury", "Body|Order", "Calm|Chaos", "Calm|Mind", "Calm|Order", "Fury|Chaos", "Fury|Mind", "Fury|Order", "Mind|Chaos", "Mind|Order", "None"]
                     },
                     "attributes": {
                         "type": "array",
@@ -51,10 +46,11 @@
                 "defaultSnippets": [
                     {
                         "label": "New LaneForge card",
-                        "description": "Insert the eight card fields. Use Tab to move between placeholders.",
+                        "description": "Insert the card fields. Use Tab to move between placeholders.",
                         "body": {
                             "name": "${1:Card name}",
                             "type": "${2|Unit,Leader,Battlefield,Rune,Gear,Spell|}",
+                            "supertype": "",
                             "domain": "${3|Fury,Calm,Chaos,Order,Body,Mind|}",
                             "attributes": [],
                             "energy_cost": 0,

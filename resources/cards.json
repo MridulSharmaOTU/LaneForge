@@ -4,6 +4,7 @@
         {
             "name": "Blazing Scorcher",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Noxus",
@@ -17,6 +18,7 @@
         {
             "name": "Brazen Buccaneer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Bilgewater",
@@ -30,6 +32,7 @@
         {
             "name": "Chemtech Enforcer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Zaun"
@@ -42,6 +45,7 @@
         {
             "name": "Cleave",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 1,
@@ -52,6 +56,7 @@
         {
             "name": "Disintegrate",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 4,
@@ -62,6 +67,7 @@
         {
             "name": "Flame Chompers",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Zaun"
@@ -74,6 +80,7 @@
         {
             "name": "Fury Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 0,
@@ -84,6 +91,7 @@
         {
             "name": "Get Excited!",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 2,
@@ -94,6 +102,7 @@
         {
             "name": "Hextech Ray",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 1,
@@ -104,6 +113,7 @@
         {
             "name": "Legion Rearguard",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Noxus",
@@ -117,6 +127,7 @@
         {
             "name": "Magma Wurm",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Freljord"
@@ -129,6 +140,7 @@
         {
             "name": "Noxus Hopeful",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Noxus",
@@ -142,6 +154,7 @@
         {
             "name": "Pouty Poro",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Poro"
@@ -154,6 +167,7 @@
         {
             "name": "Sky Splitter",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 8,
@@ -164,6 +178,7 @@
         {
             "name": "Captain Farron",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Noxus",
@@ -177,6 +192,7 @@
         {
             "name": "Dangerous Duo",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Bandle City",
@@ -190,6 +206,7 @@
         {
             "name": "Iron Ballista",
             "type": "Gear",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 3,
@@ -200,6 +217,7 @@
         {
             "name": "Noxus Saboteur",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Noxus",
@@ -213,6 +231,7 @@
         {
             "name": "Raging Soul",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Shadow Isles",
@@ -226,6 +245,7 @@
         {
             "name": "Scrapyard Champion",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Bandle City",
@@ -239,6 +259,7 @@
         {
             "name": "Sun Disc",
             "type": "Gear",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 2,
@@ -249,6 +270,7 @@
         {
             "name": "Thermo Beam",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 5,
@@ -259,6 +281,7 @@
         {
             "name": "Unlicensed Armory",
             "type": "Gear",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 2,
@@ -269,6 +292,7 @@
         {
             "name": "Void Seeker",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 3,
@@ -279,6 +303,7 @@
         {
             "name": "Blind Fury",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 4,
@@ -289,6 +314,7 @@
         {
             "name": "Brynhir Thundersong",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Freljord"
@@ -301,6 +327,7 @@
         {
             "name": "Darius, Trifarian",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Darius",
@@ -315,6 +342,7 @@
         {
             "name": "Draven, Showboat",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Draven",
@@ -328,6 +356,7 @@
         {
             "name": "Falling Star",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 2,
@@ -338,6 +367,7 @@
         {
             "name": "Jinx, Demolitionist",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Jinx",
@@ -351,6 +381,7 @@
         {
             "name": "Raging Firebrand",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Mount Targon",
@@ -364,6 +395,7 @@
         {
             "name": "Ravenborn Tome",
             "type": "Gear",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 3,
@@ -374,6 +406,7 @@
         {
             "name": "Shakedown",
             "type": "Spell",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 2,
@@ -384,6 +417,7 @@
         {
             "name": "Tryndamere, Barbarian",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Tryndamere",
@@ -397,6 +431,7 @@
         {
             "name": "Vayne, Hunter",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Vayne",
@@ -410,6 +445,7 @@
         {
             "name": "Vi, Destructive",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Vi",
@@ -423,6 +459,7 @@
         {
             "name": "Immortal Phoenix",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Spirit"
@@ -435,6 +472,7 @@
         {
             "name": "Kadregrin the Infernal",
             "type": "Unit",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [
                 "Demacia",
@@ -448,6 +486,7 @@
         {
             "name": "Kai'Sa, Survivor",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Kai'Sa",
@@ -461,6 +500,7 @@
         {
             "name": "Seal of Rage",
             "type": "Gear",
+            "supertype": "",
             "domain": "Fury",
             "attributes": [],
             "energy_cost": 0,
@@ -471,6 +511,7 @@
         {
             "name": "Volibear, Furious",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Fury",
             "attributes": [
                 "Volibear",
@@ -484,6 +525,7 @@
         {
             "name": "Calm Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 0,
@@ -494,6 +536,7 @@
         {
             "name": "Charm",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 1,
@@ -504,6 +547,7 @@
         {
             "name": "Clockwork Keeper",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Shurima"
@@ -516,6 +560,7 @@
         {
             "name": "Defy",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 1,
@@ -526,6 +571,7 @@
         {
             "name": "En Garde",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 1,
@@ -536,6 +582,7 @@
         {
             "name": "Find Your Center",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -546,6 +593,7 @@
         {
             "name": "Meditation",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -556,6 +604,7 @@
         {
             "name": "Playful Phantom",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Shadow Isles",
@@ -569,6 +618,7 @@
         {
             "name": "Rune Prison",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -579,6 +629,7 @@
         {
             "name": "Solari Shieldbearer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Mount Targon"
@@ -591,6 +642,7 @@
         {
             "name": "Stalwart Poro",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Poro"
@@ -603,6 +655,7 @@
         {
             "name": "Stand United",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -613,6 +666,7 @@
         {
             "name": "Sunlit Guardian",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Shurima"
@@ -625,6 +679,7 @@
         {
             "name": "Wielder of Water",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Ionia"
@@ -637,6 +692,7 @@
         {
             "name": "Adaptatron",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Piltover",
@@ -650,6 +706,7 @@
         {
             "name": "Block",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -660,6 +717,7 @@
         {
             "name": "Discipline",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -670,6 +728,7 @@
         {
             "name": "Eclipse Herald",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Mount Targon",
@@ -683,6 +742,7 @@
         {
             "name": "Mask of Foresight",
             "type": "Gear",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -693,6 +753,7 @@
         {
             "name": "Poro Herder",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Freljord"
@@ -705,6 +766,7 @@
         {
             "name": "Reinforce",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 5,
@@ -715,6 +777,7 @@
         {
             "name": "Spirit's Refuge",
             "type": "Gear",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -725,6 +788,7 @@
         {
             "name": "Wind Wall",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -735,6 +799,7 @@
         {
             "name": "Wizened Elder",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Ionia"
@@ -747,6 +812,7 @@
         {
             "name": "Ahri, Alluring",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Ahri",
@@ -760,6 +826,7 @@
         {
             "name": "Blitzcrank, Impassive",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Blitzcrank",
@@ -774,6 +841,7 @@
         {
             "name": "Caitlyn, Patrolling",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Piltover",
@@ -787,6 +855,7 @@
         {
             "name": "Last Stand",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -797,6 +866,7 @@
         {
             "name": "Mageseeker Warden",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Demacia"
@@ -809,6 +879,7 @@
         {
             "name": "Party Favors",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -819,6 +890,7 @@
         {
             "name": "Solari Shrine",
             "type": "Gear",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 3,
@@ -829,6 +901,7 @@
         {
             "name": "Sona, Harmonious",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Sona",
@@ -842,6 +915,7 @@
         {
             "name": "Taric, Protector",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Taric",
@@ -855,6 +929,7 @@
         {
             "name": "Tasty Faefolk",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Bandle City",
@@ -868,6 +943,7 @@
         {
             "name": "Yasuo, Remorseful",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Yasuo",
@@ -881,6 +957,7 @@
         {
             "name": "Zhonya's Hourglass",
             "type": "Gear",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 2,
@@ -891,6 +968,7 @@
         {
             "name": "Lee Sin, Ascetic",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Lee Sin",
@@ -904,6 +982,7 @@
         {
             "name": "Leona, Zealot",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Calm",
             "attributes": [
                 "Leona",
@@ -917,6 +996,7 @@
         {
             "name": "Mystic Reversal",
             "type": "Spell",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 4,
@@ -927,6 +1007,7 @@
         {
             "name": "Seal of Focus",
             "type": "Gear",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [],
             "energy_cost": 0,
@@ -937,6 +1018,7 @@
         {
             "name": "Whiteflame Protector",
             "type": "Unit",
+            "supertype": "",
             "domain": "Calm",
             "attributes": [
                 "Mount Targon",
@@ -950,6 +1032,7 @@
         {
             "name": "Consult the Past",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 4,
@@ -960,6 +1043,7 @@
         {
             "name": "Eager Apprentice",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Piltover"
@@ -972,6 +1056,7 @@
         {
             "name": "Falling Comet",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 5,
@@ -982,6 +1067,7 @@
         {
             "name": "Jeweled Colossus",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Mount Targon"
@@ -994,6 +1080,7 @@
         {
             "name": "Lecturing Yordle",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Bandle City",
@@ -1007,6 +1094,7 @@
         {
             "name": "Mega-Mech",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Bandle City",
@@ -1020,6 +1108,7 @@
         {
             "name": "Mind Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 0,
@@ -1030,6 +1119,7 @@
         {
             "name": "Orb of Regret",
             "type": "Gear",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 1,
@@ -1040,6 +1130,7 @@
         {
             "name": "Pit Crew",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Bandle City"
@@ -1052,6 +1143,7 @@
         {
             "name": "Riptide Rex",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Bilgewater",
@@ -1065,6 +1157,7 @@
         {
             "name": "Smoke Screen",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 2,
@@ -1075,6 +1168,7 @@
         {
             "name": "Sprite Call",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 3,
@@ -1085,6 +1179,7 @@
         {
             "name": "Stupefy",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 1,
@@ -1095,6 +1190,7 @@
         {
             "name": "Watchful Sentry",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Freljord"
@@ -1107,6 +1203,7 @@
         {
             "name": "Blastcone Fae",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Bandle City",
@@ -1120,6 +1217,7 @@
         {
             "name": "Energy Conduit",
             "type": "Gear",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 3,
@@ -1130,6 +1228,7 @@
         {
             "name": "Garbage Grabber",
             "type": "Gear",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 2,
@@ -1140,6 +1239,7 @@
         {
             "name": "Gemcraft Seer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Mount Targon"
@@ -1152,6 +1252,7 @@
         {
             "name": "Mushroom Pouch",
             "type": "Gear",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 2,
@@ -1162,6 +1263,7 @@
         {
             "name": "Portal Rescue",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 3,
@@ -1172,6 +1274,7 @@
         {
             "name": "Ravenbloom Student",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Noxus"
@@ -1184,6 +1287,7 @@
         {
             "name": "Retreat",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 1,
@@ -1194,6 +1298,7 @@
         {
             "name": "Singularity",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 6,
@@ -1204,6 +1309,7 @@
         {
             "name": "Sprite Mother",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Fae"
@@ -1216,6 +1322,7 @@
         {
             "name": "Ava Achiever",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Yordle",
@@ -1229,6 +1336,7 @@
         {
             "name": "Convergent Mutation",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 2,
@@ -1239,6 +1347,7 @@
         {
             "name": "Dr. Mundo, Expert",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Dr. Mundo",
@@ -1252,6 +1361,7 @@
         {
             "name": "Ekko, Recurrent",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Ekko",
@@ -1265,6 +1375,7 @@
         {
             "name": "Heimerdinger, Inventor",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Heimerdinger",
@@ -1279,6 +1390,7 @@
         {
             "name": "Kai'Sa, Evolutionary",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Kai'Sa",
@@ -1292,6 +1404,7 @@
         {
             "name": "Malzahar, Fanatic",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Malzahar",
@@ -1305,6 +1418,7 @@
         {
             "name": "Progress Day",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 6,
@@ -1315,6 +1429,7 @@
         {
             "name": "Promising Future",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 5,
@@ -1325,6 +1440,7 @@
         {
             "name": "Thousand-Tailed Watcher",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Ionia"
@@ -1337,6 +1453,7 @@
         {
             "name": "Viktor, Innovator",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Viktor",
@@ -1350,6 +1467,7 @@
         {
             "name": "Wraith of Echoes",
             "type": "Unit",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [
                 "Shadow Isles",
@@ -1363,6 +1481,7 @@
         {
             "name": "Ahri, Inquisitive",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Ahri",
@@ -1376,6 +1495,7 @@
         {
             "name": "Seal of Insight",
             "type": "Gear",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 0,
@@ -1386,6 +1506,7 @@
         {
             "name": "Teemo, Strategist",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Mind",
             "attributes": [
                 "Teemo",
@@ -1400,6 +1521,7 @@
         {
             "name": "Time Warp",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 10,
@@ -1410,6 +1532,7 @@
         {
             "name": "Unchecked Power",
             "type": "Spell",
+            "supertype": "",
             "domain": "Mind",
             "attributes": [],
             "energy_cost": 7,
@@ -1420,6 +1543,7 @@
         {
             "name": "Arena Bar",
             "type": "Gear",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 3,
@@ -1430,6 +1554,7 @@
         {
             "name": "Bilgewater Bully",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Bilgewater"
@@ -1442,6 +1567,7 @@
         {
             "name": "Body Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 0,
@@ -1452,6 +1578,7 @@
         {
             "name": "Cannon Barrage",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 2,
@@ -1462,6 +1589,7 @@
         {
             "name": "Challenge",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 2,
@@ -1472,6 +1600,7 @@
         {
             "name": "Confront",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 2,
@@ -1482,6 +1611,7 @@
         {
             "name": "Crackshot Corsair",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Bilgewater",
@@ -1495,6 +1625,7 @@
         {
             "name": "Dune Drake",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Shurima",
@@ -1508,6 +1639,7 @@
         {
             "name": "First Mate",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Bilgewater",
@@ -1521,6 +1653,7 @@
         {
             "name": "Flurry of Blades",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 1,
@@ -1531,6 +1664,7 @@
         {
             "name": "Mobilize",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 2,
@@ -1541,6 +1675,7 @@
         {
             "name": "Pakaa Cub",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Ixtal",
@@ -1554,6 +1689,7 @@
         {
             "name": "Pit Rookie",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Bilgewater"
@@ -1566,6 +1702,7 @@
         {
             "name": "Stormclaw Ursine",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Freljord"
@@ -1578,6 +1715,7 @@
         {
             "name": "Catalyst of Aeons",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 4,
@@ -1588,6 +1726,7 @@
         {
             "name": "Cithria of Cloudfield",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Demacia",
@@ -1601,6 +1740,7 @@
         {
             "name": "Herald of Scales",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Mount Targon"
@@ -1613,6 +1753,7 @@
         {
             "name": "Kinkou Monk",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Ionia"
@@ -1625,6 +1766,7 @@
         {
             "name": "Mountain Drake",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Dragon"
@@ -1637,6 +1779,7 @@
         {
             "name": "Pirate's Haven",
             "type": "Gear",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 3,
@@ -1647,6 +1790,7 @@
         {
             "name": "Spoils of War",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 4,
@@ -1657,6 +1801,7 @@
         {
             "name": "Unyielding Spirit",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 1,
@@ -1667,6 +1812,7 @@
         {
             "name": "Wallop",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 2,
@@ -1677,6 +1823,7 @@
         {
             "name": "Wildclaw Shaman",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Freljord"
@@ -1689,6 +1836,7 @@
         {
             "name": "Anivia, Primal",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Anivia",
@@ -1703,6 +1851,7 @@
         {
             "name": "Carnivorous Snapvine",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Shadow Isles"
@@ -1715,6 +1864,7 @@
         {
             "name": "Kraken Hunter",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Bilgewater",
@@ -1728,6 +1878,7 @@
         {
             "name": "Lee Sin, Centered",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Lee Sin",
@@ -1741,6 +1892,7 @@
         {
             "name": "Mistfall",
             "type": "Gear",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 3,
@@ -1751,6 +1903,7 @@
         {
             "name": "Overt Operation",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 5,
@@ -1761,6 +1914,7 @@
         {
             "name": "Primal Strength",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 4,
@@ -1771,6 +1925,7 @@
         {
             "name": "Qiyana, Victorious",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Qiyana",
@@ -1784,6 +1939,7 @@
         {
             "name": "Sabotage",
             "type": "Spell",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 1,
@@ -1794,6 +1950,7 @@
         {
             "name": "Udyr, Wildman",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Udyr",
@@ -1807,6 +1964,7 @@
         {
             "name": "Volibear, Imposing",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Volibear",
@@ -1820,6 +1978,7 @@
         {
             "name": "Warwick, Hunter",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Warwick",
@@ -1834,6 +1993,7 @@
         {
             "name": "Dazzling Aurora",
             "type": "Gear",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 9,
@@ -1844,6 +2004,7 @@
         {
             "name": "Deadbloom Predator",
             "type": "Unit",
+            "supertype": "",
             "domain": "Body",
             "attributes": [
                 "Shadow Isles"
@@ -1856,6 +2017,7 @@
         {
             "name": "Miss Fortune, Captain",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Miss Fortune",
@@ -1870,6 +2032,7 @@
         {
             "name": "Seal of Strength",
             "type": "Gear",
+            "supertype": "",
             "domain": "Body",
             "attributes": [],
             "energy_cost": 0,
@@ -1880,6 +2043,7 @@
         {
             "name": "Sett, Brawler",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Body",
             "attributes": [
                 "Sett",
@@ -1893,6 +2057,7 @@
         {
             "name": "Cemetery Attendant",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Shadow Isles",
@@ -1906,6 +2071,7 @@
         {
             "name": "Chaos Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 0,
@@ -1916,6 +2082,7 @@
         {
             "name": "Ember Monk",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bandle City"
@@ -1928,6 +2095,7 @@
         {
             "name": "Fight or Flight",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -1938,6 +2106,7 @@
         {
             "name": "Gust",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 1,
@@ -1948,6 +2117,7 @@
         {
             "name": "Morbid Return",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -1958,6 +2128,7 @@
         {
             "name": "Mystic Poro",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Poro"
@@ -1970,6 +2141,7 @@
         {
             "name": "Rebuke",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -1980,6 +2152,7 @@
         {
             "name": "Ride the Wind",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -1990,6 +2163,7 @@
         {
             "name": "Sai Scout",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Shurima"
@@ -2002,6 +2176,7 @@
         {
             "name": "Shipyard Skulker",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bilgewater",
@@ -2015,6 +2190,7 @@
         {
             "name": "Sneaky Deckhand",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bilgewater",
@@ -2028,6 +2204,7 @@
         {
             "name": "Stealthy Pursuer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Shurima"
@@ -2040,6 +2217,7 @@
         {
             "name": "Undercover Agent",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 5,
@@ -2050,6 +2228,7 @@
         {
             "name": "Acceptable Losses",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 1,
@@ -2060,6 +2239,7 @@
         {
             "name": "Fading Memories",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 4,
@@ -2070,6 +2250,7 @@
         {
             "name": "Pack of Wonders",
             "type": "Gear",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -2080,6 +2261,7 @@
         {
             "name": "Scrapheap",
             "type": "Gear",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -2090,6 +2272,7 @@
         {
             "name": "Stacked Deck",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 1,
@@ -2100,6 +2283,7 @@
         {
             "name": "The Syren",
             "type": "Gear",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -2110,6 +2294,7 @@
         {
             "name": "Traveling Merchant",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bilgewater"
@@ -2122,6 +2307,7 @@
         {
             "name": "Treasure Trove",
             "type": "Gear",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 2,
@@ -2132,6 +2318,7 @@
         {
             "name": "Whirlwind",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 4,
@@ -2142,6 +2329,7 @@
         {
             "name": "Zaunite Bouncer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Zaun"
@@ -2154,6 +2342,7 @@
         {
             "name": "Kayn, Unleashed",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Kayn",
@@ -2167,6 +2356,7 @@
         {
             "name": "Kog'Maw, Caustic",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Kog'Maw",
@@ -2180,6 +2370,7 @@
         {
             "name": "Maddened Marauder",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bilgewater",
@@ -2193,6 +2384,7 @@
         {
             "name": "Mindsplitter",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Mount Targon",
@@ -2206,6 +2398,7 @@
         {
             "name": "Miss Fortune, Buccaneer",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Miss Fortune",
@@ -2220,6 +2413,7 @@
         {
             "name": "Nocturne, Horrifying",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Nocturne"
@@ -2232,6 +2426,7 @@
         {
             "name": "Rhasa the Sunderer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Shadow Isles",
@@ -2245,6 +2440,7 @@
         {
             "name": "Soulgorger",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Spirit",
@@ -2258,6 +2454,7 @@
         {
             "name": "Teemo, Scout",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Teemo",
@@ -2272,6 +2469,7 @@
         {
             "name": "The Harrowing",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 6,
@@ -2282,6 +2480,7 @@
         {
             "name": "Tideturner",
             "type": "Unit",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [
                 "Bilgewater"
@@ -2294,6 +2493,7 @@
         {
             "name": "Twisted Fate, Gambler",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Twisted Fate",
@@ -2307,6 +2507,7 @@
         {
             "name": "Invert Timelines",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 3,
@@ -2317,6 +2518,7 @@
         {
             "name": "Jinx, Rebel",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Jinx",
@@ -2330,6 +2532,7 @@
         {
             "name": "Possession",
             "type": "Spell",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 8,
@@ -2340,6 +2543,7 @@
         {
             "name": "Seal of Discord",
             "type": "Gear",
+            "supertype": "",
             "domain": "Chaos",
             "attributes": [],
             "energy_cost": 0,
@@ -2350,6 +2554,7 @@
         {
             "name": "Yasuo, Windrider",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Chaos",
             "attributes": [
                 "Yasuo",
@@ -2363,6 +2568,7 @@
         {
             "name": "Back to Back",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 3,
@@ -2373,6 +2579,7 @@
         {
             "name": "Call to Glory",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 3,
@@ -2383,6 +2590,7 @@
         {
             "name": "Cruel Patron",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Noxus"
@@ -2395,6 +2603,7 @@
         {
             "name": "Cull the Weak",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2405,6 +2614,7 @@
         {
             "name": "Daring Poro",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Poro"
@@ -2417,6 +2627,7 @@
         {
             "name": "Faithful Manufactor",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Piltover"
@@ -2429,6 +2640,7 @@
         {
             "name": "Forge of the Future",
             "type": "Gear",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2439,6 +2651,7 @@
         {
             "name": "Hidden Blade",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2449,6 +2662,7 @@
         {
             "name": "Order Rune",
             "type": "Rune",
+            "supertype": "Basic",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 0,
@@ -2459,6 +2673,7 @@
         {
             "name": "Petty Officer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Bilgewater",
@@ -2472,6 +2687,7 @@
         {
             "name": "Soaring Scout",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Freljord",
@@ -2485,6 +2701,7 @@
         {
             "name": "Trifarian Gloryseeker",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Noxus",
@@ -2498,6 +2715,7 @@
         {
             "name": "Vanguard Captain",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Demacia",
@@ -2511,6 +2729,7 @@
         {
             "name": "Vanguard Sergeant",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Demacia",
@@ -2524,6 +2743,7 @@
         {
             "name": "Facebreaker",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2534,6 +2754,7 @@
         {
             "name": "Imperial Decree",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 5,
@@ -2544,6 +2765,7 @@
         {
             "name": "Noxian Drummer",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Noxus",
@@ -2557,6 +2779,7 @@
         {
             "name": "Peak Guardian",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Mount Targon"
@@ -2569,6 +2792,7 @@
         {
             "name": "Salvage",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2579,6 +2803,7 @@
         {
             "name": "Solari Chief",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Mount Targon"
@@ -2591,6 +2816,7 @@
         {
             "name": "Spectral Matron",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Shadow Isles",
@@ -2604,6 +2830,7 @@
         {
             "name": "Symbol of the Solari",
             "type": "Gear",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 1,
@@ -2614,6 +2841,7 @@
         {
             "name": "Vanguard Helm",
             "type": "Gear",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 2,
@@ -2624,6 +2852,7 @@
         {
             "name": "Vengeance",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 4,
@@ -2634,6 +2863,7 @@
         {
             "name": "Albus Ferros",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Piltover"
@@ -2646,6 +2876,7 @@
         {
             "name": "Commander Ledros",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Shadow Isles",
@@ -2659,6 +2890,7 @@
         {
             "name": "Fiora, Victorious",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Fiora",
@@ -2672,6 +2904,7 @@
         {
             "name": "Grand Strategem",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 6,
@@ -2682,6 +2915,7 @@
         {
             "name": "Harnessed Dragon",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Demacia",
@@ -2695,6 +2929,7 @@
         {
             "name": "Karma, Channeler",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Karma",
@@ -2708,6 +2943,7 @@
         {
             "name": "Karthus, Eternal",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Shadow Isles",
@@ -2722,6 +2958,7 @@
         {
             "name": "King's Edict",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 6,
@@ -2732,6 +2969,7 @@
         {
             "name": "Leona, Determined",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Leona",
@@ -2745,6 +2983,7 @@
         {
             "name": "Machine Evangel",
             "type": "Unit",
+            "supertype": "",
             "domain": "Order",
             "attributes": [
                 "Piltover"
@@ -2757,6 +2996,7 @@
         {
             "name": "Sett, Kingpin",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Sett",
@@ -2770,6 +3010,7 @@
         {
             "name": "Shen, Kinkou",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Shen",
@@ -2783,6 +3024,7 @@
         {
             "name": "Baited Hook",
             "type": "Gear",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 3,
@@ -2793,6 +3035,7 @@
         {
             "name": "Darius, Executioner",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Darius",
@@ -2807,6 +3050,7 @@
         {
             "name": "Divine Judgment",
             "type": "Spell",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 7,
@@ -2817,6 +3061,7 @@
         {
             "name": "Seal of Unity",
             "type": "Gear",
+            "supertype": "",
             "domain": "Order",
             "attributes": [],
             "energy_cost": 0,
@@ -2827,6 +3072,7 @@
         {
             "name": "Viktor, Leader",
             "type": "Unit",
+            "supertype": "Champion",
             "domain": "Order",
             "attributes": [
                 "Viktor",
@@ -2840,6 +3086,7 @@
         {
             "name": "Kai'Sa, Daughter of the Void",
             "type": "Leader",
+            "supertype": "",
             "domain": "Fury|Mind",
             "attributes": [
                 "Kai'Sa"
@@ -2852,6 +3099,7 @@
         {
             "name": "Icathian Rain",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Fury|Mind",
             "attributes": [
                 "Kai'Sa"
@@ -2864,6 +3112,7 @@
         {
             "name": "Volibear, Relentless Storm",
             "type": "Leader",
+            "supertype": "",
             "domain": "Body|Fury",
             "attributes": [
                 "Volibear"
@@ -2876,6 +3125,7 @@
         {
             "name": "Stormbringer",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Body|Fury",
             "attributes": [
                 "Volibear"
@@ -2888,6 +3138,7 @@
         {
             "name": "Jinx, Loose Cannon",
             "type": "Leader",
+            "supertype": "",
             "domain": "Fury|Chaos",
             "attributes": [
                 "Jinx"
@@ -2900,6 +3151,7 @@
         {
             "name": "Super Mega Death Rocket!",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Fury|Chaos",
             "attributes": [
                 "Jinx"
@@ -2912,6 +3164,7 @@
         {
             "name": "Darius, Hand of Noxus",
             "type": "Leader",
+            "supertype": "",
             "domain": "Fury|Order",
             "attributes": [
                 "Darius"
@@ -2924,6 +3177,7 @@
         {
             "name": "Noxian Guillotine",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Fury|Order",
             "attributes": [
                 "Darius"
@@ -2936,6 +3190,7 @@
         {
             "name": "Ahri, Nine-Tailed Fox",
             "type": "Leader",
+            "supertype": "",
             "domain": "Calm|Mind",
             "attributes": [
                 "Ahri"
@@ -2948,6 +3203,7 @@
         {
             "name": "Fox-Fire",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Calm|Mind",
             "attributes": [
                 "Ahri"
@@ -2960,6 +3216,7 @@
         {
             "name": "Lee Sin, Blind Monk",
             "type": "Leader",
+            "supertype": "",
             "domain": "Body|Calm",
             "attributes": [
                 "Lee Sin"
@@ -2972,6 +3229,7 @@
         {
             "name": "Dragon's Rage",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Body|Calm",
             "attributes": [
                 "Lee Sin"
@@ -2984,6 +3242,7 @@
         {
             "name": "Yasuo, Unforgiven",
             "type": "Leader",
+            "supertype": "",
             "domain": "Calm|Chaos",
             "attributes": [
                 "Yasuo"
@@ -2996,6 +3255,7 @@
         {
             "name": "Last Breath",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Calm|Chaos",
             "attributes": [
                 "Yasuo"
@@ -3008,6 +3268,7 @@
         {
             "name": "Leona, Radiant Dawn",
             "type": "Leader",
+            "supertype": "",
             "domain": "Calm|Order",
             "attributes": [
                 "Leona"
@@ -3020,6 +3281,7 @@
         {
             "name": "Zenith Blade",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Calm|Order",
             "attributes": [
                 "Leona"
@@ -3032,6 +3294,7 @@
         {
             "name": "Teemo, Swift Scout",
             "type": "Leader",
+            "supertype": "",
             "domain": "Mind|Chaos",
             "attributes": [
                 "Teemo"
@@ -3044,6 +3307,7 @@
         {
             "name": "Guerilla Warfare",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Mind|Chaos",
             "attributes": [
                 "Teemo"
@@ -3056,6 +3320,7 @@
         {
             "name": "Viktor, Herald of the Arcane",
             "type": "Leader",
+            "supertype": "",
             "domain": "Mind|Order",
             "attributes": [
                 "Viktor"
@@ -3068,6 +3333,7 @@
         {
             "name": "Siphon Power",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Mind|Order",
             "attributes": [
                 "Viktor"
@@ -3080,6 +3346,7 @@
         {
             "name": "Miss Fortune, Bounty Hunter",
             "type": "Leader",
+            "supertype": "",
             "domain": "Body|Chaos",
             "attributes": [
                 "Miss Fortune"
@@ -3092,6 +3359,7 @@
         {
             "name": "Bullet Time",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Body|Chaos",
             "attributes": [
                 "Miss Fortune"
@@ -3104,6 +3372,7 @@
         {
             "name": "Sett, The Boss",
             "type": "Leader",
+            "supertype": "",
             "domain": "Body|Order",
             "attributes": [
                 "Sett"
@@ -3116,6 +3385,7 @@
         {
             "name": "Showstopper",
             "type": "Spell",
+            "supertype": "Signature",
             "domain": "Body|Order",
             "attributes": [
                 "Sett"
@@ -3128,6 +3398,7 @@
         {
             "name": "Recruit v2",
             "type": "Unit",
+            "supertype": "",
             "domain": "None",
             "attributes": [
                 "Recruit"
@@ -3140,6 +3411,7 @@
         {
             "name": "Recruit v3",
             "type": "Unit",
+            "supertype": "",
             "domain": "None",
             "attributes": [
                 "Recruit"
@@ -3152,6 +3424,7 @@
         {
             "name": "Recruit",
             "type": "Unit",
+            "supertype": "",
             "domain": "None",
             "attributes": [
                 "Recruit"
@@ -3164,6 +3437,7 @@
         {
             "name": "Sprite",
             "type": "Unit",
+            "supertype": "",
             "domain": "None",
             "attributes": [
                 "Fae"
@@ -3176,6 +3450,7 @@
         {
             "name": "Altar to Unity",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3186,6 +3461,7 @@
         {
             "name": "Aspirant's Climb",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3196,6 +3472,7 @@
         {
             "name": "Back-Alley Bar",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3206,6 +3483,7 @@
         {
             "name": "Bandle Tree",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3216,6 +3494,7 @@
         {
             "name": "Fortified Position",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3226,6 +3505,7 @@
         {
             "name": "Grove of the God-Willow",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3236,6 +3516,7 @@
         {
             "name": "Hallowed Tomb",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3246,6 +3527,7 @@
         {
             "name": "Monastery of Hirana",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3256,6 +3538,7 @@
         {
             "name": "Navori Fighting Pit",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3266,6 +3549,7 @@
         {
             "name": "Obelisk of Power",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3276,6 +3560,7 @@
         {
             "name": "Reaver's Row",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3286,6 +3571,7 @@
         {
             "name": "Reckoner's Arena",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3296,6 +3582,7 @@
         {
             "name": "Sigil of the Storm",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3306,6 +3593,7 @@
         {
             "name": "Startipped Peak",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3316,6 +3604,7 @@
         {
             "name": "Targon's Peak",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3326,6 +3615,7 @@
         {
             "name": "The Arena's Greatest",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3336,6 +3626,7 @@
         {
             "name": "The Candlelit Sanctum",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3346,6 +3637,7 @@
         {
             "name": "The Dreaming Tree",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3356,6 +3648,7 @@
         {
             "name": "The Grand Plaza",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3366,6 +3659,7 @@
         {
             "name": "Trifarian War Camp",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3376,6 +3670,7 @@
         {
             "name": "Vilemaw's Lair",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3386,6 +3681,7 @@
         {
             "name": "Void Gate",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3396,6 +3692,7 @@
         {
             "name": "Windswept Hillock",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
@@ -3406,6 +3703,7 @@
         {
             "name": "Zaun Warrens",
             "type": "Battlefield",
+            "supertype": "",
             "domain": "None",
             "attributes": [],
             "energy_cost": 0,
