@@ -1,0 +1,65 @@
+P0 Darius, Hand of Noxus vs P1 Kai'Sa, Daughter of the Void
+P0  Darius, Executioner  ·  Trifarian War Camp
+P1  Kai'Sa, Survivor  ·  Vilemaw's Lair
+Goal 8  ·  Scores in P0–P1 order
+Mulligan     0–0  P1 redraws 1 · P0 redraws 1
+Turn  1  P1  0–0  P1 plays Pouty Poro to base (#1 enters exhausted)
+Turn  2  P0  0–0  P0 plays Shen, Kinkou to base (#2 enters exhausted)
+Turn  3  P1  0–1  P1 plays Kai'Sa, Survivor to base (#3 enters exhausted)
+                  P1 moves Pouty Poro #1 to Vilemaw's Lair · Showdown at Vilemaw's Lair (P1 first)
+                  P1 controls Vilemaw's Lair · P1 conquers Vilemaw's Lair (+1)
+Turn  4  P0  1–1  P0 plays Captain Farron to base (#4 enters exhausted)
+                  P0 moves Shen, Kinkou #2 to Vilemaw's Lair · Combat at Vilemaw's Lair (P0 first)
+                  P0 wins combat · P0 controls Vilemaw's Lair · P0 conquers Vilemaw's Lair (+1)
+Turn  5  P1  1–1  P1 plays Legion Rearguard to base (#5 enters exhausted)
+                  P1 moves Kai'Sa, Survivor #3 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first)
+                  P0 wins combat · P1 plays Lecturing Yordle to base (#6 enters exhausted)
+                  P1 Lecturing Yordle triggers · P1 plays Hextech Ray targeting Shen, Kinkou #2
+                  Vilemaw's Lair uncontrolled
+Turn  6  P0  2–1  P0 moves Captain Farron #4 to Vilemaw's Lair · Showdown at Vilemaw's Lair (P0 first)
+                  P0 plays Shen, Kinkou to base (#7 enters exhausted) · P0 controls Vilemaw's Lair
+                  P0 conquers Vilemaw's Lair (+1) · P0 plays Noxus Hopeful to base (#8 enters exhausted)
+Turn  7  P1  2–2  P1 plays Legion Rearguard (accelerated) to base (#9 enters ready)
+                  P1 plays Lecturing Yordle to base (#10 enters exhausted)
+                  P1 Lecturing Yordle triggers · P1 moves Legion Rearguard #9 to Trifarian War Camp
+                  Showdown at Trifarian War Camp (P1 first) · P1 controls Trifarian War Camp
+                  P1 conquers Trifarian War Camp (+1)
+                  P1 moves Lecturing Yordle #6 to Trifarian War Camp
+                  P1 moves Legion Rearguard #5 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first)
+                  P0 wins combat
+Turn  8  P0  3–2  P0 holds Vilemaw's Lair (+1)
+                  P0 plays Darius, Executioner to base (#11 enters exhausted)
+                  P0 moves Noxus Hopeful #8 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P0 first) · P1 wins combat
+                  P0 moves Shen, Kinkou #7 to Vilemaw's Lair
+Turn  9  P1  3–3  P1 holds Trifarian War Camp (+1) · P1 moves Lecturing Yordle #10 to Trifarian War Camp
+                  P1 plays Stupefy targeting Darius, Executioner #11
+                  P1 plays Hextech Ray targeting Captain Farron #4
+                  P1 moves Legion Rearguard #9 to base · P1 plays Energy Conduit (#12 enters ready)
+                  P1 hides a card at Trifarian War Camp
+                  P1 plays Falling Comet targeting Captain Farron #4
+Turn 10  P0  4–3  P0 holds Vilemaw's Lair (+1) · P0 moves Darius, Executioner #11 to Vilemaw's Lair
+                  P0 plays Draven, Showboat to base (#13 enters exhausted)
+                  P0 plays Soaring Scout to base (#14 enters exhausted)
+                  P0 plays Cleave targeting Soaring Scout #14
+Turn 11  P1  4–4  P1 holds Trifarian War Camp (+1)
+                  P1 plays Kai'Sa, Survivor (accelerated) to Trifarian War Camp (#15 enters ready)
+                  P1 moves Legion Rearguard #9 to Trifarian War Camp
+                  P1 moves Kai'Sa, Survivor #15 to base · P1 moves Lecturing Yordle #10 to base
+Turn 12  P0  6–4  P0 holds Vilemaw's Lair (+1)
+                  P0 moves Draven, Showboat #13 + Soaring Scout #14 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P0 first) · P0 Soaring Scout triggers · P0 wins combat
+                  P0 controls Trifarian War Camp · P0 conquers Trifarian War Camp (+1)
+                  P0 plays Blazing Scorcher to Trifarian War Camp (#16 enters exhausted)
+                  P0 plays Iron Ballista (#17 enters exhausted)
+Turn 13  P1  6–4  P1 plays Magma Wurm to base (#18 enters exhausted)
+                  P1 moves Kai'Sa, Survivor #15 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first)
+                  P0 wins combat · P1 moves Lecturing Yordle #10 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P1 first) · P0 wins combat
+                  P1 plays Sprite Mother to base (#19 enters ready) · P1 Sprite Mother triggers
+                  P1 summons Sprite #20 ready at base · P1 moves Sprite #20 to Vilemaw's Lair
+                  Combat at Vilemaw's Lair (P1 first) · P0 wins combat
+                  P1 moves Sprite Mother #19 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P1 first) · P0 wins combat
+Turn 14  P0  8–4  P0 holds Trifarian War Camp (+1) · P0 holds Vilemaw's Lair (+1)
+P0 wins. Verified 123 decisions.

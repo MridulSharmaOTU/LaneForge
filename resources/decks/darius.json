@@ -1,0 +1,37 @@
+{
+  "legend": "Darius, Hand of Noxus",
+  "champion": "Darius, Executioner",
+  "main": {
+    "Blazing Scorcher": 2,
+    "Legion Rearguard": 3,
+    "Noxus Hopeful": 3,
+    "Pouty Poro": 2,
+    "Captain Farron": 2,
+    "Draven, Showboat": 1,
+    "Daring Poro": 2,
+    "Faithful Manufactor": 1,
+    "Vanguard Captain": 1,
+    "Petty Officer": 1,
+    "Soaring Scout": 2,
+    "Trifarian Gloryseeker": 2,
+    "Vanguard Sergeant": 1,
+    "Shen, Kinkou": 3,
+    "Darius, Executioner": 1,
+    "Cleave": 2,
+    "Hextech Ray": 2,
+    "Thermo Beam": 1,
+    "Vengeance": 2,
+    "Grand Strategem": 1,
+    "Iron Ballista": 2,
+    "Seal of Unity": 2
+  },
+  "runes": {
+    "Fury Rune": 6,
+    "Order Rune": 6
+  },
+  "battlefields": [
+    "Trifarian War Camp",
+    "Windswept Hillock",
+    "Aspirant's Climb"
+  ]
+}

@@ -1,0 +1,343 @@
+P0 Lee Sin, Blind Monk vs P1 Kai'Sa, Daughter of the Void
+P0  Lee Sin, Centered  ·  Targon's Peak
+P1  Kai'Sa, Survivor  ·  Bandle Tree
+Goal 8  ·  Scores in P0–P1 order
+Mulligan     0–0  P0 redraws 1 · P1 redraws 2
+Turn  1  P0  0–0  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn  2  P1  0–0  Awaken · Beginning · Scoring · Channel · P1 channels 3 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Watchful Sentry to base
+                  P1 pays 2 energy, exhaust runes 3, 4 · #1 enters exhausted · P1 priority (main)
+                  Ending · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  3  P0  0–0  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn  4  P1  0–1  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Pouty Poro to base
+                  P1 pays 2 energy, exhaust runes 3, 4 · #2 enters exhausted · P1 priority (main)
+                  P1 moves Watchful Sentry #1 to Targon's Peak · Showdown at Targon's Peak (P1 first)
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 plays Rune Prison targeting Watchful Sentry #1
+                  P0 pays 2 energy, 1 Calm power, exhaust runes 1, 2, recycle runes 1
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Rune Prison · P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus
+                  P0 priority (showdown) · P0 passes · P1 controls Targon's Peak
+                  P1 conquers Targon's Peak (+1) · P1 Targon's Peak triggers · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Targon's Peak
+                  P1 priority (main) · P1 plays Energy Conduit · P1 pays 3 energy, exhaust runes 5, 8, 9
+                  #3 enters ready · P1 priority (main) · Ending
+                  P1 delayed Targon's Peak triggers on runes 2, 3 · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Targon's Peak · P0 readies rune 2
+                  P1 readies rune 3 · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  5  P0  0–1  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 plays Mask of Foresight
+                  P0 pays 2 energy, exhaust runes 2, 6 · #4 enters ready · P0 priority (main) · Ending
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  6  P1  0–2  Awaken · Beginning · Scoring · P1 holds Targon's Peak (+1) · Channel
+                  P1 channels 2 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  P1 moves Pouty Poro #2 to Targon's Peak · P1 priority (main)
+                  P1 plays Kai'Sa, Survivor to base
+                  P1 pays 4 energy, exhaust gear 3, exhaust runes 3, 4, 5 · #5 enters exhausted
+                  P1 priority (main) · P1 moves Watchful Sentry #1 to base · P1 priority (main)
+                  P1 plays Kai'Sa, Survivor to base · P1 pays 4 energy, exhaust runes 8, 9, 12, 13
+                  #6 enters exhausted · P1 priority (main) · P1 hides a card at Targon's Peak
+                  P1 pays 0 energy, 1 any power, recycle runes 3 · P1 priority (main) · Ending
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  7  P0  1–2  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main)
+                  P0 plays Lee Sin, Centered (accelerated) to base
+                  P0 pays 7 energy, 1 Body power, exhaust runes 2, 6, 7, 10, 11, 14, 15, recycle runes 10
+                  #7 enters ready · P0 priority (main) · P0 moves Lee Sin, Centered #7 to Targon's Peak
+                  Combat at Targon's Peak (P0 first) · P0 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P0 priority (showdown) · P0 passes · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 assigns 7 to #2 · P1 assigns 2 to #7
+                  Deal simultaneous combat damage · Pouty Poro #2 dies · Heal all units · P0 wins combat
+                  P0 controls Targon's Peak · P0 conquers Targon's Peak (+1) · P0 Targon's Peak triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Targon's Peak · P0 priority (main) · Ending
+                  P0 delayed Targon's Peak triggers on runes 11, 13 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Targon's Peak · P0 readies rune 11
+                  P1 readies rune 13 · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  8  P1  1–2  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main)
+                  P1 moves Watchful Sentry #1 + Kai'Sa, Survivor #5 + Kai'Sa, Survivor #6 to Targon's Peak
+                  Combat at Targon's Peak (P1 first) · P1 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P1 priority (showdown) · P1 passes · P0 Focus
+                  P0 priority (showdown) · P0 plays Flurry of Blades
+                  P0 pays 1 energy, exhaust runes 11 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Flurry of Blades
+                  Flurry of Blades deals 1 to #1 · Flurry of Blades deals 1 to #5
+                  Flurry of Blades deals 1 to #6 · Flurry of Blades deals 1 to #7
+                  Watchful Sentry #1 dies · P1 Watchful Sentry triggers · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Watchful Sentry · P1 draws 1
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 assigns 8 to #7 · P0 assigns 3 to #5 · P0 assigns 4 to #6
+                  Deal simultaneous combat damage · Kai'Sa, Survivor #5 dies · Kai'Sa, Survivor #6 dies
+                  Lee Sin, Centered #7 dies · Heal all units · Combat has No Result (empty)
+                  Targon's Peak uncontrolled · P1 priority (main) · P1 plays Energy Conduit
+                  P1 pays 3 energy, exhaust gear 3, exhaust runes 4, 5 · #8 enters ready
+                  P1 priority (main) · P1 plays Legion Rearguard to base
+                  P1 pays 2 energy, exhaust gear 8, exhaust runes 8 · #9 enters exhausted
+                  P1 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn  9  P0  1–2  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 plays Deadbloom Predator to base
+                  P0 pays 8 energy, 2 Body power, exhaust runes 2, 6, 7, 11, 14, 15, 18, 19, recycle runes 14, 15
+                  #10 enters exhausted · P0 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn 10  P1  1–3  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main)
+                  P1 moves Legion Rearguard #9 to Targon's Peak · Showdown at Targon's Peak (P1 first)
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 controls Targon's Peak · P1 conquers Targon's Peak (+1)
+                  P1 Targon's Peak triggers · P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 passes · P1 resolves Targon's Peak · P1 priority (main)
+                  P1 plays Stupefy targeting Deadbloom Predator #10
+                  P1 pays 1 energy, 1 any power, exhaust Legend, exhaust gear 3 · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Stupefy · P1 draws 1
+                  P1 priority (main) · P1 plays Progress Day
+                  P1 pays 6 energy, 1 Mind power, exhaust gear 8, exhaust runes 4, 5, 8, 9, 12, recycle runes 4
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Progress Day · P1 draws 4 · P1 priority (main)
+                  P1 plays Legion Rearguard (accelerated) to Targon's Peak
+                  P1 pays 3 energy, 1 Fury power, exhaust runes 13, 16, 17, recycle runes 5
+                  #11 enters ready · P1 priority (main) · P1 plays Pouty Poro to base
+                  P1 pays 2 energy, exhaust runes 20, 21 · #12 enters exhausted · P1 priority (main)
+                  P1 moves Legion Rearguard #11 to base · P1 priority (main)
+                  P1 hides a card at Targon's Peak · P1 pays 0 energy, 1 any power, recycle runes 8
+                  P1 priority (main) · Ending · P1 delayed Targon's Peak triggers on runes 20, 21
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Targon's Peak · P1 readies rune 20 · P1 readies rune 21 · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn 11  P0  2–3  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main)
+                  P0 activates Lee Sin, Blind Monk targeting Deadbloom Predator #10
+                  P0 pays 1 energy, exhaust runes 2 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Lee Sin, Blind Monk · P0 priority (main)
+                  P0 plays Stalwart Poro to base · P0 pays 2 energy, exhaust runes 6, 7
+                  #13 enters exhausted · P0 priority (main) · P0 plays Sona, Harmonious to base
+                  P0 pays 4 energy, 1 Calm power, exhaust runes 11, 18, 19, 22, recycle runes 2
+                  #14 enters exhausted · P0 priority (main)
+                  P0 moves Deadbloom Predator #10 to Targon's Peak · Combat at Targon's Peak (P0 first)
+                  P0 Focus · P0 Mask of Foresight triggers · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Mask of Foresight
+                  P0 priority (showdown) · P0 passes · P1 Focus · P1 priority (showdown)
+                  P1 plays Consult the Past from hiding · P1 pays 0 energy · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Consult the Past
+                  P1 draws 2 · P0 Focus · P0 priority (showdown) · P0 passes · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 assigns 10 to #9 · P1 assigns 2 to #10
+                  Deal simultaneous combat damage · Legion Rearguard #9 dies · Heal all units
+                  P0 wins combat · P0 controls Targon's Peak · P0 conquers Targon's Peak (+1)
+                  P0 Targon's Peak triggers · P0 priority (chain) · P0 passes · P1 priority (chain)
+                  P1 passes · P0 resolves Targon's Peak · P0 priority (main) · Ending
+                  P0 delayed Targon's Peak triggers on runes 19, 22 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Targon's Peak · P0 readies rune 19
+                  P0 readies rune 22 · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 12  P1  2–4  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main)
+                  P1 plays Blazing Scorcher (accelerated) to base
+                  P1 pays 6 energy, 1 Fury power, exhaust gear 3, 8, exhaust runes 9, 12, 13, 16, recycle runes 9
+                  #15 enters ready · P1 priority (main)
+                  P1 moves Pouty Poro #12 + Blazing Scorcher #15 to Bandle Tree
+                  Showdown at Bandle Tree (P1 first) · P1 Focus · P1 priority (showdown) · P1 passes
+                  P0 Focus · P0 priority (showdown) · P0 passes · P1 controls Bandle Tree
+                  P1 conquers Bandle Tree (+1) · P1 priority (main)
+                  P1 moves Legion Rearguard #11 to Bandle Tree · P1 priority (main)
+                  P1 plays Jeweled Colossus to base · P1 pays 5 energy, exhaust runes 17, 20, 21, 24, 25
+                  #16 enters exhausted · P1 Jeweled Colossus triggers · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Jeweled Colossus · P1 priority (main)
+                  Ending · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 13  P0  3–4  Awaken · Beginning · Scoring · P0 holds Targon's Peak (+1) · Channel
+                  P0 channels 2 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 moves Deadbloom Predator #10 to base · Targon's Peak uncontrolled
+                  P0 priority (main) · P0 activates Lee Sin, Blind Monk targeting Deadbloom Predator #10
+                  P0 pays 1 energy, exhaust runes 6 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Lee Sin, Blind Monk · P0 priority (main)
+                  P0 moves Sona, Harmonious #14 to Targon's Peak · Showdown at Targon's Peak (P0 first)
+                  P0 Focus · P0 priority (showdown) · P0 plays Discipline targeting Legion Rearguard #11
+                  P0 pays 2 energy, exhaust runes 7, 11 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Discipline · P0 draws 1 · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown) · P0 passes
+                  P0 controls Targon's Peak · P0 priority (main)
+                  P0 moves Stalwart Poro #13 to Targon's Peak · P0 priority (main) · P0 plays Confront
+                  P0 pays 2 energy, exhaust runes 18, 19 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Confront · P0 draws 1
+                  P0 priority (main) · P0 plays Pakaa Cub to base
+                  P0 pays 3 energy, exhaust runes 22, 23, 26 · #17 enters ready · P0 priority (main)
+                  P0 moves Pakaa Cub #17 to Bandle Tree · Combat at Bandle Tree (P0 first) · P0 Focus
+                  P0 Mask of Foresight triggers · P0 priority (chain) · P0 passes · P1 priority (chain)
+                  P1 passes · P0 resolves Mask of Foresight · P0 priority (showdown) · P0 passes
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 assigns 4 to #11
+                  P1 assigns 11 to #17 · Deal simultaneous combat damage · Legion Rearguard #11 dies
+                  Pakaa Cub #17 dies · Heal all units · P1 wins combat · P0 priority (main) · Ending
+                  P0 Sona, Harmonious triggers on runes 26, 27 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Sona, Harmonious · P0 readies rune 26
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 14  P1  3–5  Awaken · Beginning · Scoring · P1 holds Bandle Tree (+1) · Channel
+                  P1 channels 2 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  Ending · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 15  P0  4–5  Awaken · Beginning · Scoring · P0 holds Targon's Peak (+1) · Channel
+                  P0 channels 2 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 activates Lee Sin, Blind Monk targeting Deadbloom Predator #10
+                  P0 pays 1 energy, exhaust runes 6 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 plays Smoke Screen targeting Pouty Poro #12
+                  P1 pays 2 energy, 1 Mind power, exhaust Legend, exhaust gear 3, 8
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Smoke Screen · P0 priority (chain) · P0 passes · P1 priority (chain)
+                  P1 passes · P0 resolves Lee Sin, Blind Monk · P0 priority (main)
+                  P0 moves Sona, Harmonious #14 to base · P0 priority (main)
+                  P0 plays Bilgewater Bully to base
+                  P0 pays 6 energy, exhaust runes 7, 11, 18, 19, 22, 23 · #18 enters exhausted
+                  P0 priority (main) · P0 moves Deadbloom Predator #10 to Targon's Peak
+                  P0 priority (main) · P0 moves Stalwart Poro #13 to base · P0 priority (main) · Ending
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 16  P1  4–6  Awaken · Beginning · Scoring · P1 holds Bandle Tree (+1) · Channel
+                  P1 channels 2 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  P1 plays Mega-Mech to Bandle Tree
+                  P1 pays 7 energy, exhaust gear 3, 8, exhaust runes 12, 13, 16, 17, 20
+                  #19 enters exhausted · P1 priority (main) · P1 moves Blazing Scorcher #15 to base
+                  P1 priority (main) · P1 moves Jeweled Colossus #16 to Targon's Peak
+                  Combat at Targon's Peak (P1 first) · P1 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P1 priority (showdown)
+                  P1 plays Void Seeker targeting Pouty Poro #12
+                  P1 pays 3 energy, 1 Fury power, exhaust Legend, exhaust runes 21, 24, 25
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Void Seeker · Void Seeker deals 4 to #12 · P1 draws 1
+                  Pouty Poro #12 dies · P0 Focus · P0 priority (showdown) · P0 passes · P1 Focus
+                  P1 priority (showdown) · P1 plays Stupefy targeting Stalwart Poro #13
+                  P1 pays 1 energy, exhaust runes 28 · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Stupefy · P1 draws 1 · P0 Focus
+                  P0 priority (showdown) · P0 passes · P1 Focus · P1 priority (showdown) · P1 passes
+                  P1 assigns 5 to #10 · P0 assigns 10 to #16 · Deal simultaneous combat damage
+                  Jeweled Colossus #16 dies · Heal all units · P0 wins combat · P1 priority (main)
+                  P1 plays Noxus Hopeful to Bandle Tree · P1 pays 2 energy, exhaust runes 29, 32
+                  #20 enters exhausted · P1 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn 17  P0  5–6  Awaken · Beginning · Scoring · P0 holds Targon's Peak (+1) · Channel
+                  P0 channels 1 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 activates Lee Sin, Blind Monk targeting Deadbloom Predator #10
+                  P0 pays 1 energy, exhaust runes 6 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Lee Sin, Blind Monk · P0 priority (main)
+                  P0 moves Deadbloom Predator #10 to base · Targon's Peak uncontrolled
+                  P0 priority (main) · P0 moves Sona, Harmonious #14 to Targon's Peak
+                  Showdown at Targon's Peak (P0 first) · P0 Focus · P0 priority (showdown) · P0 passes
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 controls Targon's Peak
+                  P0 priority (main) · P0 moves Bilgewater Bully #18 to Bandle Tree
+                  Combat at Bandle Tree (P0 first) · P0 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P0 priority (showdown) · P0 passes · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 assigns 4 to #20 · P0 assigns 3 to #19
+                  P1 assigns 12 to #18 · Deal simultaneous combat damage · Bilgewater Bully #18 dies
+                  Noxus Hopeful #20 dies · Heal all units · P1 wins combat · P0 priority (main)
+                  P0 moves Stalwart Poro #13 to Targon's Peak · P0 priority (main) · P0 plays Confront
+                  P0 pays 2 energy, exhaust runes 7, 11 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Confront · P0 draws 1
+                  P0 priority (main) · P0 plays Tasty Faefolk to base
+                  P0 pays 7 energy, exhaust runes 18, 19, 22, 23, 26, 27, 30 · #21 enters ready
+                  P0 priority (main) · P0 moves Tasty Faefolk #21 to Targon's Peak · P0 priority (main)
+                  P0 plays Seal of Focus · P0 pays 0 energy, 1 Calm power, recycle runes 6
+                  #22 enters ready · P0 priority (main) · P0 plays Confront
+                  P0 pays 2 energy, exhaust runes 31, 34 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Confront · P0 draws 1
+                  P0 priority (main) · Ending · P0 Sona, Harmonious triggers on runes 27
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Sona, Harmonious · P0 readies rune 27 · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn 18  P1  5–7  Awaken · Beginning · Scoring · P1 holds Bandle Tree (+1) · Channel
+                  P1 channels 0 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  P1 moves Blazing Scorcher #15 to Bandle Tree · P1 priority (main)
+                  P1 moves Mega-Mech #19 to base · P1 priority (main)
+                  P1 plays Malzahar, Fanatic to Bandle Tree
+                  P1 pays 4 energy, exhaust gear 3, 8, exhaust runes 12, 13 · #23 enters exhausted
+                  P1 priority (main) · P1 plays Watchful Sentry to Bandle Tree
+                  P1 pays 2 energy, exhaust runes 16, 17 · #24 enters exhausted · P1 priority (main)
+                  P1 plays Consult the Past · P1 pays 4 energy, exhaust runes 20, 21, 24, 25
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Consult the Past · P1 draws 2 · P1 priority (main)
+                  P1 plays Watchful Sentry to base · P1 pays 2 energy, exhaust runes 28, 29
+                  #25 enters exhausted · P1 priority (main) · P1 plays Seal of Insight
+                  P1 pays 0 energy, 1 Mind power, recycle runes 12 · #26 enters ready
+                  P1 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn 19  P0  7–7  Awaken · Beginning · Scoring · P0 holds Targon's Peak (+1) · Channel
+                  P0 channels 1 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 activates Lee Sin, Blind Monk targeting Deadbloom Predator #10
+                  P0 pays 1 energy, exhaust runes 7 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Lee Sin, Blind Monk · P0 priority (main)
+                  P0 plays Lee Sin, Centered to base
+                  P0 pays 6 energy, exhaust runes 11, 18, 19, 22, 23, 26 · #27 enters exhausted
+                  P0 priority (main) · P0 moves Tasty Faefolk #21 to base · P0 priority (main)
+                  P0 moves Deadbloom Predator #10 to Bandle Tree · Combat at Bandle Tree (P0 first)
+                  P0 Focus · P0 Mask of Foresight triggers · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Mask of Foresight
+                  P0 priority (showdown) · P0 passes · P1 Focus · P1 priority (showdown) · P1 passes
+                  P0 assigns 1 to #24 · P0 assigns 3 to #23 · P0 assigns 6 to #15 · P1 assigns 9 to #10
+                  Deal simultaneous combat damage · Blazing Scorcher #15 dies
+                  Malzahar, Fanatic #23 dies · Watchful Sentry #24 dies · Heal all units
+                  P1 Watchful Sentry triggers · P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 passes · P1 resolves Watchful Sentry · P1 draws 1 · P0 wins combat
+                  P0 controls Bandle Tree · P0 conquers Bandle Tree (+1) · P0 priority (main)
+                  P0 moves Sona, Harmonious #14 to base · P0 priority (main)
+                  P0 plays Wielder of Water to base · P0 pays 3 energy, exhaust runes 27, 30, 31
+                  #28 enters exhausted · P0 priority (main) · P0 moves Stalwart Poro #13 to base
+                  Targon's Peak uncontrolled · P0 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn 20  P1  7–7  Awaken · Beginning · Scoring · Channel · P1 channels 1 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main)
+                  P1 moves Watchful Sentry #25 to Targon's Peak · Showdown at Targon's Peak (P1 first)
+                  P1 Focus · P1 priority (showdown)
+                  P1 plays Falling Comet targeting Deadbloom Predator #10
+                  P1 pays 5 energy, 1 any power, exhaust gear 3, 8, 26, exhaust runes 13, 16, 17
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Falling Comet · Falling Comet deals 6 to #10 · P0 Focus
+                  P0 priority (showdown) · P0 passes · P1 Focus · P1 priority (showdown) · P1 passes
+                  P1 controls Targon's Peak · P1 conquers Targon's Peak (draw instead) · P1 draws 1
+                  P1 Targon's Peak triggers · P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 passes · P1 resolves Targon's Peak · P1 priority (main)
+                  P1 plays Kai'Sa, Survivor to base · P1 pays 4 energy, exhaust runes 20, 21, 24, 25
+                  #29 enters exhausted · P1 priority (main) · P1 moves Mega-Mech #19 to Bandle Tree
+                  Combat at Bandle Tree (P1 first) · P1 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P1 priority (showdown) · P1 passes · P0 Focus
+                  P0 priority (showdown) · P0 passes · P1 assigns 8 to #10 · P0 assigns 10 to #19
+                  Deal simultaneous combat damage · Deadbloom Predator #10 dies · Mega-Mech #19 dies
+                  Heal all units · Combat has No Result (empty) · Bandle Tree uncontrolled
+                  P1 priority (main) · P1 plays Noxus Hopeful to base
+                  P1 pays 2 energy, exhaust runes 28, 29 · #30 enters exhausted · P1 priority (main)
+                  P1 plays Seal of Rage · P1 pays 0 energy, 1 Fury power, recycle runes 13
+                  #31 enters ready · P1 priority (main) · Ending
+                  P1 delayed Targon's Peak triggers on runes 35, 36 · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Targon's Peak · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn 21  P0  8–7  Awaken · Beginning · Scoring · Channel · P0 channels 0 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 moves Tasty Faefolk #21 to Targon's Peak
+                  Combat at Targon's Peak (P0 first) · P0 Focus · P0 Mask of Foresight triggers
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Mask of Foresight · P0 priority (showdown) · P0 passes · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 assigns 7 to #25 · P1 assigns 1 to #21
+                  Deal simultaneous combat damage · Watchful Sentry #25 dies · Heal all units
+                  P1 Watchful Sentry triggers · P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 passes · P1 resolves Watchful Sentry · P1 draws 1 · P0 wins combat
+                  P0 controls Targon's Peak · P0 conquers Targon's Peak (draw instead) · P0 draws 1
+                  P0 Targon's Peak triggers · P0 priority (chain) · P0 passes · P1 priority (chain)
+                  P1 plays Stupefy targeting Wielder of Water #28 · P1 pays 1 energy, exhaust runes 32
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Stupefy · P1 draws 1 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Targon's Peak · P0 priority (main)
+                  P0 moves Sona, Harmonious #14 + Lee Sin, Centered #27 + Wielder of Water #28 to Bandle Tree
+                  Showdown at Bandle Tree (P0 first) · P0 Focus · P0 priority (showdown) · P0 passes
+                  P1 Focus · P1 priority (showdown)
+                  P1 plays Hextech Ray targeting Sona, Harmonious #14
+                  P1 pays 1 energy, 1 Fury power, exhaust gear 31, exhaust runes 33
+                  P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 plays Wind Wall targeting Hextech Ray
+                  P0 pays 3 energy, 2 Calm power, exhaust gear 22, exhaust runes 7, 11, 18, recycle runes 7
+                  P0 priority (chain) · P0 passes · P1 priority (chain) · P1 passes
+                  P0 resolves Wind Wall · P0 counters Hextech Ray · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 Focus · P1 priority (showdown) · P1 passes · P0 controls Bandle Tree
+                  P0 conquers Bandle Tree (+1)
+P0 wins. Verified 289 decisions.

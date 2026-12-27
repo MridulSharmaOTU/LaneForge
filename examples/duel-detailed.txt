@@ -1,0 +1,175 @@
+P0 Darius, Hand of Noxus vs P1 Kai'Sa, Daughter of the Void
+P0  Darius, Executioner  ·  Trifarian War Camp
+P1  Kai'Sa, Survivor  ·  Vilemaw's Lair
+Goal 8  ·  Scores in P0–P1 order
+Mulligan     0–0  P1 redraws 1 · P0 redraws 1
+Turn  1  P1  0–0  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Pouty Poro to base
+                  P1 pays 2 energy, exhaust runes 1, 2 · #1 enters exhausted · P1 priority (main)
+                  Ending · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  2  P0  0–0  Awaken · Beginning · Scoring · Channel · P0 channels 3 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 plays Shen, Kinkou to base
+                  P0 pays 3 energy, 1 Order power, exhaust runes 3, 4, 5, recycle runes 4
+                  #2 enters exhausted · P0 priority (main) · Ending · Expiration · Heal all units
+                  Turn effects expire · Empty pools
+Turn  3  P1  0–1  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Kai'Sa, Survivor to base
+                  P1 pays 4 energy, exhaust runes 1, 2, 6, 7 · #3 enters exhausted · P1 priority (main)
+                  P1 moves Pouty Poro #1 to Vilemaw's Lair · Showdown at Vilemaw's Lair (P1 first)
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 controls Vilemaw's Lair · P1 conquers Vilemaw's Lair (+1)
+                  P1 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn  4  P0  1–1  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 plays Captain Farron to base
+                  P0 pays 4 energy, 1 Fury power, exhaust runes 3, 5, 8, 9, recycle runes 3
+                  #4 enters exhausted · P0 priority (main) · P0 moves Shen, Kinkou #2 to Vilemaw's Lair
+                  Combat at Vilemaw's Lair (P0 first) · P0 Focus · P0 priority (showdown) · P0 passes
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 assigns 3 to #1
+                  P1 assigns 2 to #2 · Deal simultaneous combat damage · Pouty Poro #1 dies
+                  Heal all units · P0 wins combat · P0 controls Vilemaw's Lair
+                  P0 conquers Vilemaw's Lair (+1) · P0 priority (main) · Ending · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn  5  P1  1–1  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Legion Rearguard to base
+                  P1 pays 2 energy, exhaust runes 1, 2 · #5 enters exhausted · P1 priority (main)
+                  P1 moves Kai'Sa, Survivor #3 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first)
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 assigns 4 to #2 · P0 assigns 5 to #3 · Deal simultaneous combat damage
+                  Kai'Sa, Survivor #3 dies · Heal all units · P0 wins combat · P1 priority (main)
+                  P1 plays Lecturing Yordle to base · P1 pays 3 energy, exhaust runes 6, 7, 10
+                  #6 enters exhausted · P1 Lecturing Yordle triggers · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Lecturing Yordle · P1 draws 1
+                  P1 priority (main) · P1 plays Hextech Ray targeting Shen, Kinkou #2
+                  P1 pays 1 energy, 1 Fury power, exhaust Legend, exhaust runes 11 · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Hextech Ray
+                  Hextech Ray deals 3 to #2 · Shen, Kinkou #2 dies · Vilemaw's Lair uncontrolled
+                  P1 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn  6  P0  2–1  Awaken · Beginning · Scoring · Channel · P0 channels 2 ready · Draw · P0 draws 1
+                  Main · Empty pools · P0 priority (main) · P0 moves Captain Farron #4 to Vilemaw's Lair
+                  Showdown at Vilemaw's Lair (P0 first) · P0 Focus · P0 priority (showdown)
+                  P0 plays Shen, Kinkou to base
+                  P0 pays 3 energy, 1 Order power, exhaust runes 5, 8, 9, recycle runes 8
+                  #7 enters exhausted · P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus
+                  P0 priority (showdown) · P0 passes · P0 controls Vilemaw's Lair
+                  P0 conquers Vilemaw's Lair (+1) · P0 priority (main) · P0 plays Noxus Hopeful to base
+                  P0 pays 2 energy, exhaust Legend, exhaust runes 12 · #8 enters exhausted
+                  P0 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn  7  P1  2–2  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main)
+                  P1 plays Legion Rearguard (accelerated) to base
+                  P1 pays 3 energy, 1 Fury power, exhaust runes 1, 2, 6, recycle runes 1
+                  #9 enters ready · P1 priority (main) · P1 plays Lecturing Yordle to base
+                  P1 pays 3 energy, exhaust runes 7, 10, 11 · #10 enters exhausted
+                  P1 Lecturing Yordle triggers · P1 priority (chain) · P1 passes · P0 priority (chain)
+                  P0 passes · P1 resolves Lecturing Yordle · P1 draws 1 · P1 priority (main)
+                  P1 moves Legion Rearguard #9 to Trifarian War Camp
+                  Showdown at Trifarian War Camp (P1 first) · P1 Focus · P1 priority (showdown)
+                  P1 passes · P0 Focus · P0 priority (showdown) · P0 passes
+                  P1 controls Trifarian War Camp · P1 conquers Trifarian War Camp (+1)
+                  P1 priority (main) · P1 moves Lecturing Yordle #6 to Trifarian War Camp
+                  P1 priority (main) · P1 moves Legion Rearguard #5 to Vilemaw's Lair
+                  Combat at Vilemaw's Lair (P1 first) · P1 Focus · P1 priority (showdown) · P1 passes
+                  P0 Focus · P0 priority (showdown) · P0 passes · P1 assigns 2 to #4
+                  P0 assigns 5 to #5 · Deal simultaneous combat damage · Legion Rearguard #5 dies
+                  Heal all units · P0 wins combat · P1 priority (main) · Ending · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn  8  P0  3–2  Awaken · Beginning · Scoring · P0 holds Vilemaw's Lair (+1) · Channel
+                  P0 channels 2 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 plays Darius, Executioner to base
+                  P0 pays 6 energy, 1 Order power, exhaust runes 5, 9, 12, 13, 16, 17, recycle runes 13
+                  #11 enters exhausted · P0 priority (main)
+                  P0 moves Noxus Hopeful #8 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P0 first) · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 Focus · P1 priority (showdown) · P1 passes · P0 assigns 3 to #6
+                  P0 assigns 2 to #9 · P1 assigns 6 to #8 · Deal simultaneous combat damage
+                  Lecturing Yordle #6 dies · Noxus Hopeful #8 dies · Heal all units · P1 wins combat
+                  P0 priority (main) · P0 moves Shen, Kinkou #7 to Vilemaw's Lair · P0 priority (main)
+                  Ending · Expiration · Heal all units · Turn effects expire · Empty pools
+Turn  9  P1  3–3  Awaken · Beginning · Scoring · P1 holds Trifarian War Camp (+1) · Channel
+                  P1 channels 2 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  P1 moves Lecturing Yordle #10 to Trifarian War Camp · P1 priority (main)
+                  P1 plays Stupefy targeting Darius, Executioner #11 · P1 pays 1 energy, exhaust runes 2
+                  P1 priority (chain) · P1 passes · P0 priority (chain) · P0 passes
+                  P1 resolves Stupefy · P1 draws 1 · P1 priority (main)
+                  P1 plays Hextech Ray targeting Captain Farron #4
+                  P1 pays 1 energy, 1 Fury power, exhaust Legend, exhaust runes 6 · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Hextech Ray
+                  Hextech Ray deals 3 to #4 · P1 priority (main) · P1 moves Legion Rearguard #9 to base
+                  P1 priority (main) · P1 plays Energy Conduit
+                  P1 pays 3 energy, exhaust runes 7, 10, 11 · #12 enters ready · P1 priority (main)
+                  P1 hides a card at Trifarian War Camp · P1 pays 0 energy, 1 any power, recycle runes 2
+                  P1 priority (main) · P1 plays Falling Comet targeting Captain Farron #4
+                  P1 pays 5 energy, exhaust gear 12, exhaust runes 14, 15, 18, 19 · P1 priority (chain)
+                  P1 passes · P0 priority (chain) · P0 passes · P1 resolves Falling Comet
+                  Falling Comet deals 6 to #4 · Captain Farron #4 dies · P1 priority (main) · Ending
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 10  P0  4–3  Awaken · Beginning · Scoring · P0 holds Vilemaw's Lair (+1) · Channel
+                  P0 channels 2 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 moves Darius, Executioner #11 to Vilemaw's Lair · P0 priority (main)
+                  P0 plays Draven, Showboat to base
+                  P0 pays 5 energy, 1 Fury power, exhaust runes 5, 9, 12, 16, 17, recycle runes 5
+                  #13 enters exhausted · P0 priority (main) · P0 plays Soaring Scout to base
+                  P0 pays 2 energy, exhaust Legend, exhaust runes 20 · #14 enters exhausted
+                  P0 priority (main) · P0 plays Cleave targeting Soaring Scout #14
+                  P0 pays 1 energy, exhaust runes 21 · P0 priority (chain) · P0 passes
+                  P1 priority (chain) · P1 passes · P0 resolves Cleave · P0 priority (main) · Ending
+                  Expiration · Heal all units · Turn effects expire · Empty pools
+Turn 11  P1  4–4  Awaken · Beginning · Scoring · P1 holds Trifarian War Camp (+1) · Channel
+                  P1 channels 2 ready · Draw · P1 draws 1 · Main · Empty pools · P1 priority (main)
+                  P1 plays Kai'Sa, Survivor (accelerated) to Trifarian War Camp
+                  P1 pays 5 energy, 1 Fury power, exhaust gear 12, exhaust runes 6, 7, 10, 11, recycle runes 10
+                  #15 enters ready · P1 priority (main)
+                  P1 moves Legion Rearguard #9 to Trifarian War Camp · P1 priority (main)
+                  P1 moves Kai'Sa, Survivor #15 to base · P1 priority (main)
+                  P1 moves Lecturing Yordle #10 to base · P1 priority (main) · Ending · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn 12  P0  6–4  Awaken · Beginning · Scoring · P0 holds Vilemaw's Lair (+1) · Channel
+                  P0 channels 2 ready · Draw · P0 draws 1 · Main · Empty pools · P0 priority (main)
+                  P0 moves Draven, Showboat #13 + Soaring Scout #14 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P0 first) · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 Focus · P1 priority (showdown) · P1 passes · P0 assigns 11 to #9
+                  P1 assigns 2 to #14 · P1 assigns 1 to #13 · Deal simultaneous combat damage
+                  Legion Rearguard #9 dies · Soaring Scout #14 dies · Heal all units
+                  P0 Soaring Scout triggers · P0 priority (chain) · P0 passes · P1 priority (chain)
+                  P1 passes · P0 resolves Soaring Scout · P0 channels 1 exhausted · P0 wins combat
+                  P0 controls Trifarian War Camp · P0 conquers Trifarian War Camp (+1)
+                  P0 priority (main) · P0 plays Blazing Scorcher to Trifarian War Camp
+                  P0 pays 5 energy, exhaust runes 9, 12, 16, 17, 20 · #16 enters exhausted
+                  P0 priority (main) · P0 plays Iron Ballista
+                  P0 pays 3 energy, exhaust Legend, exhaust runes 21, 24 · #17 enters exhausted
+                  P0 priority (main) · Ending · Expiration · Heal all units · Turn effects expire
+                  Empty pools
+Turn 13  P1  6–4  Awaken · Beginning · Scoring · Channel · P1 channels 2 ready · Draw · P1 draws 1
+                  Main · Empty pools · P1 priority (main) · P1 plays Magma Wurm to base
+                  P1 pays 8 energy, 1 Fury power, exhaust gear 12, exhaust runes 6, 7, 11, 14, 15, 18, 19, recycle runes 11
+                  #18 enters exhausted · P1 priority (main)
+                  P1 moves Kai'Sa, Survivor #15 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first)
+                  P1 Focus · P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown)
+                  P0 passes · P1 assigns 4 to #7 · P0 assigns 12 to #15
+                  Deal simultaneous combat damage · Kai'Sa, Survivor #15 dies · Heal all units
+                  P0 wins combat · P1 priority (main)
+                  P1 moves Lecturing Yordle #10 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P1 first) · P1 Focus · P1 priority (showdown)
+                  P1 passes · P0 Focus · P0 priority (showdown) · P0 passes · P1 assigns 3 to #13
+                  P0 assigns 16 to #10 · Deal simultaneous combat damage · Lecturing Yordle #10 dies
+                  Heal all units · P0 wins combat · P1 priority (main) · P1 plays Sprite Mother to base
+                  P1 pays 4 energy, 1 Mind power, exhaust runes 22, 23, 27, 28, recycle runes 6
+                  #19 enters ready · P1 Sprite Mother triggers · P1 priority (chain) · P1 passes
+                  P0 priority (chain) · P0 passes · P1 resolves Sprite Mother
+                  P1 summons Sprite #20 ready at base · P1 priority (main)
+                  P1 moves Sprite #20 to Vilemaw's Lair · Combat at Vilemaw's Lair (P1 first) · P1 Focus
+                  P1 priority (showdown) · P1 passes · P0 Focus · P0 priority (showdown) · P0 passes
+                  P1 assigns 3 to #7 · P0 assigns 12 to #20 · Deal simultaneous combat damage
+                  Sprite #20 dies · Heal all units · P0 wins combat · P1 priority (main)
+                  P1 moves Sprite Mother #19 to Trifarian War Camp
+                  Combat at Trifarian War Camp (P1 first) · P1 Focus · P1 priority (showdown)
+                  P1 passes · P0 Focus · P0 priority (showdown) · P0 passes · P1 assigns 4 to #13
+                  P0 assigns 16 to #19 · Deal simultaneous combat damage · Sprite Mother #19 dies
+                  Heal all units · P0 wins combat · P1 priority (main) · Ending · Expiration
+                  Heal all units · Turn effects expire · Empty pools
+Turn 14  P0  8–4  Awaken · Beginning · Scoring · P0 holds Trifarian War Camp (+1)
+                  P0 holds Vilemaw's Lair (+1)
+P0 wins. Verified 123 decisions.

@@ -1,0 +1,654 @@
+{
+  "games_per_cohort": 250,
+  "first_seed": 1251,
+  "policy": {
+    "decisions": 38661,
+    "games": {
+      "both_active": 250,
+      "both_inactive": 0,
+      "both_played_units_and_moved": 249,
+      "with_combat": 249,
+      "with_burn_out": 0,
+      "battlefield_win": 250,
+      "burn_out_win": 0,
+      "other_win": 0,
+      "draw": 0,
+      "truncated": 0
+    },
+    "seats": [
+      {
+        "wins": 161,
+        "inactive_with_options": 0,
+        "inactive_without_options": 0,
+        "inactive_losses_with_options": 0,
+        "inactive_losses_without_options": 0,
+        "no_play_despite_offer": 0,
+        "no_move_despite_offer": 0,
+        "windows": {
+          "main": {
+            "opportunities": 5864,
+            "acted": 5671,
+            "optional_passes": 193,
+            "forced_passes": 1457,
+            "resource_actions": 0
+          },
+          "focus": {
+            "opportunities": 739,
+            "acted": 234,
+            "optional_passes": 505,
+            "forced_passes": 2299,
+            "resource_actions": 0
+          },
+          "priority": {
+            "opportunities": 949,
+            "acted": 205,
+            "optional_passes": 744,
+            "forced_passes": 4819,
+            "resource_actions": 0
+          },
+          "showdown_priority": {
+            "opportunities": 314,
+            "acted": 50,
+            "optional_passes": 264,
+            "forced_passes": 935,
+            "resource_actions": 0
+          }
+        },
+        "per_game": {
+          "card_plays": {
+            "total": 2797,
+            "min": 5,
+            "median": 11.0,
+            "max": 18,
+            "mean": 11.188
+          },
+          "units_entered": {
+            "total": 1693,
+            "min": 1,
+            "median": 7.0,
+            "max": 14,
+            "mean": 6.772
+          },
+          "tokens_entered": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "abilities_activated": {
+            "total": 991,
+            "min": 0,
+            "median": 4.0,
+            "max": 8,
+            "mean": 3.964
+          },
+          "cards_hidden": {
+            "total": 64,
+            "min": 0,
+            "median": 0.0,
+            "max": 2,
+            "mean": 0.256
+          },
+          "committed_moves": {
+            "total": 2258,
+            "min": 0,
+            "median": 9.0,
+            "max": 20,
+            "mean": 9.032
+          },
+          "units_moved": {
+            "total": 2611,
+            "min": 0,
+            "median": 10.0,
+            "max": 29,
+            "mean": 10.444
+          },
+          "combats_initiated": {
+            "total": 573,
+            "min": 0,
+            "median": 2.0,
+            "max": 7,
+            "mean": 2.292
+          },
+          "noncombat_showdowns_initiated": {
+            "total": 583,
+            "min": 0,
+            "median": 2.0,
+            "max": 6,
+            "mean": 2.332
+          },
+          "combats_won": {
+            "total": 892,
+            "min": 0,
+            "median": 3.0,
+            "max": 9,
+            "mean": 3.568
+          },
+          "holds": {
+            "total": 935,
+            "min": 0,
+            "median": 4.0,
+            "max": 7,
+            "mean": 3.74
+          },
+          "conquers": {
+            "total": 791,
+            "min": 0,
+            "median": 3.0,
+            "max": 7,
+            "mean": 3.164
+          },
+          "battlefield_points": {
+            "total": 1722,
+            "min": 0,
+            "median": 8.0,
+            "max": 9,
+            "mean": 6.888
+          },
+          "burn_outs": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "burn_out_points_received": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "final_points": {
+            "total": 1722,
+            "min": 0,
+            "median": 8.0,
+            "max": 9,
+            "mean": 6.888
+          }
+        }
+      },
+      {
+        "wins": 89,
+        "inactive_with_options": 0,
+        "inactive_without_options": 0,
+        "inactive_losses_with_options": 0,
+        "inactive_losses_without_options": 0,
+        "no_play_despite_offer": 0,
+        "no_move_despite_offer": 0,
+        "windows": {
+          "main": {
+            "opportunities": 6167,
+            "acted": 5878,
+            "optional_passes": 289,
+            "forced_passes": 1387,
+            "resource_actions": 0
+          },
+          "focus": {
+            "opportunities": 963,
+            "acted": 457,
+            "optional_passes": 506,
+            "forced_passes": 2263,
+            "resource_actions": 0
+          },
+          "priority": {
+            "opportunities": 882,
+            "acted": 283,
+            "optional_passes": 599,
+            "forced_passes": 4989,
+            "resource_actions": 0
+          },
+          "showdown_priority": {
+            "opportunities": 180,
+            "acted": 46,
+            "optional_passes": 134,
+            "forced_passes": 1074,
+            "resource_actions": 0
+          }
+        },
+        "per_game": {
+          "card_plays": {
+            "total": 3903,
+            "min": 6,
+            "median": 15.0,
+            "max": 30,
+            "mean": 15.612
+          },
+          "units_entered": {
+            "total": 2271,
+            "min": 4,
+            "median": 9.0,
+            "max": 16,
+            "mean": 9.084
+          },
+          "tokens_entered": {
+            "total": 151,
+            "min": 0,
+            "median": 1.0,
+            "max": 2,
+            "mean": 0.604
+          },
+          "abilities_activated": {
+            "total": 84,
+            "min": 0,
+            "median": 0.0,
+            "max": 4,
+            "mean": 0.336
+          },
+          "cards_hidden": {
+            "total": 167,
+            "min": 0,
+            "median": 1.0,
+            "max": 3,
+            "mean": 0.668
+          },
+          "committed_moves": {
+            "total": 2464,
+            "min": 3,
+            "median": 9.0,
+            "max": 23,
+            "mean": 9.856
+          },
+          "units_moved": {
+            "total": 2965,
+            "min": 3,
+            "median": 11.0,
+            "max": 33,
+            "mean": 11.86
+          },
+          "combats_initiated": {
+            "total": 751,
+            "min": 0,
+            "median": 3.0,
+            "max": 8,
+            "mean": 3.004
+          },
+          "noncombat_showdowns_initiated": {
+            "total": 786,
+            "min": 0,
+            "median": 3.0,
+            "max": 7,
+            "mean": 3.144
+          },
+          "combats_won": {
+            "total": 308,
+            "min": 0,
+            "median": 1.0,
+            "max": 6,
+            "mean": 1.232
+          },
+          "holds": {
+            "total": 723,
+            "min": 0,
+            "median": 3.0,
+            "max": 7,
+            "mean": 2.892
+          },
+          "conquers": {
+            "total": 768,
+            "min": 1,
+            "median": 3.0,
+            "max": 6,
+            "mean": 3.072
+          },
+          "battlefield_points": {
+            "total": 1472,
+            "min": 1,
+            "median": 6.0,
+            "max": 9,
+            "mean": 5.888
+          },
+          "burn_outs": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "burn_out_points_received": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "final_points": {
+            "total": 1472,
+            "min": 1,
+            "median": 6.0,
+            "max": 9,
+            "mean": 5.888
+          }
+        }
+      }
+    ]
+  },
+  "all_pass": {
+    "decisions": 18372,
+    "games": {
+      "both_active": 0,
+      "both_inactive": 250,
+      "both_played_units_and_moved": 0,
+      "with_combat": 0,
+      "with_burn_out": 250,
+      "battlefield_win": 0,
+      "burn_out_win": 250,
+      "other_win": 0,
+      "draw": 0,
+      "truncated": 0
+    },
+    "seats": [
+      {
+        "wins": 115,
+        "inactive_with_options": 250,
+        "inactive_without_options": 0,
+        "inactive_losses_with_options": 135,
+        "inactive_losses_without_options": 0,
+        "no_play_despite_offer": 250,
+        "no_move_despite_offer": 0,
+        "windows": {
+          "main": {
+            "opportunities": 8724,
+            "acted": 0,
+            "optional_passes": 8724,
+            "forced_passes": 26,
+            "resource_actions": 0
+          },
+          "focus": {
+            "opportunities": 0,
+            "acted": 0,
+            "optional_passes": 0,
+            "forced_passes": 0,
+            "resource_actions": 0
+          },
+          "priority": {
+            "opportunities": 12,
+            "acted": 0,
+            "optional_passes": 12,
+            "forced_passes": 174,
+            "resource_actions": 0
+          },
+          "showdown_priority": {
+            "opportunities": 0,
+            "acted": 0,
+            "optional_passes": 0,
+            "forced_passes": 0,
+            "resource_actions": 0
+          }
+        },
+        "per_game": {
+          "card_plays": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "units_entered": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "tokens_entered": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "abilities_activated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "cards_hidden": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "committed_moves": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "units_moved": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "combats_initiated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "noncombat_showdowns_initiated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "combats_won": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "holds": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "conquers": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "battlefield_points": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "burn_outs": {
+            "total": 1080,
+            "min": 0,
+            "median": 8.0,
+            "max": 8,
+            "mean": 4.32
+          },
+          "burn_out_points_received": {
+            "total": 920,
+            "min": 0,
+            "median": 0.0,
+            "max": 8,
+            "mean": 3.68
+          },
+          "final_points": {
+            "total": 920,
+            "min": 0,
+            "median": 0.0,
+            "max": 8,
+            "mean": 3.68
+          }
+        }
+      },
+      {
+        "wins": 135,
+        "inactive_with_options": 250,
+        "inactive_without_options": 0,
+        "inactive_losses_with_options": 115,
+        "inactive_losses_without_options": 0,
+        "no_play_despite_offer": 250,
+        "no_move_despite_offer": 0,
+        "windows": {
+          "main": {
+            "opportunities": 8721,
+            "acted": 0,
+            "optional_passes": 8721,
+            "forced_passes": 29,
+            "resource_actions": 0
+          },
+          "focus": {
+            "opportunities": 0,
+            "acted": 0,
+            "optional_passes": 0,
+            "forced_passes": 0,
+            "resource_actions": 0
+          },
+          "priority": {
+            "opportunities": 0,
+            "acted": 0,
+            "optional_passes": 0,
+            "forced_passes": 186,
+            "resource_actions": 0
+          },
+          "showdown_priority": {
+            "opportunities": 0,
+            "acted": 0,
+            "optional_passes": 0,
+            "forced_passes": 0,
+            "resource_actions": 0
+          }
+        },
+        "per_game": {
+          "card_plays": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "units_entered": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "tokens_entered": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "abilities_activated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "cards_hidden": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "committed_moves": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "units_moved": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "combats_initiated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "noncombat_showdowns_initiated": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "combats_won": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "holds": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "conquers": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "battlefield_points": {
+            "total": 0,
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "burn_outs": {
+            "total": 920,
+            "min": 0,
+            "median": 0.0,
+            "max": 8,
+            "mean": 3.68
+          },
+          "burn_out_points_received": {
+            "total": 1080,
+            "min": 0,
+            "median": 8.0,
+            "max": 8,
+            "mean": 4.32
+          },
+          "final_points": {
+            "total": 1080,
+            "min": 0,
+            "median": 8.0,
+            "max": 8,
+            "mean": 4.32
+          }
+        }
+      }
+    ]
+  },
+  "decks": [
+    "leesin",
+    "kaisa"
+  ]
+}

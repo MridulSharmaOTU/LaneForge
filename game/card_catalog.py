@@ -18,6 +18,13 @@ class CardType(StrEnum):
     SPELL = "Spell"
 
 
+class Supertype(StrEnum):
+    NONE = ""
+    CHAMPION = "Champion"
+    BASIC = "Basic"
+    SIGNATURE = "Signature"
+
+
 class Domain(StrEnum):
     FURY = "Fury"
     CALM = "Calm"
@@ -50,12 +57,14 @@ class Card:
     power: int
     might: int
     rules_text: str
+    supertype: Supertype = Supertype.NONE
 
     def __post_init__(self):
         if not isinstance(self.name, str) or not self.name.strip():
             raise ValueError("name must be a nonempty string")
         self.type = CardType(self.type)
         self.domain = Domain(self.domain)
+        self.supertype = Supertype(self.supertype)
         if not isinstance(self.attributes, list) or not all(
             isinstance(item, str) for item in self.attributes
         ):

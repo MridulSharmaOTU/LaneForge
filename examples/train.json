@@ -1,0 +1,52 @@
+{
+  "first_seed": 1,
+  "games": 900,
+  "learning_rate": 0.05,
+  "matchups": [
+    {
+      "decks": [
+        "darius",
+        "kaisa"
+      ],
+      "games": 300,
+      "wins": [
+        186,
+        114
+      ],
+      "decisions": 42132,
+      "draws": 0,
+      "terminated": 300,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "leesin",
+        "kaisa"
+      ],
+      "games": 300,
+      "wins": [
+        212,
+        88
+      ],
+      "decisions": 48066,
+      "draws": 0,
+      "terminated": 300,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "leesin",
+        "darius"
+      ],
+      "games": 300,
+      "wins": [
+        136,
+        164
+      ],
+      "decisions": 42540,
+      "draws": 0,
+      "terminated": 300,
+      "truncated": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "legend": "Lee Sin, Blind Monk",
+  "champion": "Lee Sin, Centered",
+  "main": {
+    "Stalwart Poro": 3,
+    "Sunlit Guardian": 2,
+    "Wielder of Water": 2,
+    "Wizened Elder": 1,
+    "Sona, Harmonious": 3,
+    "Tasty Faefolk": 1,
+    "Pakaa Cub": 2,
+    "Dune Drake": 2,
+    "Bilgewater Bully": 2,
+    "Warwick, Hunter": 1,
+    "Anivia, Primal": 1,
+    "Deadbloom Predator": 1,
+    "Lee Sin, Centered": 1,
+    "Confront": 3,
+    "Discipline": 2,
+    "Defy": 2,
+    "Wind Wall": 1,
+    "Rune Prison": 2,
+    "Flurry of Blades": 1,
+    "Cannon Barrage": 1,
+    "Charm": 1,
+    "Mask of Foresight": 2,
+    "Seal of Focus": 1,
+    "Seal of Strength": 1
+  },
+  "runes": {
+    "Body Rune": 6,
+    "Calm Rune": 6
+  },
+  "battlefields": [
+    "Obelisk of Power",
+    "Grove of the God-Willow",
+    "Targon's Peak"
+  ]
+}
