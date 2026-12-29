@@ -35,6 +35,8 @@ class Permanent:
     modifier: int = 0  # until end of turn
     assault: int = 0   # additional Assault this turn
     stunned: bool = False
+    gained_ganking: bool = False
+    moved: bool = False
 
 
 @dataclass(slots=True)
@@ -51,6 +53,7 @@ class Player:
     energy: int = 0
     power: Counter[str] = field(default_factory=Counter)
     played: int = 0
+    resolved: int = 0
     points: int = 0
     scored: set[int] = field(default_factory=set)
     confront: bool = False
@@ -76,6 +79,8 @@ class Item:
     spell_id: int | None = None
     counter_target: int | None = None
     runes: tuple[int, ...] = ()
+    extra: tuple[int, ...] = ()
+    ref: str = ""
 
 
 @dataclass(slots=True)
@@ -90,6 +95,7 @@ class Showdown:
     assigned: dict[int, int] = field(default_factory=dict)
     designated: set[int] = field(default_factory=set)
     recalled: bool = False
+    defended: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,7 +108,8 @@ class Action:
     target: int | None = None
     destination: int | None = None
     accelerate: bool = False
-    cards: tuple[str, ...] = ()  # mulligan
+    cards: tuple[str, ...] = ()  # mulligan or named selection
     cost: Cost = Cost()
     rune_uid: int | None = None
+    extra: tuple[int, ...] = ()
     counter_target: int | None = None

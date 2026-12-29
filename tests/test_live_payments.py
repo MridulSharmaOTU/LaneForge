@@ -2,20 +2,20 @@
 
 from collections import Counter
 import json
-from pathlib import Path
 import unittest
 
 from game.decks import CARDS
 from game.env import RiftboundEnv
+from tests.fixtures import FIXTURES, load_deck
 
 
 class LivePaymentTests(unittest.TestCase):
     def test_every_card_play_and_hide_in_saved_games(self):
         covered = Counter()
         for name in ("duel", "showcase"):
-            src = Path(__file__).resolve().parents[1] / "examples" / f"{name}.jsonl"
+            src = FIXTURES / f"{name}.jsonl"
             header, *actions, result = map(json.loads, src.read_text().splitlines())
-            env = RiftboundEnv(header["decks"], debug=True)
+            env = RiftboundEnv(tuple(map(load_deck, header["decks"])), debug=True)
             obs = env.reset(header["seed"])
             for step in actions:
                 seat = obs["player"]

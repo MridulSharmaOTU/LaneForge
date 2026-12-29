@@ -55,22 +55,83 @@ def _move(frame, before, warn):
             warn(f"CR 144 · Check exhaustion and destination for unit #{uid}.")
 
 
-def _payment(e, before, after, warn):
-    seat = e["player"]
-    p, q = before["players"][seat], after["players"][seat]
-    old = dict(zip(p["rune_ids"], p["runes"]))
-    new = dict(zip(q["rune_ids"], q["runes"]))
-    spent, returned = set(e["exhausted"]), set(e["recycled"])
-    if (len(spent) != len(e["exhausted"]) or any(uid not in old or not old[uid][1] for uid in spent)
-            or any(new[uid][1] != (old[uid][1] and uid not in spent) for uid in old.keys() & new.keys())):
-        warn("CR 415 · Rune exhaustion differs from the payment record.")
-    if returned != old.keys() - new.keys() or len(returned) != len(e["recycled"]):
-        warn("CR 417 · Recycled rune IDs differ from the runes that left play.")
-    else:
-        n = len(p["rune_deck"])
-        if (q["rune_deck"][:n] != p["rune_deck"] or
-                Counter(q["rune_deck"][n:]) != Counter(old[i][0] + " Rune" for i in returned)):
-            warn("CR 417 · Recycled runes should be on the bottom of the rune deck.")
+def _runes(before, after, events, warn):
+    """Follow payment, readying and channels in event order, even across a turn."""
+    for seat, p in enumerate(before["players"]):
+        q = after["players"][seat]
+        runes = {uid: tuple(pair) for uid, pair in zip(p["rune_ids"], p["runes"])}
+        observed = {uid: tuple(pair) for uid, pair in zip(q["rune_ids"], q["runes"])}
+        fresh = iter([uid for uid in q["rune_ids"] if uid not in runes])
+        deck = list(p["rune_deck"])  # Top first.
+        own = [e for e in events if e["player"] == seat]
+        for i, e in enumerate(own):
+            kind = e["kind"]
+            if kind == "payment" or (kind == "add" and e.get("rune") is not None):
+                if kind == "payment":
+                    spent, returned = e["exhausted"], e["recycled"]
+                else:
+                    spent, returned = ((e["rune"],), ()) if e["mode"] == "energy" else ((), (e["rune"],))
+                for uid in spent:
+                    if uid not in runes or not runes[uid][1]:
+                        warn("CR 415 · Only ready runes can be exhausted for energy.")
+                    else:
+                        runes[uid] = (runes[uid][0], False)
+                if returned:
+                    # CR 417.5.a permits either order for simultaneous returns.
+                    # A paid rune can be channeled again in this very frame.
+                    future = [d + " Rune" for x in own[i+1:] if x["kind"] == "channel"
+                              for d in x["domains"]] + list(q["rune_deck"])
+                    batch = future[len(deck):len(deck) + len(returned)]
+                    if len(set(returned)) != len(returned) or not set(returned) <= runes.keys():
+                        warn("CR 417 · A recycled rune ID was missing or repeated.")
+                    else:
+                        recycled = [runes.pop(uid)[0] + " Rune" for uid in returned]
+                        if Counter(recycled) != Counter(batch):
+                            warn("CR 417 · Recycled runes should be on the bottom of the rune deck.")
+                        deck.extend(batch)
+            elif kind == "phase" and e["phase"] == "awaken":
+                runes = {uid: (domain, True) for uid, (domain, _) in runes.items()}
+            elif kind == "ready_rune":
+                uid = e["rune"]
+                if uid not in runes:
+                    warn("CR 416 · Check the identity of the rune readied.")
+                else:
+                    runes[uid] = (runes[uid][0], True)
+            elif kind == "channel":
+                count = min(e["requested"], len(deck))
+                if e["count"] != count or [d + " Rune" for d in e["domains"]] != deck[:count]:
+                    warn("CR 431 · Check the number and order of runes channeled.")
+                del deck[:count]
+                for domain in e["domains"]:
+                    uid = next(fresh, None)
+                    if uid is None:
+                        warn("CR 431 · Each channeled rune needs a fresh identity.")
+                    else:
+                        runes[uid] = (domain, e["ready"])
+        if deck != list(q["rune_deck"]) or runes.keys() != observed.keys():
+            warn("CR 417, 431 · Check which runes changed zones and in which order.")
+        if any(runes[uid] != observed[uid] for uid in runes.keys() & observed.keys()):
+            warn("CR 415, 416, 431 · Rune status differs from payment, readying or channel events.")
+
+
+def _healing(before, after, events, kinds, warn):
+    # Death replacements suspend cleanup after simultaneous combat damage.
+    # Require the heal when the last replacement is settled, before the result.
+    prior = before["showdown"]
+    next_fight = after["showdown"]
+    combat = prior and prior["combat"] and (
+        prior["stage"] == "healing" or "combat_damage" in kinds or
+        ("showdown_close" in kinds and after["phase"] != "assign")
+    )
+    pending = (after["phase"] == "replacement" and next_fight and next_fight["stage"] == "healing")
+    expiry = any(e.get("phase") == "expiration" for e in events)
+    if combat and not pending:
+        end = next((i for i, e in enumerate(events)
+                    if e["kind"] == "combat_result" or e.get("phase") == "expiration"), len(events))
+        if "heal_all" not in kinds[:end]:
+            warn("CR 317.2, 468.1 · Check healing across the whole board.")
+    if (expiry or (combat and not pending)) and any(u["damage"] for u in after["units"]):
+        warn("CR 317.2, 468.1 · Check healing across the whole board.")
 
 
 def _timing(frame, before, warn):
@@ -107,6 +168,8 @@ def audit_frames(frames: list[dict]) -> dict[int, list[str]]:
     """Return possible issues by frame index. Frame zero is the opening deal."""
     warnings = defaultdict(list)
     scored = set()
+    arena_points = Counter()
+    arenas = sum(f["name"] == "The Arena's Greatest" for f in frames[0]["state"]["fields"])
     _opening(frames[0]["state"], warnings[0].append)
     for n, frame in enumerate(frames[1:], 1):
         before, after = frames[n-1]["state"], frame["state"]
@@ -131,27 +194,25 @@ def audit_frames(frames: list[dict]) -> dict[int, list[str]]:
                 warn("CR 338–348 · Check priority transfer after passing.")
             if not before["chain"] and bool(second) != ("showdown_close" in kinds):
                 warn("CR 348 · Check consecutive Focus passes.")
-        ends_combat = ("showdown_close" in kinds and before["showdown"]["combat"]
-                       and after["phase"] != "assign")
-        if ends_combat or "combat_damage" in kinds or any(e.get("phase") == "expiration" for e in events):
-            if "heal_all" not in kinds or any(u["damage"] for u in after["units"]):
-                warn("CR 317.2, 468.1 · Check healing across the whole board.")
+        _healing(before, after, events, kinds, warn)
+        _runes(before, after, events, warn)
         scores = [p["points"] for p in before["players"]]
-        rune_decks = [list(p["rune_deck"]) for p in before["players"]]
         for i, e in enumerate(events):
             s = e["player"]
-            if e["kind"] == "payment":
-                _payment(e, before, after, warn)
-            elif e["kind"] == "showdown":
+            if e["kind"] == "showdown":
                 focus = next((x for x in events[i+1:] if x["kind"] == "focus"), {})
                 if focus.get("player") != s:
                     warn("CR 345 · Check who received opening Focus.")
-            elif e["kind"] == "channel":
-                deck = rune_decks[s]
-                count = min(e["requested"], len(deck))
-                if e["count"] != count or [d + " Rune" for d in e["domains"]] != deck[:count]:
-                    warn("CR 431 · Check the number and order of runes channeled.")
-                del deck[:count]
+            elif e["kind"] == "bonus_point":
+                arena_points[e["turn"]] += 1
+                if (e["card"] != "The Arena's Greatest" or e["points"] != 1
+                        or e["turn"] not in (1, 2) or arena_points[e["turn"]] > arenas
+                        or s != before["turn_player"] or before["turn_phase"] != "beginning"):
+                    warn("CR 315.2 · Check the recipient and timing of The Arena’s Greatest.")
+                scores[s] += e["points"]
+            elif e.get("phase") == "scoring" and e["turn"] in (1, 2):
+                if arena_points[e["turn"]] != arenas:
+                    warn("CR 315.2 · Each copy of The Arena’s Greatest grants one point before scoring.")
             elif e["kind"] == "score":
                 key = (e["turn"], s, e["field"])
                 if key in scored:
@@ -165,5 +226,5 @@ def audit_frames(frames: list[dict]) -> dict[int, list[str]]:
             elif e["kind"] == "burn_out":
                 scores[1-s] += e["points"]
         if scores != [p["points"] for p in after["players"]]:
-            warn("CR 469–474 · Point changes differ from scoring and Burn Out events.")
+            warn("CR 469–474 · Point changes differ from scoring, battlefield bonuses and Burn Out events.")
     return {n: list(dict.fromkeys(messages)) for n, messages in warnings.items() if messages}

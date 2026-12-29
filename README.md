@@ -1,88 +1,83 @@
-# LaneForge · Riftbound Origins Duel
+# LaneForge · Origins Duel
 
-LaneForge plays a complete two-player, best-of-one Duel from setup through victory. The rules engine builds the current player's legal choices. A small reinforcement learning policy assigns probabilities to those choices. You can replace the model or start with random weights and keep the same legality checks.
+LaneForge runs best-of-one Riftbound games between six deck-specific reinforcement learning policies. The offline viewer includes **30 complete games**. Each deck starts against each of the other five decks once. For example, **Yasuo vs Master Yi** and **Master Yi vs Yasuo** are different games.
 
-**Scope.** The three included decks are custom training lists for Darius, Kai'Sa and Lee Sin, built from this repository's Origins catalog. They use 81 distinct entries plus the Recruit and Sprite tokens. The catalog has 298 entries. Deck loading rejects unsupported names and effects, including Equipment and Show Off. See [Rulings and scope](RULES.md) for the rules implemented and the decisions automated by the engine.
+## Review the games
 
-## Review games on a board
+Open **LaneForge-Replays.html** from the download in a current browser. The file contains the board, log, card text, decisions and both players’ private zones. It uses native gzip decompression and works offline.
 
-Open **LaneForge-Replays.html** from the download in a desktop browser. It includes three games, the board, the complete decision log and the inspection tools. It works offline. To generate the file from source, run `python -m game.review_html --out LaneForge-Replays.html`.
+1. Click the matchup title, choose a starting deck, then choose an opponent. The first name is the starting player, shown in blue at the bottom. The double arrow beside the title switches to the other game in that pairing.
+2. Each game opens at setup. Click a legend, card, field, hand, rune row, deck or trash to inspect it. Solid runes are ready. A unit’s number shows current Might.
+3. Use **← / →** for decisions, **Shift + ← / →** for turns, **Space** to play or pause and **Home** to return to setup. **Moments** jumps to selected interactions and lists every showdown.
+4. **Inspect** compares the positions before and after a decision. Check the available choices, payment, automatic events and rule references. A decision can end one turn and start the next. **Checks** reports selected consistency checks on the recorded transitions.
+5. Press **F** to flag an issue and add a note. Use **Flags → Export flags** to save the JSON before closing the file. Local storage varies across browsers. The export includes the game, seed, decision, legal choices, before and after positions, and private cards.
 
-| Game | Seed | Decisions | Suggested review |
+| Suggested game | Decision | What to check |
+|---|---:|---|
+| [Yasuo vs Master Yi](examples/replays/yasuo-vs-masteryi.jsonl) | 124 | Defy responds to Discipline. Follow the counter and priority passes. |
+| [Master Yi vs Yasuo](examples/replays/masteryi-vs-yasuo.jsonl) | 102 | Choose the order of simultaneous triggers. |
+| [Sett vs Yasuo](examples/replays/sett-vs-yasuo.jsonl) | 187 | Inspect Yasuo’s attack target and Mask of Foresight on the same chain. |
+| [Master Yi vs Miss Fortune](examples/replays/masteryi-vs-missfortune.jsonl) | 268 and 282 | Follow the final-point rule on two copies of Aspirant’s Climb, then a hidden Hourglass. |
+
+## Tournament lists
+
+Each list has 39 shuffled main cards, one face-up chosen champion, a face-up legend and a separately shuffled 12-rune deck. The three battlefield names are retained in submitted order. Only the first enters these games. Sideboards are excluded. Identical fields occupy different slots, with separate control, hidden cards and scoring. Master Yi vs Miss Fortune has a victory score of 10.
+
+| Deck file | Legend | Chosen champion | Battlefield | Runes |
+|---|---|---|---|---|
+| [annie](resources/decks/annie.json) | Annie, Dark Child | Annie, Stubborn | The Arena's Greatest | 6 Fury, 6 Chaos |
+| [kaisa](resources/decks/kaisa.json) | Kai'Sa, Daughter of the Void | Kai'Sa, Survivor | Reaver's Row | 6 Fury, 6 Mind |
+| [masteryi](resources/decks/masteryi.json) | Master Yi, Wuju Bladesman | Master Yi, Honed | Aspirant's Climb | 6 Calm, 6 Body |
+| [missfortune](resources/decks/missfortune.json) | Miss Fortune, Bounty Hunter | Miss Fortune, Captain | Aspirant's Climb | 7 Body, 5 Chaos |
+| [sett](resources/decks/sett.json) | Sett, The Boss | Sett, Kingpin | Grove of the God-Willow | 7 Body, 5 Order |
+| [yasuo](resources/decks/yasuo.json) | Yasuo, Unforgiven | Yasuo, Remorseful | Targon's Peak | 6 Calm, 6 Chaos |
+
+The [catalog](resources/cards.json) supplies costs, domains, stats and card text. Five Proving Grounds entries were added for the submitted lists using the [Origins starter records](https://github.com/LouisCourrian/riftbound-cards/releases/latest/download/cards.json), OGS 009, 010, 011, 017 and 019. This build covers the cards used in these games. See [rulings and scope](RULES.md) for supported effects and limitations. Previous demonstration lists and traces survive only as isolated regression fixtures in tests.
+
+## Training and evaluation
+
+Six independent linear softmax policies were trained with REINFORCE. The same model follows its deck in both seats. The [schedule and starting preferences](game/benchmark.py) give a modest initial preference for participating, contesting fields and aiming effects at the appropriate side. These are trainable weights. Voluntary passes and early turn endings remain legal. Only winning and losing produce training rewards. No PyTorch, server or GPU is required.
+
+| Run | Games | Decisions | Result |
 |---|---:|---:|---|
-| [Lee Sin vs Darius](examples/rivalry.jsonl) | 1698 | 127 | Open on decision 91 with Discipline above Dune Drake's attack trigger. Step from 101 to 102 for simultaneous damage, four deaths, healing and control. |
-| [Darius vs Kai'Sa](examples/duel.jsonl) | 1001 | 123 | Check the Tank assignment at 56 and Soaring Scout's Deathknell at 93–95. |
-| [Lee Sin vs Kai'Sa](examples/showcase.jsonl) | 1288 | 289 | At 272 a conquest draws instead of winning. At 285–289 Wind Wall counters Hextech Ray before the deciding conquest. |
+| [Training](examples/train.json) | 1,800 | 327,484 | 60 per ordered matchup, 600 appearances per deck, all complete |
+| [Frozen evaluation](examples/evaluation.json) | 300 | 52,217 | Both players active in 300. Both played units and made standard moves in 289. |
+| Matched passive control | 300 | 32,500 | Both seats declined optional plays. Every game ended through Burn Out. |
+| [Viewer](examples/manifest.json) | 30 | 5,464 | Every game had card plays and movement from each player and combat damage assignment. |
 
-- **Game** opens the match picker. **Setup** returns to the opening deal, before either mulligan. **Moments** jumps to selected interactions and lists every showdown. Use the arrow keys for a decision, Shift with an arrow for a turn, or Space to play and pause.
-- **Inspect** compares the board before and after the selected decision. It lists automatic events in order, the prior legal menu, core rule references and a raw record. A single step can cross turns. The turn above the board follows the displayed state. The log groups decisions by the turn they were made.
-- Select a card or battlefield for printed text, current modifiers or control. A unit's number is its current Might. Select a player's name, hand, rune row, deck or trash to inspect that zone. The viewer exposes both hands, hidden cards and deck orders. Keep this information out of live agent observations.
-- **Checks** summarizes independent checks of selected transitions in [review_checks.py](game/review_checks.py). The viewer also replays and verifies the trace against this engine before rendering it. A verified replay can still contain an incorrect ruling.
-- **Flag decision** or **F** records a suspected issue. Write what you expected and save. Revisit the note under **Flags**. Use **Export flags** before closing or changing browsers, especially in private browsing. Local storage availability varies for downloaded files. The exported JSON includes your note, seed, decision, action indices, legal alternatives, ordered events, and before/after boards, including private cards. Attach the JSON when reporting a ruling.
+Evaluation covered 10 fresh seeds per starting order, shared with the passive controls. The policies made 8,039 ordinary card plays and 3,934 standard moves. All 300 wins came from battlefield scoring. A player sometimes had no need or opportunity to move. In three player-games a move was available but the player never made a standard move. These results measure activity and reproducibility. Playing strength and the correctness of every possible card interaction remain open to review.
 
-### Review a new self-play trace
+Training used seeds 1–1800, evaluation used 1801–2100, and the viewer used 2101–2130. A replay must finish with at least two ordinary card plays and one standard move per side and a combat assignment. Each first attempt met that criterion. The selection ignores the winner. The [manifest](examples/manifest.json) contains outcomes and may spoil a game.
 
-Run these commands from the project directory with the same engine, deck files and working directory used to record the trace. Use trusted traces because the header can refer to local deck files. Custom replays open at setup. You can provide several JSONL files to review them together.
+## Reproduce games
 
-```bash
-python -m game.train evaluate --decks leesin darius --checkpoint examples/policy.json --seed 1700 --games 1 --trace runs/new.jsonl --debug
-python -m game.review_html runs/new.jsonl examples/showcase.jsonl --out runs/my-review.html
-```
-
-The optional browser integration test, `python -m tests.browser_review`, uses Playwright and Chromium to click through the controls, export a flag and check every recorded board. The simulator, HTML generator and offline viewer have no third-party requirements.
-
-## Run a game
-
-Use Python 3.11 or newer from this directory. There are no third-party dependencies. The sample run used Python 3.12.
+Run from the project directory with Python 3.11 or newer. The shipped traces used Python 3.12. The simulator, training, tests and HTML builder use the standard library. The optional browser check uses Playwright and Chromium.
 
 ```bash
-python -m game.train evaluate --checkpoint examples/policy.json --games 1 --seed 1001 --trace runs/duel.jsonl --debug
-python -m game.replay runs/duel.jsonl
-python -m unittest discover -v
+python -m unittest discover
+python -m game.replay --detailed examples/replays/yasuo-vs-masteryi.jsonl
+python -m game.review_html --out LaneForge-Replays.html
+python -m tests.browser_review --built LaneForge-Replays.html
 ```
 
-The first command loads the trained policy into both seats and prints the result. The second rebuilds the game from its seed, verifies each decision and the final outcome, and prints a turn-by-turn log. You can also replay the [included game](examples/duel.jsonl) directly with `python -m game.replay examples/duel.jsonl`. In this [123-decision game](examples/duel.txt), Darius wins 8–4 by holding both fields on turn 14.
-
-For a closer look at timing, read the [detailed Lee Sin vs Kai'Sa game](examples/showcase.txt) or run the commands below. This game was selected for its interactions. Turn 17 shows Confront followed by ready entry. Turn 21 starts tied 7–7. The first conquest draws a card, Wind Wall counters Hextech Ray, and the second conquest wins the game.
+To reproduce the two models’ decisions for Yasuo vs Master Yi and open a new review file, run the following commands. Change the seed for a fresh game. Supply trusted traces because the header may refer to local deck files.
 
 ```bash
-python -m game.replay --detailed examples/showcase.jsonl
-python -m game.train evaluate --decks leesin kaisa --checkpoint examples/policy.json --games 1 --seed 1288 --trace runs/showcase.jsonl --debug
+python -m game.train evaluate --decks yasuo masteryi --games 1 --seed 2128 --debug \
+  --checkpoint examples/models/yasuo.json --opponent-checkpoint examples/models/masteryi.json \
+  --trace runs/duel.jsonl
+python -m game.review_html runs/duel.jsonl --out runs/review.html
 ```
 
-The seed, decks, and action order determine a trace. Keep the same deck files and engine version for replay. **Traces contain private choices from both seats.** Use them offline, outside a live player's observation.
-
-## Train and evaluate
+To train all six models again and build a separate viewer with the same schedule, use a new output folder.
 
 ```bash
-python -m game.train train --games 500 --seed 1 --checkpoint runs/policy.json --debug
-python -m game.train evaluate --games 250 --seed 1001 --checkpoint runs/policy.json --debug --trace runs/evaluation.jsonl
+python -m game.benchmark --out runs/league --train 60 --test 10 --seed 1
+python -m game.review_html runs/league/replays/*.jsonl --out runs/league/review.html
+python -m game.activity --decks masteryi yasuo --games 10 --seed 5000 --debug
 ```
 
-Training starts with uniform probabilities and writes a new checkpoint. Evaluation freezes the weights. Each game uses the next consecutive seed. The game shuffle and policy sampling have separate random number generators. A trace records the first game only.
-
-## Check that both seats play
-
-The [included checkpoint](examples/policy.json) trained on **900 games** alternating three matchups, with 300 games each and seeds 1–900. All [training games](examples/train.json) reached a winner. The model then played **750 games** with frozen weights on new seeds. The same 750 starting positions were played again with both seats declining every optional play. These controls keep their opening hands, end each Main Phase, pass when allowed and complete mandatory decisions.
-
-| Frozen model | Seeds | Decisions | Unit cards entered | Standard moves committed | Combats | Wins by seat |
-|---|---|---:|---:|---:|---:|---:|
-| [Darius vs Kai'Sa](examples/activity-darius-kaisa.json) | 1001–1250 | 34,143 | 4,422 | 5,167 | 1,478 | 168 / 82 |
-| [Lee Sin vs Kai'Sa](examples/activity-leesin-kaisa.json) | 1251–1500 | 38,661 | 3,964 | 4,722 | 1,324 | 161 / 89 |
-| [Lee Sin vs Darius](examples/activity-leesin-darius.json) | 1501–1750 | 37,060 | 3,911 | 5,458 | 1,436 | 136 / 114 |
-
-Both seats played unit cards in all 750 games. Both committed at least one standard move in 748. In seeds 1309 and 1576, Lee Sin’s only unit entered exhausted on turn eight. The opponent won on turn nine before Lee Sin could move. No player went an entire game declining all available moves. All 750 games ended through battlefield scoring. The controls made zero plays and won only through Burn Out. Neither cohort reached the 3,000-decision limit.
-
-Across 109,864 model decisions, the two seats played 19,201 cards and committed 15,347 moves involving 18,334 units. They initiated 4,238 combats and 4,417 non-combat showdowns. With Focus and a legal play available, players acted 1,845 times in 4,719 opportunities. During a showdown chain, they responded 166 times in 793 opportunities. A forced pass counts in neither ratio.
-
-The [activity audit](game/activity.py) checks actual entries, unit locations, exhaustion and scores against the public board. A move counts once at commitment, including a one-unit move. Tokens, individual units moved, abilities, Focus choices, responses on the chain, forced passes and voluntary passes have separate counts. A spell can be countered after it is played. The policy is free to pass, waste resources or target a friendly unit when legal. These measurements describe participation under the implemented rules. They cannot establish optimal play or certify all possible interactions.
-
-Run the full experiment or audit a single pair with the existing checkpoint.
-
-```bash
-python -m game.benchmark --out runs/benchmark --train 300 --test 250
-python -m game.activity --decks leesin kaisa --checkpoint examples/policy.json --games 250 --seed 1251 --debug
-```
+The benchmark writes six JSON checkpoints, training counts, a replay manifest, 30 traces and matched activity reports. The activity command defaults to the shipped per-deck checkpoints. For a single shared policy experiment, use `python -m game.train train --decks sett annie --games 100 --checkpoint runs/shared.json`. Evaluation with one checkpoint uses the same weights in both seats.
 
 ## Connect another agent
 
@@ -91,53 +86,21 @@ from random import Random
 from game.env import RiftboundEnv
 from game.policy import Policy
 
-env = RiftboundEnv(decks=("darius", "kaisa"), debug=True)
-policy = Policy.load("examples/policy.json")
-rng = Random(42)
-obs = env.reset(seed=42)
+pair = ("yasuo", "masteryi")
+env = RiftboundEnv(pair, debug=True)
+policies = [Policy.load(f"examples/models/{d}.json") for d in pair]
+rng = Random("policy/2128")
+obs = env.reset(seed=2128)
 while True:
-    seat = obs["player"]
-    index = policy.choose(obs, rng)
-    obs, rewards, terminated, truncated, info = env.step(index)
+    i = policies[obs["player"]].choose(obs, rng)
+    obs, rewards, terminated, truncated, info = env.step(i)
     if terminated or truncated:
-        print(info, rewards)
+        print(info["winner"], info["points"], rewards)
         break
 ```
 
-This is a turn-based, two-agent Python API. The following contracts also apply to a replacement model.
-
-- **Acting seat.** Use `obs["player"]` to select the agent. A seat may act repeatedly. Priority, Focus and limited choices can hand a decision to the other seat mid-turn.
-- **Observation.** `obs["state"]` is a copy of the board, resources, scores, public zones, pending decisions, and the acting player's private information. Opponent hands are represented by counts and opposing facedown identities are hidden. Neither deck order is exposed. Vision privately presents the top card in the two resolution choices. Keep any recurrent model state separate per seat. Never pass the full simulator to an agent.
-- **Legal choices.** `obs["actions"][i]` describes exactly what `env.step(i)` will do. Recompute the index every decision. Each index is local to the current menu. The engine pays costs automatically. Pass `manual_add=True` when creating the environment to expose additional resource decisions. Invalid indices raise `ValueError` without consuming resources, RNG draws, or step budget. Stepping a finished episode raises `RuntimeError`.
-- **Event log.** Each step returns `info["events"]` in order. This includes automatic phases, rune IDs exhausted and recycled, the opening of a showdown, changes to Focus and priority, assignment, damage, healing, combat result and scoring. A step may finish one turn and start the next. Use the turn on each event.
-- **Features.** `obs["features"][i]` contains 64 floats for choice `i`. Column names are in [game/env.py](game/env.py) as `FEATURE_NAMES`. The model scores each row with shared linear weights and samples from a softmax over this menu. To batch variable-length menus, pad to the longest menu in the batch, call `env.action_mask(width)`, and set false entries to negative infinity before softmax. A width that would drop a legal choice is rejected.
-- **Rewards.** Intermediate rewards are zero. A win pays +1 to the winning seat and −1 to the other, in seat order. `terminated` signals victory. `truncated` means the decision budget ran out (default 3,000). Truncation gives zero reward and skips the learning update. The returned last observation has no actor or actions.
-- **Learning.** [game/train.py](game/train.py) implements undiscounted REINFORCE with separate log-probability gradient sums for each seat. It weights each seat's choices by that seat's return, combines the gradients, and caps the update norm. The policy learns preferences within the legal menu. The rules engine enforces legality from the first game.
-
-## Choose decks
-
-Pass two aliases, paths to JSON lists, or one of each. Mirror games are supported.
-
-```bash
-python -m game.train evaluate --decks kaisa kaisa --games 10 --checkpoint examples/policy.json
-python -m game.train evaluate --decks resources/decks/darius.json kaisa --games 10 --checkpoint examples/policy.json
-```
-
-Copy [darius.json](resources/decks/darius.json), [kaisa.json](resources/decks/kaisa.json) or [leesin.json](resources/decks/leesin.json) to change quantities. The chosen champion is a separate entry and counts toward deck size and the three-copy limit. `main` contains the other cards. [game/decks.py](game/decks.py) lists the exact supported names in `SUPPORTED`. The engine uses the repository's card costs, stats, domains and spellings. It does not interpret arbitrary new rules text.
-
-## Where to work
-
-| File | Responsibility |
-|---|---|
-| [game/engine.py](game/engine.py) | Turn sequence, control, scoring, movement, priority, combat, cleanup and invariants |
-| [game/rules.py](game/rules.py) | Card timing, placement, targets, modifiers, triggers, and resolution |
-| [game/triggers.py](game/triggers.py) | Ordering simultaneous abilities and choosing rune targets |
-| [game/payment.py](game/payment.py) | Affordability, resource generation and spending |
-| [game/state.py](game/state.py) | State records, immutable choices and costs |
-| [game/env.py](game/env.py) | Observation privacy, legal indices, features and rewards |
-| [game/policy.py](game/policy.py) | Policy scoring, sampling and JSON checkpoints |
-| [game/benchmark.py](game/benchmark.py) | Multi-deck training and matched activity checks |
-| [game/replay.py](game/replay.py) | Seeded trace verification and play-by-play output |
-| [game/review_html.py](game/review_html.py) | Standalone HTML generator and trace-specific review moments |
-| [game/review](game/review) | Interactive board, landscape illustrations, log, inspection and flags |
-| [tests](tests) | Judge scenarios, rollout checks, privacy, learning and replay regression tests |
+- **Observation.** Select the actor from `obs["player"]` each time. Priority, Focus, triggers and replacement choices can change the actor within a turn. The acting seat sees its hand, public information and the choices it may legally make. Reveals and looks are scoped to the appropriate choice. The offline viewer has both decks and hands. Keep it separate from agent input.
+- **Action mask.** `obs["actions"][i]` describes the current meaning of `env.step(i)`. Indices change after every decision. Invalid indices raise before changing any state. Automatic payment is the default. Use `manual_add=True` to expose additional resource decisions.
+- **Features.** Each legal choice has a row of 74 floats in `obs["features"]`. [FEATURE_NAMES](game/env.py) names the columns. To pad variable-length menus, use `env.action_mask(width)` and mask false entries before softmax. The adapter rejects widths that truncate legal choices.
+- **Learning.** [The trainer](game/train.py) accumulates separate log-probability gradients for each seat, weights them by that seat’s return and caps each model’s update norm. A win pays +1 and a loss −1 in seat order. A 3,000-decision time limit truncates without an update. The game and policy sampling use independent random streams.
+- **Replay verification.** [The verifier](game/replay.py) reconstructs the game from the same seed and deck lists, checking every choice and result. [The policy tests](tests/test_league.py) additionally regenerate the exact traces from the saved models. [The viewer checks](game/review_checks.py) independently compare selected event and state transitions.

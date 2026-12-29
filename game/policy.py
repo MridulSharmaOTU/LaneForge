@@ -13,7 +13,7 @@ class Policy:
     of options and the meaning of an index can change after every decision.
     """
 
-    FORMAT = "laneforge-linear-v2"
+    FORMAT = "laneforge-linear-v3"
 
     def __init__(self, weights):
         if not isinstance(weights, list) or not weights or not all(

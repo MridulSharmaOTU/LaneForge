@@ -5,7 +5,7 @@ from copy import deepcopy
 from itertools import permutations, product
 import unittest
 
-from game.decks import load_deck
+from tests.fixtures import load_deck
 from game.engine import Duel
 from game.payment import add, can_pay, pay, rune_options
 from game.state import Action, Cost, Permanent, Player, Rune

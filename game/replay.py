@@ -126,6 +126,12 @@ def _event(event, fields, detailed):
     if kind == "control":
         field = fields[event["field"]]
         return f"{field} uncontrolled" if player is None else f"{seat} controls {field}"
+    if kind == "bonus_point":
+        return f"{seat} gains a point from {event['card']}"
+    if kind == "save":
+        return f"{seat} saves #{event['uid']} with {event['card']}"
+    if kind == "return":
+        return f"{seat} returns {event['card']} to hand"
     if kind == "score":
         gain = "+1" if event["points"] else "draw instead"
         return f"{seat} {event['method']}s {fields[event['field']]} ({gain})"

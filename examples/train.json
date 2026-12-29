@@ -1,51 +1,553 @@
 {
   "first_seed": 1,
-  "games": 900,
+  "games": 1800,
   "learning_rate": 0.05,
+  "games_per_model": 600,
+  "initial_weights": {
+    "move": 0.7,
+    "end": -0.65,
+    "unit": 0.55,
+    "printed_might": 0.5,
+    "accelerate": 0.5,
+    "from_hidden": 0.3,
+    "attack_open_field": 0.8,
+    "withdraw_last_unit": -1.4,
+    "helps_friendly_or_hurts_enemy": 1.8,
+    "hits_already_lethal": -2.5,
+    "friendly_spell": -2.5,
+    "enemy_spell": 0.8,
+    "save": 1,
+    "readies_friendly_rune": 2.0,
+    "readies_enemy_rune": -2.0,
+    "rune_exhausted": 0.5,
+    "friendly_rune": 0.8,
+    "decline": -0.5
+  },
+  "features": [
+    "bias",
+    "mulligan",
+    "play",
+    "hide",
+    "activate",
+    "add",
+    "move",
+    "join",
+    "commit",
+    "assign",
+    "pass",
+    "end",
+    "keep",
+    "recycle",
+    "summon",
+    "order",
+    "select_rune",
+    "finish_targets",
+    "select_showdown",
+    "unit",
+    "spell",
+    "gear",
+    "champion_zone",
+    "from_hidden",
+    "accelerate",
+    "energy_cost",
+    "matching_cost",
+    "any_cost",
+    "printed_might",
+    "draw_count",
+    "damage",
+    "has_target",
+    "own_target",
+    "enemy_target",
+    "target_ready",
+    "target_might",
+    "target_damage",
+    "target_tank",
+    "target_at_field",
+    "target_in_fight",
+    "targets_enemy_with_damage",
+    "to_base",
+    "to_open",
+    "to_friendly",
+    "to_enemy",
+    "own_might_there",
+    "enemy_might_there",
+    "group_size",
+    "plays_in_showdown",
+    "responds",
+    "passes_on_chain",
+    "passes_as_attacker",
+    "ends_with_ready_units",
+    "mulligan_count",
+    "mulligan_energy",
+    "mulligan_units",
+    "rune_exhausted",
+    "friendly_rune",
+    "target_stunned",
+    "target_buffed",
+    "enemy_spell",
+    "friendly_spell",
+    "target_ganking",
+    "confront_active",
+    "helps_friendly_or_hurts_enemy",
+    "save",
+    "decline",
+    "hits_already_lethal",
+    "readies_friendly_rune",
+    "readies_enemy_rune",
+    "bullet_power",
+    "attack_open_field",
+    "withdraw_last_unit",
+    "destination_occupied_by_enemy"
+  ],
   "matchups": [
     {
       "decks": [
-        "darius",
+        "annie",
         "kaisa"
       ],
-      "games": 300,
+      "games": 60,
       "wins": [
-        186,
-        114
+        8,
+        52
       ],
-      "decisions": 42132,
+      "decisions": 11675,
       "draws": 0,
-      "terminated": 300,
+      "terminated": 60,
       "truncated": 0
     },
     {
       "decks": [
-        "leesin",
-        "kaisa"
+        "annie",
+        "masteryi"
       ],
-      "games": 300,
+      "games": 60,
       "wins": [
-        212,
-        88
+        29,
+        31
       ],
-      "decisions": 48066,
+      "decisions": 10645,
       "draws": 0,
-      "terminated": 300,
+      "terminated": 60,
       "truncated": 0
     },
     {
       "decks": [
-        "leesin",
-        "darius"
+        "annie",
+        "missfortune"
       ],
-      "games": 300,
+      "games": 60,
       "wins": [
-        136,
-        164
+        39,
+        21
       ],
-      "decisions": 42540,
+      "decisions": 11685,
       "draws": 0,
-      "terminated": 300,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "annie",
+        "sett"
+      ],
+      "games": 60,
+      "wins": [
+        32,
+        28
+      ],
+      "decisions": 11692,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "annie",
+        "yasuo"
+      ],
+      "games": 60,
+      "wins": [
+        39,
+        21
+      ],
+      "decisions": 12094,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "kaisa",
+        "annie"
+      ],
+      "games": 60,
+      "wins": [
+        50,
+        10
+      ],
+      "decisions": 10745,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "kaisa",
+        "masteryi"
+      ],
+      "games": 60,
+      "wins": [
+        33,
+        27
+      ],
+      "decisions": 8916,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "kaisa",
+        "missfortune"
+      ],
+      "games": 60,
+      "wins": [
+        50,
+        10
+      ],
+      "decisions": 9186,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "kaisa",
+        "sett"
+      ],
+      "games": 60,
+      "wins": [
+        50,
+        10
+      ],
+      "decisions": 9621,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "kaisa",
+        "yasuo"
+      ],
+      "games": 60,
+      "wins": [
+        46,
+        14
+      ],
+      "decisions": 11267,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "masteryi",
+        "annie"
+      ],
+      "games": 60,
+      "wins": [
+        30,
+        30
+      ],
+      "decisions": 10638,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "masteryi",
+        "kaisa"
+      ],
+      "games": 60,
+      "wins": [
+        30,
+        30
+      ],
+      "decisions": 8753,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "masteryi",
+        "missfortune"
+      ],
+      "games": 60,
+      "wins": [
+        50,
+        10
+      ],
+      "decisions": 9962,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "masteryi",
+        "sett"
+      ],
+      "games": 60,
+      "wins": [
+        43,
+        17
+      ],
+      "decisions": 10581,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "masteryi",
+        "yasuo"
+      ],
+      "games": 60,
+      "wins": [
+        46,
+        14
+      ],
+      "decisions": 11095,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "missfortune",
+        "annie"
+      ],
+      "games": 60,
+      "wins": [
+        24,
+        36
+      ],
+      "decisions": 11972,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "missfortune",
+        "kaisa"
+      ],
+      "games": 60,
+      "wins": [
+        10,
+        50
+      ],
+      "decisions": 9108,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "missfortune",
+        "masteryi"
+      ],
+      "games": 60,
+      "wins": [
+        8,
+        52
+      ],
+      "decisions": 9676,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "missfortune",
+        "sett"
+      ],
+      "games": 60,
+      "wins": [
+        21,
+        39
+      ],
+      "decisions": 11387,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "missfortune",
+        "yasuo"
+      ],
+      "games": 60,
+      "wins": [
+        20,
+        40
+      ],
+      "decisions": 12548,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "sett",
+        "annie"
+      ],
+      "games": 60,
+      "wins": [
+        27,
+        33
+      ],
+      "decisions": 11205,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "sett",
+        "kaisa"
+      ],
+      "games": 60,
+      "wins": [
+        10,
+        50
+      ],
+      "decisions": 10203,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "sett",
+        "masteryi"
+      ],
+      "games": 60,
+      "wins": [
+        26,
+        34
+      ],
+      "decisions": 10189,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "sett",
+        "missfortune"
+      ],
+      "games": 60,
+      "wins": [
+        39,
+        21
+      ],
+      "decisions": 11556,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "sett",
+        "yasuo"
+      ],
+      "games": 60,
+      "wins": [
+        29,
+        31
+      ],
+      "decisions": 12002,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "yasuo",
+        "annie"
+      ],
+      "games": 60,
+      "wins": [
+        33,
+        27
+      ],
+      "decisions": 12424,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "yasuo",
+        "kaisa"
+      ],
+      "games": 60,
+      "wins": [
+        14,
+        46
+      ],
+      "decisions": 10844,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "yasuo",
+        "masteryi"
+      ],
+      "games": 60,
+      "wins": [
+        28,
+        32
+      ],
+      "decisions": 10741,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "yasuo",
+        "missfortune"
+      ],
+      "games": 60,
+      "wins": [
+        37,
+        23
+      ],
+      "decisions": 12743,
+      "draws": 0,
+      "terminated": 60,
+      "truncated": 0
+    },
+    {
+      "decks": [
+        "yasuo",
+        "sett"
+      ],
+      "games": 60,
+      "wins": [
+        36,
+        24
+      ],
+      "decisions": 12331,
+      "draws": 0,
+      "terminated": 60,
       "truncated": 0
     }
   ]

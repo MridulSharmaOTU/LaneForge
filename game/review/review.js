@@ -1,5 +1,4 @@
 
-const {games, cards, start} = JSON.parse(document.getElementById('replays').textContent);
 const $ = x => document.getElementById(x);
 const esc = x => String(x ?? '').replace(/[<>&'"]/g,c=>({'<':'&lt;', '>':'&gt;', '&':'&amp;',"'":'&#39;', '"':'&quot;'}[c]));
 const glyphs = {
@@ -26,6 +25,7 @@ const glyphs = {
   filter:'M3 6H21M6 12h12M10 18h4', time:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 3',
   jump:'M4 18V8h15M14 3l5 5-5 5', download:'M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5',
   star:'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z',
+  reverse:'M3 7h18l-5-5M21 17H3l5 5',
 };
 function icon(name,size=18,fill=false){
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="${fill?'currentColor':'none'}"><path d="${glyphs[name]}"/></svg>`;
@@ -38,7 +38,14 @@ const short = n=>n.split(',')[0];
 const formatName = s=>s==null?'—':names[s];
 const dot = s=>`<i class="dot p${s}"></i>`;
 const label = s => `<span class="p${s} seat">${esc(formatName(s))}</span>`;
-const pair = g => g.frames[0].state.players.map(p=>short(p.legend)).join(' vs ');
+// Use the recorded starting seat even for a custom replay where P1 starts.
+const opener = (g,offset=0) => (g.frames[0].state.turn_player + offset) % 2;
+const legend = (g,offset=0) => short(g.frames[0].state.players[opener(g,offset)].legend);
+const pair = g => legend(g)+' vs '+legend(g,1);
+const starters = [...new Set(games.map(g=>legend(g)))];
+const gameIndex = new Map(games.map((g,i)=>[g.id,i]));
+const serial = i => String(i+1).padStart(2,'0');
+const site = (g,offset=0) => g.frames[0].state.fields[opener(g,offset)].name;
 const hereKey=()=>game.id+'-'+step;
 const toStep = (n,t,cls='') => `<button class="${cls}" data-go="${n}">${t}</button>`;
 function btn(command, title, glyph, cls='', disabled=false){
@@ -52,10 +59,11 @@ function readNotes(){
   }catch{memoryOnly=true}
 }
 function listNotes(){
-  return games.flatMap((g,i)=>g.frames.flatMap((f,n)=>{
-    const note=notes[g.id+'-'+n];
-    return typeof note==='string'?[{g,i,n,f,note}]:[];
-  }));
+  // Do not scan thousands of unrelated frames on each scrub.
+  return Object.entries(notes).flatMap(([key,note])=>{
+    const [id,number]=key.split('-'), i=gameIndex.get(id), g=games[i], n=Number(number), f=g?.frames[n];
+    return f && typeof note==='string'?[{g,i,n,f,note}]:[];
+  }).sort((a,b)=>a.i-b.i || a.n-b.n);
 }
 function persist(){
   try{ localStorage.setItem(storage, JSON.stringify(notes));memoryOnly=false }
@@ -70,7 +78,17 @@ function selectGame(i,n){
   turns=frames.flatMap((f,j)=>!j||frames[j-1].turn!==f.turn?[j]:[]);
   names=frames[0].state.players.map(p=>short(p.legend));
   filter='all';tab='log';$('position').max=last;
-  $('game').innerHTML=`<span class="cap">Game ${String(i+1).padStart(2,'0')}</span><strong>${esc(pair(game))}</strong>${icon('down',15)}`;
+  $('game').innerHTML=`<span class="cap">${serial(i)} / ${games.length}</span><strong>${esc(pair(game))}</strong>${icon('down',15)}`;
+  $('game').setAttribute('aria-label','Choose replay · '+pair(game));
+  $('game').title='Choose a replay';
+  const reverse=games.findIndex(g=>g!==game && [0,1].every(k=>g.decks[opener(g,k)]===game.decks[opener(game,1-k)]));
+  $('reverse').hidden=reverse<0;
+  if(reverse>=0){
+    $('reverse').dataset.game=reverse;
+    $('reverse').innerHTML=icon('reverse',17);
+    $('reverse').title='Open '+pair(games[reverse]);
+    $('reverse').setAttribute('aria-label',$('reverse').title);
+  }
   go(n);
 }
 function go(n,auto=false){
@@ -93,10 +111,11 @@ function render(){
   const fight=state.showdown;
   const phase={mulligan:'Mulligan',group:'Group move',order:'Trigger order',target_runes:'Rune targets',
     select_showdown:'Choose showdown',chain:'Chain',resolve:'Resolution',assign:'Assign damage',
+    target:'Choose targets',replacement:'Replacement',aim:'Choose targets',
     showdown:'Showdown',finished:'Finished'}[state.phase];
   const s=state.turn_player;
   const ended=!showingBefore&&step===last;
-  const status=ended?(game.truncated?'Step limit':`${label(game.winner)} wins`):!shown.turn?'Mulligan':
+  const status=ended?(game.truncated?'Step limit':game.winner==null?'Draw':`${label(game.winner)} wins`):!shown.turn?'Mulligan':
     `${dot(s)} <strong>${esc(names[s])}</strong> <span class="crumb">${esc(state.turn_phase)}</span>${phase?icon('right',13)+phase:''}`;
   $('context').innerHTML=`<button data-cmd="turns" class="turnpick">${shown.turn?'Turn '+shown.turn:'Setup'} ${icon('down',14)}</button>
     <div class="phase">${showingBefore?'<span class="prior">Before</span>':''}${status}</div>
@@ -126,7 +145,7 @@ function base(s){
     </div>
     <div class="home">
       <div class="zone-label cap">${p.champion&&total===1?'Champion':'Base'} ${p.confront?'<span>Confront</span>':''}</div>
-      <div class="units homeunits ${total>=4?'many':''}">${p.champion?piece({name:p.champion,owner:s},'Champion'):''}
+      <div class="units homeunits ${total>=4?'many':''} ${total>=6?'dense':''}" style="--columns:${Math.ceil(total/2)}">${p.champion?piece({name:p.champion,owner:s},'Champion'):''}
         ${us.map(u=>piece(u)).join('')}${p.gear.map(g=>piece({...g,owner:s},'Gear')).join('')}
         ${total===0?'<span class="emptyhome">No units or gear</span>':''}
       </div>
@@ -144,7 +163,8 @@ function base(s){
 function piece(u,kind='Unit'){
   const unit=kind==='Unit',name=short(u.name);
   const pending=state.showdown?.assigned?.[u.id]||0;
-  const affected = unit&&(state.moving.includes(u.id)||shown.action?.target===u.id||shown.events.some(e=>e.uid===u.id&&e.kind==='enter'||e.kind==='move'&&e.units.includes(u.id)));
+  const affected = unit&&(state.moving.includes(u.id)||shown.action?.target===u.id||shown.action?.extra?.includes(u.id)||
+    shown.events.some(e=>e.uid===u.id&&e.kind==='enter'||e.kind==='move'&&e.units.includes(u.id)||e.kind==='effect_move'&&e.unit===u.id));
   const stats=unit?` · ${u.might} Might · ${u.damage} damage`:'';
   const status=kind==='Champion'?'Champion zone':u.ready?'Ready':'Exhausted';
   const badges=[u.stunned?'Stun':'',u.damage?`${u.damage} dmg`:'',u.buff?'Buff':'',pending?`${pending} assigned`:''].filter(Boolean);
@@ -162,20 +182,23 @@ function field(i){
   const battle=fight?.combat, contention=i in state.contested;
   const lane=s=>{
     const units=state.units.filter(u=>u.owner===s&&u.location===i);
-    return `<div data-occupants="${units.length}" class="units lane p${s} ${units.length>=4?'many':''}">
-      ${units.map(u=>piece(u)).join('')||'<span class="emptylane" aria-label="No units"></span>'}
-      ${battle&&units.length?`<span title="Combat Might excluding stunned units" class="total">${icon('fight',15)} ${units.reduce((a,u)=>a+(u.stunned?0:u.might),0)}</span>`:''}</div>`;
+    return `<div data-occupants="${units.length}" class="units lane p${s} ${units.length>=4?'many':''} ${units.length>=6?'dense':''}" style="--columns:${Math.ceil(units.length/2)}">
+      ${units.map(u=>piece(u)).join('')||'<span class="emptylane" aria-label="No units"></span>'}</div>`;
+  };
+  const total=s=>{
+    const us=state.units.filter(u=>u.owner===s&&u.location===i);
+    return battle&&us.length?`<span title="Combat Might excluding stunned units" class="total p${s}">${icon('fight',15)} ${us.reduce((a,u)=>a+(u.stunned?0:u.might),0)}</span>`:'';
   };
   return `<section class="field ${contention?'contested':''}" aria-label="${esc(f.name)}">
     <div class="art" id="art${i}"></div>
     ${lane(1)}
     <button class="location" data-field="${i}">
-      <b>${esc(f.name)}</b>
+      <b>${esc(fieldLabel(state,i))}</b>
       <span>${contention?`<span class="clash">${icon('fight',15)} ${battle?'Combat':fight?'Showdown':'Contested'}</span> <i></i>`:''}
         ${f.controller==null?'Uncontrolled':dot(f.controller)+' '+esc(names[f.controller])+' controls'}
         ${f.hidden.length?' · '+f.hidden.length+' hidden':''}</span>
     </button>
-    ${lane(0)}
+    ${lane(0)}${total(0)}${total(1)}
   </section>`;
 }
 
@@ -210,11 +233,12 @@ function passesFilter(f){
   if(filter==='all')return true;
   if(filter==='skips')return f.action?.kind!=='pass'||f.events.some(e=>!['pass','priority','focus'].includes(e.kind));
   if(filter==='combat')return f.events.some(e=>['showdown','promote','assign','combat_damage','combat_result','showdown_result'].includes(e.kind));
-  if(filter==='plays')return ['play','activate','hide'].includes(f.action?.kind);
+  if(filter==='score')return f.events.some(e=>['score','bonus_point','burn_out'].includes(e.kind));
+  if(filter==='plays')return ['play','free_play','activate','hide','save','aim'].includes(f.action?.kind);
   return transition(f,filter);
 }
 function actionGlyph(f){
-  if(transition(f,'score'))return 'score';
+  if(transition(f,'score')||transition(f,'bonus_point'))return 'score';
   if(transition(f,'showdown')||transition(f,'combat_result'))return 'fight';
   return ({play:'hand',activate:'bolt',move:'move',join:'move',commit:'move',assign:'fight',
     end:'time',pass:'pass',mulligan:'hand',order:'layers',hide:'eye'})[f.action?.kind]||'gem';
@@ -226,7 +250,8 @@ function frameTitle(f,n){
 function logEntry(f,n){
   const isNow=n===step;
   const flagged=typeof notes[game.id+'-'+n]==='string';
-  const summary=f.events.find(e=>e.kind==='score'||e.kind==='showdown'||e.kind==='resolve'||e.kind==='combat_result');
+  const summary=f.events.find(e=>e.kind==='score'||e.kind==='bonus_point'||e.kind==='combat_result')||
+    f.events.find(e=>e.kind==='showdown'||e.kind==='resolve');
   const title=frameTitle(f,n);
   const extra=summary?describeEvent(summary,f,frames[n-1]||f):'';
   const costs=isNow?f.events.find(e=>e.kind==='payment'):null;
@@ -273,16 +298,20 @@ function chainInfo(){
   const fight=state.showdown;
   const text=[];
   if(fight){
-    text.push(`<p><b>${esc(state.fields[fight.field].name)}</b><br>${label(fight.attacker)} ${fight.combat?'attacks':'challenges'} · ${fight.stage==='open'?fight.passes+' consecutive Focus passes':fight.stage==='assign'?fight.remaining+' damage left to assign':'Resolving combat'}</p>`);
+    text.push(`<p><b>${esc(fieldLabel(state,fight.field))}</b><br>${label(fight.attacker)} ${fight.combat?'attacks':'challenges'} · ${fight.stage==='open'?fight.passes+' consecutive Focus passes':fight.stage==='assign'?fight.remaining+' damage left to assign':'Resolving combat'}</p>`);
   }
   if(state.chain.length){
     text.push(`<h4>Chain · next to resolve first</h4>`+state.chain.slice().reverse().map(x=>{
-      const target=x.target?' · #'+x.target:x.runes?.length?' · runes '+x.runes.join(', '):x.counter_target?' · spell #'+x.counter_target:'';
-      return `<button class="item" data-card="${esc(x.name)}"><span>${label(x.owner)} · ${esc(x.kind)}${target}<b>${esc(x.name)}</b></span>${icon('right',14)}</button>`;
+      const ids=[x.target,...(x.extra||[])].filter(id=>id!=null);
+      const target=(ids.length?' · #'+ids.join(', #'):'')+
+        (x.runes?.length?' · runes '+x.runes.join(', '):x.counter_target?' · spell #'+x.counter_target:'')+
+        (x.ref?.startsWith('legend:')?' · '+names[Number(x.ref.at(-1))]+' legend':cards[x.ref]?' · '+x.ref:'');
+      return `<button class="item" data-card="${esc(x.name)}"><span>${label(x.owner)} · ${esc(x.kind)}${esc(target)}<b>${esc(x.name)}</b></span>${icon('right',14)}</button>`;
     }).join('')+`<p>${state.passed_priority?1:0} consecutive priority passes</p>`);
   }
   if(state.delayed.length)text.push('<h4>Delayed effects</h4>'+state.delayed.map(([n,s])=>`<p>${label(s)} · ${esc(n)}</p>`).join(''));
   if(state.moving.length)text.push(`<p>Selected for movement · #${state.moving.join(', #')}</p>`);
+  if(state.aiming)text.push(`<p>${esc(state.aiming.card)} · Selected #${[state.aiming.target,...(state.aiming.extra||[])].join(', #')}</p>`);
   const pending=state.pending.concat(...state.unordered);
   if(pending.length)text.push('<h4>Pending triggers</h4>'+pending.map(([n,s])=>`<p>${label(s)} · ${esc(n)}</p>`).join(''));
   return text.join('');
@@ -301,7 +330,7 @@ function inspect(){
     <h3>${esc(chosen)}</h3><small>${code}</small></div>
     ${a?.card?cardLink(a.card):''}
     ${step?`<div class="beforeafter"><button aria-pressed="${showingBefore}" data-cmd="before">Before</button><button aria-pressed="${!showingBefore}" data-cmd="after">After</button><button data-cmd="flag">${icon('flag',14)} ${typeof notes[hereKey()]==='string'?'Edit flag':'Flag'}</button></div>`:''}
-    ${cur.events.some(e=>e.kind==='score'||e.kind==='victory')?'<p>'+prev.state.players.map(p=>p.points).join('–')+' → '+cur.state.players.map(p=>p.points).join('–')+' · '+esc(names.join(' / '))+'</p>':''}
+    ${cur.events.some(e=>['score','victory','bonus_point','burn_out'].includes(e.kind))?'<p>'+prev.state.players.map(p=>p.points).join('–')+' → '+cur.state.players.map(p=>p.points).join('–')+' · '+esc(names.join(' / '))+'</p>':''}
     ${game.warnings[step]?.map(w=>`<p class="warn">${esc(w)}</p>`).join('')||''}
     <h4>Events in order</h4>
     ${events?`<ol class="events">${events}</ol>`:'<p>Selection only. No resources spent or units moved.</p>'}
@@ -323,7 +352,7 @@ function cardInfo(n,uid,s){
   const c=cards[n];
   let u=state.units.find(x=>x.id===uid);
   const g=state.players.flatMap(x=>x.gear).find(x=>x.id===uid);
-  const back=$('pop').open&&$('sectionNav')?'zoneback':'';
+  const back=$('pop').open&&$('sectionNav')?'zoneback':$('pop').open&&$('occupants')?'fieldback':'';
   const properties=[c.supertype,c.type,c.domain!=='None'?c.domain.replace('|',' · '):'',...c.attributes].filter(Boolean).join(' · ');
   const numbers=`<div class="stats"><span>${icon('bolt')} ${c.energy_cost} Energy</span><span>${icon('gem')} ${c.power} Power</span>
     ${c.type==='Unit'?`<span>${icon('fight')} ${c.might} Might</span>`:''}</div>`;
@@ -333,17 +362,23 @@ function cardInfo(n,uid,s){
   show(n,`<div class="factbox"><div class="herald ${s===null?'':'p'+s}">${crest(n)}</div>
        <div><h4>${esc(properties)}</h4>${numbers}</div></div>
        <h4>Card text</h4><p class="rules">${esc(c.rules_text||'No printed ability.')}</p>
-       ${u||g?`<h4>On the board</h4><p>${label(s)} · ${u&&u.location!==-1?esc(state.fields[u.location].name):'Base'} · ${(u||g).ready?'Ready':'Exhausted'}</p>`:''}
+       ${u||g?`<h4>On the board</h4><p>${label(s)} · ${u&&u.location!==-1?esc(fieldLabel(state,u.location)):'Base'} · ${(u||g).ready?'Ready':'Exhausted'}</p>`:''}
        ${u?`<div class="stats"><span>${u.might} current Might</span><span>${u.damage} marked damage</span></div>
        <p>${esc(modifiers.join(' · '))}</p>`:''}
        ${s!==null?`<button class="item" data-zone="${s}" data-section="legend">Inspect ${esc(names[s])}’s zones ${icon('right',15)}</button>`:''}`,
        uid?`Object #${uid} · ${showingBefore?"Before decision":"Decision"} ${step}`:'Origins · '+c.type,back);
 }
+let fieldNo;
 function fieldInfo(i){
+  fieldNo=i;
   const f=state.fields[i];
-  show(f.name,`<p class="rules">${esc(cards[f.name].rules_text)}</p>
+  const units=state.units.filter(u=>u.location===i);
+  show(fieldLabel(state,i),`<p class="rules">${esc(cards[f.name].rules_text)}</p>
     <h4>Control</h4><p>${f.controller===null?'Uncontrolled':label(f.controller)+' controls this field.'} ${i in state.contested?'Contested by '+label(state.contested[i])+'.':''}</p>
     ${state.players.map((p,s)=>`<p>${label(s)} · ${p.scored.includes(i)?'Scored':'Has not scored'} here this turn</p>`).join('')}
+    <h4 id="occupants">Units · ${units.length}</h4>
+    ${units.map(u=>`<button class="item" data-card="${esc(u.name)}" data-id="${u.id}" data-seat="${u.owner}">
+      <span>${label(u.owner)} · ${esc(u.name)} #${u.id}<small>${u.might} Might · ${u.damage} damage · ${u.ready?'Ready':'Exhausted'}${u.buff?' · Buffed':''}${u.stunned?' · Stunned':''}</small></span>${icon('right',14)}</button>`).join('')}
     <h4>Hidden cards · ${f.hidden.length}</h4>${f.hidden.map(([n,t])=>cardLink(n,'Hidden on turn '+t)).join('')}
     ${state.showdown?.field===i?chainInfo():''}`,'Field '+(i+1)+' · Supplied by '+names[i]);
 }
@@ -370,10 +405,26 @@ function zone(s,section){
 }
 
 
-function gameList(){
-  show('Choose a replay',games.map((g,i)=>`<button class="item gameitem ${gameNo===i?'selected':''}" data-game="${i}">
-    <span class="cap">0${i+1}</span><span><b>${esc(pair(g))}</b><small>${g.frames.length-1} decisions · ${g.frames.at(-1).turn} turns · Seed ${esc(g.seed)}</small></span>
-    ${icon('right')}</button>`).join('')+'<p>Choose a match to start at setup. Both players’ private zones are visible for review.</p>','LaneForge · Origins');
+function gameList(active=starters.indexOf(legend(game))){
+  const grouped=games.length>6 && starters.length>1;
+  const tabs=grouped?`<h4>Starting deck</h4><div id="starters">${starters.map((name,j)=>{
+    const match=games.find(g=>legend(g)===name);
+    return `<button data-starter="${j}" aria-pressed="${j===active}" class="p${opener(match)}">
+      <span class="tiny">${crest(name)}</span>${esc(name)}</button>`;
+  }).join('')}</div>`:'';
+  const rows=games.map((g,i)=>{
+    if(grouped && legend(g)!==starters[active])return '';
+    const flags=listNotes().filter(x=>x.i===i).length;
+    return `<button class="item gameitem ${gameNo===i?'selected':''}" data-game="${i}">
+      <span class="cap">${serial(i)}</span>
+      <span class="tiny p${opener(g,1)}">${crest(legend(g,1))}</span>
+      <span><b>${esc(pair(g))}</b><small>${esc(site(g))} · ${esc(site(g,1))}</small></span>
+      <span class="gameinfo"><small>${g.frames.at(-1).turn} turns</small>
+        <small>${g.frames.length-1} decisions${flags?' · '+icon('flag',11,true)+flags:''}</small></span>
+      ${icon('right',16)}</button>`;
+  }).join('');
+  show('Choose a replay',tabs+`<div id="matches">${rows}</div>`,
+    'Origins · Best of 1 · '+games.length+(games.length===1?' game':' games'));
 }
 function turnList(){
   show('Jump to a decision',`<form id="seek"><input type="number" id="number" aria-label="Decision number" min="0" max="${last}" value="${step}" required>
@@ -386,7 +437,7 @@ function moments(){
   show('Review moments',items.map(([n,t])=>toStep(n,`<span><small class="cap">Turn ${frames[n].turn} · #${n}</small>${esc(t)}</span>${icon('right')}`,'item moment')).join('')+
     '<h4>Showdowns</h4>'+frames.map((f,n)=>{
       const e=f.events.find(e=>e.kind==='showdown');
-      return e?toStep(n,`<span><small>Turn ${f.turn} · #${n} · ${e.combat?'Combat':'Showdown'}</small>${esc(names[e.player])} · ${esc(state.fields[e.field].name)}</span>${icon('right')}`,'item moment'):'';
+      return e?toStep(n,`<span><small>Turn ${f.turn} · #${n} · ${e.combat?'Combat':'Showdown'}</small>${esc(names[e.player])} · ${esc(fieldLabel(state,e.field))}</span>${icon('right')}`,'item moment'):'';
     }).join(''),pair(game));
 }
 function checks(){
@@ -439,6 +490,7 @@ function download(){
 }
 function help(){
   show('Review guide',`<p>The board defaults to the state <strong>after</strong> each decision. The top player uses coral and the bottom player uses blue. Use <b>Setup</b> to see both opening hands.</p>
+    <p>The first deck in each title starts the game. Choose a matchup at the top of the page. The ${icon('reverse',15)} button opens its reverse when available. If both decks supply the same battlefield, (1) is on the left and (2) is on the right.</p>
     <div class="endrow">${toStep(0,icon('first')+' Go to setup','gold')}</div>
     <h4>Reading the board</h4>
     <p>Each side’s color identifies its units. The number on a unit is current Might. Solid runes are ready. Outlines indicate exhausted runes. ${icon('ready',14)} means ready and ${icon('used',14)} means exhausted. The crossed swords on a combat row show total unstunned Might. Gold outlines mark activity in the selected decision.</p>
@@ -454,7 +506,8 @@ const commands={
   checks,help,games:gameList,flag,flags,export:download,turns:turnList,moments,play:toggle,home:()=>go(0),
   close:()=>$('pop').close(),next:()=>go(step+1),prev:()=>go(step-1),nextturn:()=>go(adjacentTurn(1)),
   prevturn:()=>go(adjacentTurn(-1)),speed:()=>{const on=!!timer;stop();rate=speeds[(speeds.indexOf(rate)+1)%speeds.length];if(on)toggle();transport()},
-  zoneback:()=>zone(zoneSeat,zoneName),remove:()=>{delete notes[hereKey()];persist();$('pop').close();render();notice('Flag removed')},
+  zoneback:()=>zone(zoneSeat,zoneName),fieldback:()=>fieldInfo(fieldNo),
+  remove:()=>{delete notes[hereKey()];persist();$('pop').close();render();notice('Flag removed')},
   chain:()=>show('Resolution order',chainInfo(),'Decision '+step),
 };
 document.addEventListener('click',e=>{
@@ -462,6 +515,10 @@ document.addEventListener('click',e=>{
   if(!b||b.disabled)return;
   const d=b.dataset;
   if(d.cmd)commands[d.cmd]();
+  else if(d.starter!=null){
+    gameList(+d.starter);
+    document.querySelector('#starters [aria-pressed=true]').focus({preventScroll:true});
+  }
   else if(d.game!=null){$('pop').close();selectGame(+d.game,Number(d.step||0))}
   else if(d.go!=null){
     const inspectCurrent=b.classList.contains('current');

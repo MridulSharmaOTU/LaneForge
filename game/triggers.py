@@ -4,6 +4,7 @@ from collections import deque
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from . import abilities
 from .state import Action, Item
 
 if TYPE_CHECKING:
@@ -13,7 +14,7 @@ if TYPE_CHECKING:
 def rune_limit(item: Item) -> int:
     if item.name == "Sona, Harmonious":
         return 4
-    if item.name == "Targon's Peak" and item.kind == "delayed":
+    if item.name == "Annie, Dark Child" or (item.name == "Targon's Peak" and item.kind == "delayed"):
         return 2
     return 0
 
@@ -21,7 +22,7 @@ def rune_limit(item: Item) -> int:
 def rune_targets(game: "Duel", item: Item):
     # CR 355.9. Peak says "runes", Sona specifically says "friendly runes".
     for seat, player in enumerate(game.players):
-        if item.name == "Targon's Peak" or seat == item.owner:
+        if item.name != "Sona, Harmonious" or seat == item.owner:
             for rune in player.runes:
                 yield seat, rune
 
@@ -45,10 +46,15 @@ class Triggers:
             if group:
                 self.groups.append(group)
 
-    def choose(self, action: Action) -> None:
+    def choose(self, action: Action, game: "Duel") -> None:
         if action.kind == "order":
             group = self.groups[0]
             self.ordered.append(group.pop(self.choices.index(action)))
+        elif action.kind == "target":
+            self.ordered[0] = abilities.select(game, self.ordered[0], action)
+            self.targets_finished = True
+        elif action.kind == "decline":
+            self.ordered.popleft()
         elif action.kind == "select_rune":
             item = self.ordered[0]
             self.ordered[0] = replace(item, runes=item.runes + (action.rune_uid,))
@@ -72,6 +78,14 @@ class Triggers:
 
         while self.ordered:
             item = self.ordered[0]
+            if item.name in abilities.TARGETED and not self.targets_finished:
+                options = tuple(abilities.targets(game, item))
+                if not options:  # CR 403.4. No legal choice for a required trigger.
+                    self.ordered.popleft()
+                    continue
+                game.actor = item.owner
+                self.choices = options
+                return False
             limit = rune_limit(item)
             if limit and len(item.runes) < limit and not self.targets_finished:
                 # Any subset including ready runes (they can exhaust in response).
@@ -87,5 +101,6 @@ class Triggers:
             self.targets_finished = False
             game.chain.append(item)
             game.emit("trigger", item.owner, card=item.name, target=item.target,
-                      runes=item.runes, field=item.location, delayed=item.kind == "delayed")
+                      runes=item.runes, field=item.location, delayed=item.kind == "delayed",
+                      **({"extra": item.extra} if item.extra else {}))
         return True

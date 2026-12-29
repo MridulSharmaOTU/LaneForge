@@ -2,37 +2,29 @@
   "legend": "Kai'Sa, Daughter of the Void",
   "champion": "Kai'Sa, Survivor",
   "main": {
-    "Blazing Scorcher": 1,
-    "Malzahar, Fanatic": 1,
-    "Legion Rearguard": 3,
-    "Magma Wurm": 1,
-    "Noxus Hopeful": 2,
-    "Pouty Poro": 2,
-    "Kai'Sa, Survivor": 2,
+    "Cleave": 3,
+    "Hextech Ray": 3,
+    "Noxus Hopeful": 3,
+    "Pouty Poro": 3,
+    "Void Seeker": 3,
+    "Falling Star": 3,
     "Lecturing Yordle": 3,
-    "Mega-Mech": 1,
-    "Sprite Mother": 1,
-    "Jeweled Colossus": 1,
-    "Sprite Call": 1,
-    "Watchful Sentry": 3,
-    "Hextech Ray": 2,
-    "Void Seeker": 2,
-    "Consult the Past": 2,
-    "Falling Comet": 1,
-    "Smoke Screen": 2,
     "Stupefy": 3,
-    "Progress Day": 1,
-    "Seal of Rage": 1,
-    "Energy Conduit": 2,
-    "Seal of Insight": 1
+    "Ravenbloom Student": 3,
+    "Thousand-Tailed Watcher": 3,
+    "Legion Rearguard": 2,
+    "Retreat": 2,
+    "Icathian Rain": 2,
+    "Darius, Trifarian": 3
   },
+  "battlefields": [
+    "Reaver's Row",
+    "The Candlelit Sanctum",
+    "Zaun Warrens"
+  ],
   "runes": {
     "Fury Rune": 6,
     "Mind Rune": 6
   },
-  "battlefields": [
-    "Vilemaw's Lair",
-    "Void Gate",
-    "Bandle Tree"
-  ]
+  "fixed": true
 }

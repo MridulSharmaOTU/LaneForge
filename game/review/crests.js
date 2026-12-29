@@ -33,7 +33,68 @@ const crest = (() => {
   const calm = pair('M22 35Q3 30 7 12Q13 21 22 23L15 25Z');
   const mind = eye + gem(24, 24, 5, 7);
   const body = path('M24 6L39 22L24 44L9 22ZM24 14L16 22L24 34L32 22Z') + gem(24, 23, 4, 6);
+  const chaos = wheel('M24 2L28 16L23 13L18 20L11 17L19 16Z', 5, .85) + gem(24, 24, 5, 6);
+  const blade = (angle) => '<g transform="rotate('+angle+' 24 24)">' + sword + '</g>';
+  const gust = path('M3 14H27Q34 14 32 9Q30 6 26 11Q27 1 36 5Q44 14 33 19H8ZM6 23H39Q45 23 44 16Q49 27 38 28H13ZM9 32H28Q40 34 34 42Q26 48 23 39Q29 44 30 39Q30 37 24 37H14Z');
   const insignia = {
+    'Annie': flame + gem(25, 39, 3, 5) + pair('M4 6L6 10L10 12L6 14L4 18L2 14L0 12L2 10Z', .8),
+    'Master Yi': pair('M21 13L2 7L9 19L22 27L18 18L9 14L19 16ZM19 29L6 21L9 29L20 37Z') +
+      gem(24, 10, 4, 8) + gem(24, 35, 4, 11),
+    'Miss Fortune': pair('M4 8L22 25L17 29L10 22L12 20L4 14ZM22 36L17 41L10 39L4 43L3 39L10 32L13 32L10 30L14 27Z') +
+      gem(24, 13, 4, 9,.8) + gem(24, 31, 5, 5),
+    'Sett': pair('M2 4L18 14L20 22L8 13L15 25L4 20L13 36L22 43L18 30L10 25L21 29L17 22L12 18L22 23L20 12Z') +
+      gem(24, 13, 4, 9) + gem(24, 33, 3, 7,.7),
+    'Yasuo': path('M7 41Q36 20 38 2Q45 24 11 45ZM2 34Q27 24 26 9Q32 16 20 25L25 23Q18 33 2 34ZM8 12Q26 3 23 14L18 22Q23 8 8 12Z') +
+      path('M37 43Q50 29 42 17Q42 31 21 39Q36 37 40 33Z',.75),
+    'Cithria of Cloudfield': leaf + gem(24,13,6,10) + path('M24 24L28 33L24 46L20 33Z',.78),
+    'Clockwork Keeper': wheel('M20 4H28L27 10H21Z',8,.74) +
+      path('M24 10A14 14 0 1 1 24 38A14 14 0 1 1 24 10ZM24 14A10 10 0 1 0 24 34A10 10 0 1 0 24 14ZM22 16H25V23L31 26L29 29L22 25Z'),
+    'Fiora': blade(45) + pair('M7 15Q18 9 21 6L12 6ZM25 39L19 41L24 44Z',.7),
+    'First Mate': path('M21 2H25V28H21ZM18 6L3 28L18 25ZM28 4Q49 13 42 27L28 24ZM3 31H45L36 40H13Z') +
+      path('M10 42H39L31 45H17Z',.68),
+    'Kinkou Monk': pair('M22 30Q15 14 4 13Q8 30 21 35ZM20 38L2 30L9 39L22 42Z') + gem(24,14,6,12),
+    'Mindsplitter': pair('M23 10L3 21L10 33L22 37L15 27L17 19L7 22L18 16L21 24L23 19Z') +
+      path('M26 1L20 25L25 23L21 46L31 18L25 20L30 1Z'),
+    'Mountain Drake': drake + gem(24,21,5,14) + path('M7 43L18 29L24 39L30 29L41 43Z',.72),
+    'Pit Rookie': pair('M4 17L11 7L19 11L21 23L15 28L6 25ZM6 29L14 31L19 30L15 40L8 37Z') + gem(24,37,4,7),
+    'Qiyana': path('M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5ZM24 9A15 15 0 1 1 24 39A15 15 0 1 1 24 9Z') +
+      wheel('M24 2L28 9L24 17L20 9Z',4) + gem(24,24,4,5,.7),
+    'Ravenbloom Student': flight + path('M23 39L17 46L20 28Q12 16 22 10L31 14L26 15L30 29L31 45Z') + gem(24,5,3,4,.6),
+    'Rhasa the Sunderer': pair('M21 17L3 2L8 19L4 17L10 30L17 34L13 23L22 29ZM12 39L21 33L19 43Z') + gem(24,15,4,11) + gem(24,37,3,8),
+    'Sneaky Deckhand': path('M4 24Q11 7 20 5Q37 6 44 24L40 38L33 25L23 17L14 25L7 38Z') +
+      pair('M22 27L15 24L20 31ZM22 34L10 29L16 39L22 43Z',.74),
+    'Thousand-Tailed Watcher': mind + pair('M20 11Q18 4 6 2L16 13L4 11L9 16ZM20 37L12 45L22 42L15 35L2 37Z',.8),
+    'Tideturner': path('M4 36Q10 4 38 8Q25 13 31 29Q35 38 46 30Q37 45 18 37Q14 33 4 36ZM12 31L24 32L22 19Z') +
+      gem(37,19,4,7),
+    'Traveling Merchant': path('M24 2L32 7L28 13H20L14 6ZM16 15H32Q59 42 24 44Q-11 42 16 15ZM24 20L15 29L24 39L33 29Z') + gem(24,29,3,5,.72),
+    'Vi': pair('M2 9H8L18 31L22 12H24L24 43L17 40ZM11 7L17 20L20 7Z') + gem(24,7,4,5,.7),
+    'Whiteflame Protector': shield + '<g transform="translate(11 10) scale(.55)">'+flame+'</g>',
+    'Arena Bar': path('M6 9H32V15H43V29L32 34V41H6ZM32 20V29L38 26V20ZM12 14H16V35H12ZM21 14H25V35H21Z') +
+      path('M4 3H34V7H4Z',.75),
+    'Dazzling Aurora': wheel('M24 2L27 20L21 15Z',8) + gem(24,24,5,7,.8),
+    'Scrapheap': wheel('M19 3H29L28 12L35 15L32 20L19 15Z',6,.85) + body,
+    "Zhonya's Hourglass": path('M7 4H41V9H7ZM7 39H41V44H7ZM10 11H38L28 24L38 37H10L20 24ZM18 15L24 22L30 15ZM18 34H30L24 27Z'),
+    'Bullet Time': pair('M13 8L18 13V26H8V13ZM8 28H18V34H8Z') + gem(24,34,4,10,.77),
+    'Call to Glory': crown + gem(24,42,5,4),
+    'Catalyst of Aeons': rune + gem(24,24,9,12),
+    'Challenge': blade(42) + blade(-42),
+    'En Garde': sword + pair('M9 29L4 23L9 12L11 21L9 28Z',.7),
+    'Falling Star': spark + path('M6 16L23 1L16 12ZM33 15L46 1L39 17ZM35 32L45 21L41 31Z',.6),
+    'Fight or Flight': flight + sword,
+    'Find Your Center': calm + gem(24,14,5,12) + gem(24,39,3,7,.7),
+    'Flash': path('M27 2L5 28H21L13 46L43 16H26Z') + gem(8,12,3,6,.6),
+    'Gust': gust,
+    'Hidden Blade': blade(-45) + gem(34,14,7,9,.68),
+    'Icathian Rain': pair('M19 9L6 24L11 26L19 15ZM18 23L10 40L19 33Z') + gem(24,23,4,20),
+    'Meditation': leaf + gem(24,14,6,12) + path('M7 37Q24 45 41 37L36 43H12Z',.7),
+    'Mobilize': pair('M22 4L4 20L8 27L22 14ZM22 18L8 32L14 37L22 29Z') + gem(24,39,5,7,.72),
+    'Primal Strength': flame + pair('M6 29L9 42L1 39Z',.65),
+    'Rebuke': pair('M21 9L2 25L21 40V32L13 25L21 18Z') + gem(24,24,4,10,.7),
+    'Retreat': path('M28 4L3 24L28 44V30Q39 29 45 40Q43 19 28 18Z'),
+    'Ride the Wind': gust + gem(11,8,3,5,.65),
+    'Sabotage': eye + blade(36),
+    'Showstopper': gem(24,24,10,12) + mane,
+    'Stacked Deck': path('M24 4L46 16L24 28L2 16ZM24 10L14 16L24 22L34 16ZM6 22L24 32L42 22L46 25L24 38L2 25ZM6 32L24 42L42 32L46 35L24 47L2 35Z'),
     'Darius': axe + path('M24 1L29 9L26 18V36L30 39L24 47L18 39L22 36V18L19 9Z') +
       pair('M6 28L18 23L19 34Z', .63),
     "Kai'Sa": pair('M19 12L3 5L10 23L20 29L10 15L21 19ZM20 33L3 21L9 32L22 41Z') +
@@ -111,8 +172,8 @@ const crest = (() => {
     'Void Seeker': dart + pair('M22 4L6 12L3 27L12 15Z', .7),
     'Wind Wall': path('M2 14H28Q34 14 32 9Q30 6 26 11Q27 1 36 5Q44 14 33 19H8ZM6 23H39Q45 23 44 16Q49 27 38 28H13ZM9 32H28Q40 34 34 42Q26 48 23 39Q29 44 30 39Q30 37 24 37H14Z'),
   };
-  for (const domain of ['Body', 'Calm', 'Fury', 'Mind', 'Order']) {
-    insignia[domain + ' Rune'] = {Body:body, Calm:calm, Fury:flame, Mind:mind, Order:order}[domain];
+  for (const domain of ['Body', 'Calm', 'Chaos', 'Fury', 'Mind', 'Order']) {
+    insignia[domain + ' Rune'] = {Body:body, Calm:calm, Chaos:chaos, Fury:flame, Mind:mind, Order:order}[domain];
   }
   return function crest(name) {
     const key = String(name).replaceAll('’', "'").split(',')[0];

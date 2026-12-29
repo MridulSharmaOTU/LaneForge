@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import combinations, product
 import unittest
 
-from game.decks import load_deck
+from tests.fixtures import load_deck
 from game.engine import Duel
 from game.env import RiftboundEnv
 from game.payment import add

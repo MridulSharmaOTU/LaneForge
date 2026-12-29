@@ -1,10 +1,12 @@
 // Review text uses the state on each side of the decision. The prior board
 // still knows the names of units killed and spells countered by this step.
-const {describeAction, describeEvent, ruleRefs} = (() => {
+const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
   const ids = xs => xs.map(n => '#' + n).join(', ');
   const count = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
   const status = ready => ready ? 'ready' : 'exhausted';
-  const location = (f, i) => i === -1 ? 'base' : f.state.fields[i].name;
+  const fieldLabel = (s, i) => s.fields[i].name +
+    (s.fields[0].name === s.fields[1].name ? ' (' + (i + 1) + ')' : '');
+  const location = (f, i) => i === -1 ? 'base' : fieldLabel(f.state,i);
   const player = (f, i) => f.state.players[i].legend.split(',')[0];
   const unit = (f, prev, id) => {
     for (const s of [prev.state, f.state]) {
@@ -14,14 +16,20 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
     }
     return '#' + id;
   };
+  const targets = (a, f, prev) => [a.target, ...(a.extra||[])].filter(x=>x!=null)
+    .map(uid=>unit(f,prev,uid)).join(' + ');
   function play(a, f, prev) {
-    const power = a.accelerate ? ' (accelerated)' : '';
+    const power = a.accelerate ? ' (accelerated)' : a.card==='Clockwork Keeper' && a.cost?.power ? ' (+1 Calm)' : '';
     const origin = a.source === 'champion' ? ' from champion zone' :
+                   a.kind === 'free_play' ? ' from banishment' :
                    a.source === 'hidden' ? ' from hiding' : '';
-    const aim = a.target != null ? ' targeting ' + unit(f, prev, a.target) : '';
-    const dest = a.destination != null ? ' to ' + location(f, a.destination) : '';
+    const tax = a.extra?.length && ['Meditation','Call to Glory'].includes(a.card);
+    const extra = tax ? (a.card === 'Meditation' ? ' · exhausts ' : ' · spends buff on ') +
+      unit(f, prev, a.extra[0]) : '';
+    const aim = a.target != null ? ' targeting ' + (tax ? unit(f,prev,a.target) : targets(a,f,prev)) : '';
+    const dest = a.destination != null ? (a.source==='hidden'||a.card==='Bullet Time'?' at ':' to ') + location(f, a.destination) : '';
     const spell = prev.state.chain.find(x => a.counter_target != null && x.spell_id === a.counter_target);
-    return 'Plays ' + a.card + power + origin + aim + dest +
+    return 'Plays ' + a.card + power + origin + aim + dest + extra +
       (spell ? ' targeting ' + spell.name + ' #' + spell.spell_id : '');
   }
 
@@ -31,9 +39,26 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
     const target = a.target != null ? unit(f, prev, a.target) : '';
     switch (a.kind) {
       case 'mulligan': return a.cards.length ? 'Mulligans ' + a.cards.join(' and ') : 'Keeps all four cards';
+      case 'free_play':
       case 'play': return play(a, f, prev);
+      case 'aim': return 'Selects ' + unit(f,prev,a.extra?.at(-1)??a.target) +
+        ' for ' + a.card + ' · hit ' + ((a.extra?.length||0)+1);
+      case 'pay': return 'Pays ' + a.cost.any_power + ' power for ' + a.card + ' at ' + where;
+      case 'target': {
+        const choice = a.rune_uid!=null ? 'rune #' + a.rune_uid :
+          a.source?.startsWith('legend:') ? player(f,Number(a.source.split(':')[1])) + ' legend' :
+          a.source==='trash' ? a.cards.join(' + ') + ' in trash' : targets(a,f,prev);
+        return 'Selects ' + (choice||'no targets') + ' for ' + a.card;
+      }
+      case 'decline': return 'Declines ' + a.card;
+      case 'save': return 'Saves ' + target + ' with ' + a.card;
+      case 'draw': return 'Chooses to draw with ' + a.card;
+      case 'channel': return 'Chooses to channel with ' + a.card;
+      case 'discard': return a.source==='Mindsplitter' ? 'Chooses ' + a.card + ' for opponent to discard' :
+        'Discards ' + a.card + (a.source ? ' for ' + a.source : '');
       case 'activate': return 'Activates ' + a.card + (a.source === 'legend' ? '' : ' #' + a.source) +
-        (target ? (a.card === 'Malzahar, Fanatic' ? ' sacrificing ' : ' targeting ') + target : '');
+        (target ? (a.card === 'Malzahar, Fanatic' ? ' sacrificing ' : ' targeting ') + target : '') +
+        (where ? ' to ' + where : '') + (a.cards?.length ? ' · recycles ' + a.cards.join(', ') : '');
       case 'hide': return 'Hides ' + a.card + ' at ' + where;
       case 'add': return 'Adds ' + a.source + ' from ' + a.card + (a.rune_uid == null ? '' : ' #' + a.rune_uid);
       case 'end': return 'Ends the main phase';
@@ -60,10 +85,11 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       case 'select_showdown': return 'Opens showdown at ' + where;
       case 'select_rune': return 'Selects rune #' + a.rune_uid + ' for ' + a.card;
       case 'finish_targets': return 'Finishes choosing runes for ' + a.card;
-      case 'keep': return 'Keeps ' + a.card + ' on top';
-      case 'recycle': return 'Recycles ' + a.card + ' to the bottom';
+      case 'keep': return a.source==='Stacked Deck' ? 'Takes ' + a.card + ' into hand' : 'Keeps ' + a.card + ' on top';
+      case 'recycle': return a.source==='Sabotage' ? 'Chooses ' + a.card + ' for opponent to recycle' :
+        'Recycles ' + a.card + ' to the bottom';
       case 'summon': return 'Summons ' + a.card + ' to ' + where;
-      default: return a.kind;
+      default: return [a.kind.replaceAll('_',' '),a.card,target,where].filter(Boolean).join(' · ');
     }
   }
 
@@ -90,6 +116,16 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       case 'phase': return 'Turn ' + e.turn + ' · ' + p + ' · ' + e.phase[0].toUpperCase() + e.phase.slice(1);
       case 'mulligan': return p + (e.count ? ' recycles ' + count(e.count, 'card') + ' to the bottom' : ' keeps all four cards');
       case 'draw': return p + ' draws ' + count(e.count, 'card');
+      case 'reveal': return p + ' reveals ' + (e.cards.join(', ') || 'no cards');
+      case 'banish': return p + ' banishes ' + e.card;
+      case 'discard': return p + ' discards ' + e.card;
+      case 'return': return ref(e.uid) + ' returns to ' + p + '’s hand';
+      case 'recycle': return p + ' recycles ' + count(e.count, 'card') + ' to the bottom';
+      case 'recover': return p + ' returns ' + e.card + ' from trash to hand';
+      case 'spend_buff': return p + ' spends the buff on ' + ref(e.unit);
+      case 'exhaust': return p + ' exhausts ' + ref(e.unit);
+      case 'save': return e.card + ' heals, exhausts and recalls ' + ref(e.uid);
+      case 'bonus_point': return p + ' gains ' + count(e.points,'point') + ' from ' + e.card;
       case 'channel': return p + ' channels ' + e.count + (e.count !== e.requested ? ' of ' + e.requested : '') +
         (e.count ? ' ' + status(e.ready) + ' · ' + e.domains.join(', ') : ' runes');
       case 'burn_out': return p + ' burns out · ' + e.recycled + ' recycled · ' + player(f, 1-e.player) + ' +' + e.points;
@@ -109,7 +145,8 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       case 'effect_move': return ref(e.unit) + ' moves to ' + location(f, e.destination) + ' by effect';
       case 'enter': return e.card + ' #' + e.uid + ' enters ' + status(e.ready) + ' at ' + location(f, e.location);
       case 'trigger': return p + ' · ' + e.card + (e.delayed ? ' delayed trigger' : ' triggers') +
-        (e.target != null ? ' · #' + e.target : '') + (e.runes.length ? ' · runes ' + ids(e.runes) : '');
+        (e.target != null ? ' · #' + e.target : '') + (e.extra?.length?' · targets '+ids(e.extra):'') +
+        (e.runes?.length ? ' · runes ' + ids(e.runes) : '');
       case 'resolve': return p + ' resolves ' + e.card + ' · ' + e.category;
       case 'counter': return p + ' counters ' + e.card + ' #' + e.spell_id;
       case 'ready_rune': return p + ' readies rune #' + e.rune;
@@ -133,7 +170,7 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       case 'expire': return 'This-turn effects expire together';
       case 'empty_pools': return 'Both rune pools empty';
       case 'victory': return p + ' wins ' + e.points[e.player] + '–' + e.points[1-e.player];
-      default: return e.kind;
+      default: return [p,e.kind.replaceAll('_',' '),e.card,e.unit!=null?ref(e.unit):'',field].filter(Boolean).join(' · ');
     }
   }
 
@@ -144,10 +181,13 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       mulligan:'117 · 417', end:'317 · 315 · 487.7',
       move:'144 · 447–455', join:'144 · 447–455', commit:'144 · 447–455',
       pass:state.chain.length ? '337–340' : '345–348',
-      play:'349–359', activate:'399–407', hide:'422 · 811', add:'430',
+      play:'349–359', free_play:'349–359', aim:'355', target:'355 · 383', pay:'359',
+      activate:'399–407', hide:'422 · 811', add:'430', draw:'414', channel:'431',
+      discard:'423', save:'367–370', decline:state.phase==='replacement'?'367–370':'383',
       order:'383.3.d', select_showdown:'323.11–12',
       select_rune:'355 · 383', finish_targets:'355 · 383',
-      keep:'437 · 817', recycle:'417 · 437 · 817', summon:'185 · 420.3', assign:'467',
+      keep:a.source==='Stacked Deck'?'359 · 417':'437 · 817',
+      recycle:a.source==='Sabotage'?'359 · 417':'417 · 437 · 817', summon:'185 · 420.3', assign:'467',
     }[a.kind];
     const refs = [phase];
     const has = kind => f.events.some(e => e.kind === kind);
@@ -156,7 +196,7 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
       else if (state.showdown) refs.push('806 · 813');
       if (a.accelerate) refs.push('805');
       if (a.source === 'hidden') refs.push('811');
-      if (a.cost?.any_power) refs.push('809');
+      if (a.cost?.any_power && a.target!=null) refs.push('809');
     }
     if (has('counter')) refs.push('426');
     if (has('combat_result') || has('combat_damage')) refs.push('468');
@@ -165,5 +205,5 @@ const {describeAction, describeEvent, ruleRefs} = (() => {
     if (has('score')) refs.push('469–474');
     return 'CR ' + refs.filter(Boolean).join(' · ');
   }
-  return {describeAction, describeEvent, ruleRefs};
+  return {describeAction, describeEvent, ruleRefs, fieldLabel};
 })();

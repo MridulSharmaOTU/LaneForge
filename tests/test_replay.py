@@ -8,10 +8,11 @@ import unittest
 from game.env import RiftboundEnv
 from game.replay import _event, main, replay
 from game.train import run_games
+from tests.fixtures import FIXTURES
 
 
 def trace(limit):
-    decks = ("darius", "darius")
+    decks = (str(FIXTURES / "decks" / "darius.json"),) * 2
     output = io.StringIO()
     print(json.dumps(dict(seed=43, decks=decks, max_steps=limit)), file=output)
     env = RiftboundEnv(decks=decks, max_steps=limit)

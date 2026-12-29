@@ -19,13 +19,13 @@ from .policy import Policy
 
 
 # Resource generation alone and mandatory choices do not establish active play.
-ACTIVE = {"play", "move", "activate", "hide"}
+ACTIVE = {"aim", "play", "move", "activate", "hide"}
 GROUP = {"move", "join", "commit"}
 METRICS = (
     "card_plays", "units_entered", "tokens_entered", "abilities_activated",
     "cards_hidden", "committed_moves", "units_moved", "combats_initiated",
     "noncombat_showdowns_initiated", "combats_won", "holds", "conquers",
-    "battlefield_points", "burn_outs", "burn_out_points_received", "final_points",
+    "battlefield_points", "bonus_points", "burn_outs", "burn_out_points_received", "final_points",
 )
 WINDOWS = ("main", "focus", "priority", "showdown_priority")
 
@@ -45,6 +45,7 @@ def _decision(counts, obs, index):
     menu = obs["actions"]
     choice = menu[index]["kind"]
     offered = {a["kind"] for a in menu}
+    counts["card_plays"] += choice == "play"
     if "end" in offered:
         windows = ("main",)
     elif "pass" not in offered:
@@ -59,7 +60,7 @@ def _decision(counts, obs, index):
     if ACTIVE & offered:
         counts["opportunities"] += 1
         counts["move_offered"] += "move" in offered
-        counts["play_offered"] += "play" in offered
+        counts["play_offered"] += bool({"play", "aim"} & offered)
     for window in windows:
         if ACTIVE & offered:
             counts[window, "opportunities"] += 1
@@ -71,7 +72,6 @@ def _decision(counts, obs, index):
         elif choice == "add":
             counts[window, "resource_actions"] += 1
 
-    counts["card_plays"] += choice == "play"
     counts["abilities_activated"] += choice == "activate"
     counts["cards_hidden"] += choice == "hide"
 
@@ -100,6 +100,8 @@ def _events(seats, events, standard_move):
             m = seats[event["player"]]
             m[event["method"] + "s"] += 1
             m["battlefield_points"] += event["points"]
+        elif kind == "bonus_point":
+            seats[event["player"]]["bonus_points"] += event["points"]
         elif kind == "burn_out":
             # An empty trash can compress several compulsory Burn Outs.
             points = event.get("points", 1)
@@ -154,7 +156,8 @@ def _episode(env, policy, seed):
     seats = (Counter(), Counter())
     scored = set()
     while True:
-        index = _decline(obs) if policy is None else policy.choose(obs, rng)
+        model = policy[obs["player"]] if isinstance(policy, tuple) else policy
+        index = _decline(obs) if model is None else model.choose(obs, rng)
         after, _, terminated, truncated, info = env.step(index)
         action = obs["actions"][index]
         if env.debug:
@@ -174,7 +177,7 @@ def _episode(env, policy, seed):
     winner = info["winner"]
     for i, counts in enumerate(seats):
         counts["final_points"] = info["points"][i]
-        recorded = counts["battlefield_points"] + counts["burn_out_points_received"]
+        recorded = counts["battlefield_points"] + counts["bonus_points"] + counts["burn_out_points_received"]
         if env.debug and recorded != info["points"][i]:
             raise AssertionError(f"Seed {seed}, seat {i}: scoring events diverged from public score")
         counts["win"] = i == winner
@@ -251,7 +254,7 @@ def _cohort(env, policy, games, seed):
     }
 
 
-def audit(env: RiftboundEnv, policy: Policy, *, games: int, seed: int) -> dict:
+def audit(env: RiftboundEnv, policy: Policy | tuple[Policy, Policy], *, games: int, seed: int) -> dict:
     """Evaluate both seats without training or changing the legal menus.
 
     'focus' counts open-showdown choices and 'priority' counts chain choices.
@@ -270,8 +273,8 @@ def audit(env: RiftboundEnv, policy: Policy, *, games: int, seed: int) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=Path("examples/policy.json"))
-    parser.add_argument("--decks", nargs=2, default=("darius", "kaisa"))
+    parser.add_argument("--checkpoint", type=Path, help="override both seats with this shared model")
+    parser.add_argument("--decks", nargs=2, default=("annie", "kaisa"))
     parser.add_argument("--games", type=int, default=100)
     parser.add_argument("--seed", type=int, default=1000)
     parser.add_argument("--max-steps", type=int, default=3000)
@@ -279,10 +282,12 @@ def main():
     args = parser.parse_args()
     try:
         env = RiftboundEnv(decks=tuple(args.decks), max_steps=args.max_steps, debug=args.debug)
-        result = audit(env, Policy.load(args.checkpoint), games=args.games, seed=args.seed)
+        model = (Policy.load(args.checkpoint) if args.checkpoint else
+                 tuple(Policy.load(Path("examples/models") / f"{deck}.json") for deck in args.decks))
+        result = audit(env, model, games=args.games, seed=args.seed)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    result.update(decks=args.decks, checkpoint=str(args.checkpoint), max_steps=args.max_steps)
+    result.update(decks=args.decks, checkpoint=str(args.checkpoint) if args.checkpoint else "per deck", max_steps=args.max_steps)
     print(json.dumps(result, indent=2))
 
 

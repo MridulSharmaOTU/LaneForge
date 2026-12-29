@@ -5,10 +5,10 @@ from itertools import combinations
 from random import Random
 from typing import Iterator
 
-from . import rules
+from . import rules, spells
 from .decks import CARDS, Deck, validate_deck
-from .payment import add, add_options, rune_options
-from .state import BASE, Action, Battlefield, Item, Permanent, Player, Rune, Showdown
+from .payment import add, add_options, rune_options, can_pay
+from .state import BASE, Action, Battlefield, Cost, Item, Permanent, Player, Rune, Showdown
 from .triggers import Triggers
 
 
@@ -27,13 +27,18 @@ class Duel:
         self.players = [
             Player(d.legend, d.champion, list(d.main), list(d.runes)) for d in decks
         ]
-        self.fields = [Battlefield(self.rng.choice(d.battlefields)) for d in decks]
+        self.fields = [Battlefield(d.battlefields[0] if d.fixed else self.rng.choice(d.battlefields)) for d in decks]
         self.units: dict[int, Permanent] = {}
         self.next_id = self.next_rune_id = self.next_spell_id = 1
         self.chain: list[Item] = []
         self.triggers = Triggers()
         self.delayed: list[Item] = []
         self.resolving: tuple[Action, ...] = ()
+        self.aiming: Action | None = None
+        self.dying: list[Permanent] = []
+        self.rescues: tuple[Action, ...] = ()
+        self.then_draw: tuple[int, int] | None = None
+        self.pending_spell: Item | None = None
         self.passed_priority = False
         self.showdown: Showdown | None = None
         self.contested: dict[int, int] = {}  # field -> actual challenger
@@ -48,7 +53,7 @@ class Duel:
         for p in self.players:
             self.rng.shuffle(p.deck)
             self.rng.shuffle(p.rune_deck)
-        self.actor = self.turn_player = self.rng.randrange(2)
+        self.actor = self.turn_player = 0 if all(d.fixed for d in decks) else self.rng.randrange(2)
         for seat, p in enumerate(self.players):
             self.emit("setup", seat, legend=p.legend, champion=p.champion,
                       battlefield=self.fields[seat].name, main=len(p.deck), runes=len(p.rune_deck))
@@ -76,10 +81,16 @@ class Duel:
             return "finished"
         if not self.turn:
             return "mulligan"
+        if self.rescues:
+            return "replacement"
+        if self.aiming:
+            return "aim"
         if self.moving:
             return "group"
         if self.triggers.choices:
-            return "order" if self.triggers.groups else "target_runes"
+            if self.triggers.groups:
+                return "order"
+            return "target_runes" if self.triggers.choices[0].kind == "finish_targets" else "target"
         if self.resolving:
             return "resolve"
         if self.staged:
@@ -105,6 +116,12 @@ class Duel:
             for n in range(3):
                 for cards in sorted(set(combinations(sorted(p.hand), n))):
                     yield Action("mulligan", cards=cards)
+            return
+        if self.rescues:
+            yield from self.rescues
+            return
+        if self.aiming:
+            yield from spells.followups(self, self.aiming)
             return
         if self.moving:
             yield Action("commit", destination=self.destination)
@@ -154,8 +171,14 @@ class Duel:
     def _take(self, action: Action) -> None:
         if action.kind == "mulligan":
             self._mulligan(action.cards)
+        elif action.kind == "aim":
+            self.aiming = action
+        elif self.rescues:
+            self._rescue(action)
+            self._finish_deaths()
+            self._advance()
         elif self.triggers.choices:
-            self.triggers.choose(action)
+            self.triggers.choose(action, self)
             self._advance()
         elif self.resolving:
             self.resolving = ()
@@ -184,6 +207,7 @@ class Duel:
                 # Add resolves immediately and never passes Focus (430.2.a).
                 self.rotate_focus = action.card != "Malzahar, Fanatic" or action.kind == "play"
                 self.showdown.passes = 0
+            self.aiming = None
             rules.play(self, action)
             self._advance()
 
@@ -253,7 +277,7 @@ class Duel:
             # "that player" instructed to channel on their first turn.
             items.extend(Item(seat if f.controller is None else f.controller,
                               f.name, "trigger", location=i)
-                         for i, f in enumerate(self.fields) if f.name == "Obelisk of Power")
+                         for i, f in enumerate(self.fields) if f.name in ("Obelisk of Power", "The Arena's Greatest"))
         self.triggers.queue(items, seat)
 
     def _progress_turn(self) -> None:
@@ -295,6 +319,11 @@ class Duel:
         items = [Item(self.turn_player, u.name, "trigger", u.id)
                  for u in self._friendly(self.turn_player)
                  if u.location != BASE and u.name == "Sona, Harmonious"]
+        p = self.players[self.turn_player]
+        if p.legend == "Annie, Dark Child":
+            items.append(Item(self.turn_player, p.legend, "trigger"))
+        items.extend(Item(self.turn_player, g.name, "trigger", g.id)
+                     for g in p.gear.values() if g.name == "Dazzling Aurora")
         self.triggers.queue(items + self.delayed, self.turn_player)
         self.delayed.clear()
         self._advance()
@@ -316,10 +345,10 @@ class Duel:
         self._heal_all()
         for u in self.units.values():
             u.modifier = u.assault = 0
-            u.stunned = False
+            u.stunned = u.gained_ganking = u.moved = False
         for p in self.players:
             p.confront = False
-            p.played = 0
+            p.played = p.resolved = 0
             p.scored.clear()
         self.emit("expire", None)
         self._empty_pools()
@@ -345,7 +374,9 @@ class Duel:
             self.draw(seat, 1)
         if not hold:
             items = [Item(seat, u.name, "trigger", u.id)
-                     for u in self._friendly(seat, field) if u.name == "Kai'Sa, Survivor"]
+                     for u in self._friendly(seat, field) if u.name in ("Kai'Sa, Survivor", "Qiyana, Victorious")]
+            if p.legend == "Sett, The Boss":
+                items.append(Item(seat, p.legend, "trigger"))
             f = self.fields[field]
             if f.name == "Targon's Peak":
                 items.append(Item(seat, f.name, "trigger", location=field))
@@ -378,14 +409,59 @@ class Duel:
             if any(self._moves(dest, action.target)):
                 return
         self.emit("move", self.actor, units=self.moving, destination=dest)
-        for uid in self.moving:
-            u = self.units[uid]
+        moved = [self.units[uid] for uid in self.moving]
+        for u in moved:
             u.ready = False
             u.location = dest
+        self._moved(moved)
         self.moving = ()
         self.destination = None
         self.contest(dest, self.actor)
         self._advance()
+
+    def _moved(self, units: list[Permanent]) -> None:
+        items = []
+        for u in units:
+            if u.name == "Traveling Merchant" or (u.name == "Miss Fortune, Captain" and not u.moved):
+                items.append(Item(u.owner, u.name, "trigger", u.id))
+            u.moved = True
+        self.triggers.queue(items, self.turn_player)
+
+    def relocate(self, unit: Permanent, dest: int) -> None:
+        """Effect Move. A Recall, including a death replacement, bypasses this."""
+        self.relocate_many([(unit, dest)])
+
+    def relocate_many(self, moves: list[tuple[Permanent, int]]) -> None:
+        moved = []
+        for unit, dest in moves:
+            if unit.location == dest or (dest == BASE and unit.location != BASE and
+                                         self.fields[unit.location].name == "Vilemaw's Lair"):
+                continue
+            unit.location = dest
+            self.contest(dest, unit.owner)
+            self.emit("effect_move", unit.owner, unit=unit.id, destination=dest)
+            moved.append(unit)
+        self._moved(moved)
+
+    def bounce(self, unit: Permanent) -> None:
+        del self.units[unit.id]
+        if unit.name not in rules.TOKENS:
+            self.players[unit.owner].hand.append(unit.name)
+        self.emit("return", unit.owner, card=unit.name, uid=unit.id)
+
+    def discard(self, seat: int, name: str) -> None:
+        p = self.players[seat]
+        p.hand.remove(name)
+        p.trash.append(name)
+        self.emit("discard", seat, card=name)
+        if name == "Scrapheap":
+            self.triggers.queue([Item(seat, name, "trigger")], self.turn_player)
+
+    def recycle(self, seat: int, names: list[str]) -> None:
+        cards = list(names)
+        self.rng.shuffle(cards)
+        self.players[seat].deck[:0] = cards
+        self.emit("recycle", seat, count=len(cards))
 
     def contest(self, dest: int, seat: int) -> None:
         if dest != BASE and self.fields[dest].controller != seat:
@@ -407,9 +483,39 @@ class Duel:
 
     # Priority, Focus and cleanups (CR 318–324, 337–348, 383, 468).
 
-    def kill(self, victims: list[Permanent]) -> None:
-        if not victims:
-            return
+    def kill(self, victims: list[Permanent], *, then_draw: tuple[int, int] | None = None) -> None:
+        """Snapshot simultaneous deaths. CR 369–373 interrupt before removing anyone."""
+        assert not self.dying
+        self.dying = victims.copy()
+        self.declined = set()
+        self.then_draw = then_draw
+        self._finish_deaths()
+
+    def _finish_deaths(self) -> None:
+        for seat in (self.turn_player, 1 - self.turn_player):
+            if seat in self.declined:
+                continue
+            p = self.players[seat]
+            while True:
+                group = [u for u in self.dying if u.owner == seat]
+                glass = next((g for g in p.gear.values() if g.name == "Zhonya's Hourglass"), None)
+                options = []
+                if glass:
+                    options.extend(Action("save", glass.name, str(glass.id), u.id) for u in group)
+                if (p.legend == "Sett, The Boss" and p.legend_ready and
+                        can_pay(p, Cost(any_power=1))):
+                    options.extend(Action("save", p.legend, "legend", u.id, cost=Cost(any_power=1))
+                                   for u in group if u.buff)
+                    if options and not glass:
+                        options.append(Action("decline", p.legend))
+                if not options:
+                    break
+                self.actor = seat
+                if len(options) > 1:
+                    self.rescues = tuple(options)
+                    return
+                self._rescue(options[0])
+        victims, self.dying = self.dying, []
         self.triggers.queue([Item(u.owner, u.name, "trigger", u.id)
                              for u in victims if u.name in rules.DEATHKNELL], self.turn_player)
         for u in victims:
@@ -418,11 +524,39 @@ class Duel:
             if u.name not in rules.TOKENS:
                 self.players[u.owner].trash.append(u.name)
 
+        if self.then_draw:
+            self.draw(*self.then_draw)
+            self.then_draw = None
+        if self.pending_spell:
+            rules.finish_spell(self, self.pending_spell)
+            self.pending_spell = None
+
+    def _rescue(self, action: Action) -> None:
+        self.rescues = ()
+        if action.kind == "decline":
+            # Decline protecting any of this player's simultaneous victims.
+            self.declined.add(self.actor)
+            return
+        unit = self.units[action.target]
+        self.dying.remove(unit)
+        if action.source == "legend":
+            rules._payment(self, action)
+            self.players[unit.owner].legend_ready = False
+            unit.buff = False
+        else:
+            self.kill_gear(unit.owner, int(action.source))
+        unit.damage = 0
+        unit.ready = False
+        unit.location = BASE
+        self.emit("save", unit.owner, card=action.card, uid=unit.id)
+
     def kill_gear(self, owner: int, uid: int) -> None:
         p = self.players[owner]
         gear = p.gear.pop(uid)
         p.trash.append(gear.name)
         self.emit("kill", owner, card=gear.name, uid=uid)
+        if gear.name == "Scrapheap":
+            self.triggers.queue([Item(owner, gear.name, "trigger", uid)], self.turn_player)
 
     def _lethals(self) -> list[Permanent]:
         return [u for u in self.units.values() if u.damage and u.damage >= rules.might(self, u)]
@@ -455,6 +589,11 @@ class Duel:
                 items.extend(Item(u.owner, gear.name, "trigger", u.id)
                              for gear in self.players[u.owner].gear.values()
                              if gear.name == "Mask of Foresight")
+        if not fight.defended:
+            fight.defended = True
+            field = self.fields[fight.field]
+            if field.name == "Reaver's Row":
+                items.append(Item(1 - fight.attacker, field.name, "trigger", location=fight.field))
         self.triggers.queue(items, fight.attacker)
 
     def _cleanup(self) -> None:
@@ -465,6 +604,8 @@ class Duel:
             self._designate(fight)
         while victims := self._lethals():
             self.kill(victims)
+            if self.rescues:
+                return
         for i, f in enumerate(self.fields):
             if fight and fight.field == i and fight.stage != "finish":
                 continue
@@ -489,8 +630,12 @@ class Duel:
         """Drain mandatory tasks. Stop for limited decisions, priority or victory."""
         self.passed_priority = False
         while True:
+            if self.rescues:
+                return
+            if self.showdown and self.showdown.stage == "healing":
+                self._after_lethals()
             self._cleanup()
-            if self.winner is not None:
+            if self.winner is not None or self.rescues:
                 return
             if self.triggers and not self.triggers.finalize(self):
                 return
@@ -568,6 +713,7 @@ class Duel:
                 return
             self.passed_priority = False
             top = self.chain[-1]
+            self.actor = top.owner
             self.resolving = tuple(rules.resolution_choices(self, top))
             if self.resolving:
                 self.actor = top.owner
@@ -633,7 +779,12 @@ class Duel:
 
     def _combat_cleanup(self) -> None:
         fight = self.showdown
+        fight.stage = "healing"
         self.kill(self._lethals())
+        self._advance()
+
+    def _after_lethals(self) -> None:
+        fight = self.showdown
         self._heal_all()
         if any(self._friendly(1 - fight.attacker, fight.field)):
             for u in self._friendly(fight.attacker, fight.field):
@@ -641,7 +792,6 @@ class Duel:
                 fight.recalled = True
                 self.emit("recall", u.owner, uid=u.id)
         fight.stage = "result"
-        self._advance()
 
     def check_invariants(self) -> None:
         """Debug checks independent of the policy, usable after every decision."""
@@ -666,6 +816,8 @@ class Duel:
                      *(u.name for u in self._friendly(seat) if u.name not in rules.TOKENS)]
             if p.champion:
                 cards.append(p.champion)
+            if self.pending_spell and self.pending_spell.owner == seat:
+                cards.append(self.pending_spell.name)
             cards.extend(x.name for x in self.chain if x.kind == "spell" and x.owner == seat)
             for f in self.fields:
                 if f.controller == seat:
@@ -677,7 +829,7 @@ class Duel:
         for i, f in enumerate(self.fields):
             assert len(f.hidden) <= 1 + int(f.name == "Bandle Tree")
             assert not f.hidden or f.controller is not None
-            if self.winner is None and not self.chain and not self.triggers and i not in self.contested and not (
+            if self.winner is None and not self.rescues and not self.chain and not self.triggers and i not in self.contested and not (
                 self.showdown and self.showdown.field == i
             ):
                 assert {u.owner for u in self.units.values() if u.location == i} == (
@@ -685,5 +837,5 @@ class Duel:
                 )
         assert all(u.location in (BASE, 0, 1) for u in self.units.values())
         # Victory is checked before lethal damage in cleanup (CR 323.1).
-        assert self.winner is not None or not self._lethals()
+        assert self.winner is not None or self.rescues or not self._lethals()
         assert bool(self.legal_actions()) == (self.winner is None)

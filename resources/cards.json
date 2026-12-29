@@ -3710,6 +3710,318 @@
             "power": 0,
             "might": 0,
             "rules_text": "When you conquer here, discard 1, then draw 1."
+        },
+        {
+            "name": "Annie, Fiery",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Fury",
+            "attributes": [
+                "Annie",
+                "Noxus"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "Your spells and abilities deal 1 Bonus Damage."
+        },
+        {
+            "name": "Firestorm",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 0,
+            "rules_text": "Deal 3 to all enemy units at a battlefield."
+        },
+        {
+            "name": "Incinerate",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Fury",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 2 to a unit at a battlefield."
+        },
+        {
+            "name": "Master Yi, Meditative",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Calm",
+            "attributes": [
+                "Master Yi",
+                "Ionia"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 4,
+            "rules_text": "While you have 8+ runes, I have +4 [MIGHT]."
+        },
+        {
+            "name": "Zephyr Sage",
+            "type": "Unit",
+            "supertype": "",
+            "domain": "Calm",
+            "attributes": [
+                "Ionia",
+                "Bird"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[SHIELD 1]."
+        },
+        {
+            "name": "Lux, Illuminated",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Mind",
+            "attributes": [
+                "Lux",
+                "Demacia"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "When you play a spell that costs [5] or more, give me +3 [MIGHT] this turn."
+        },
+        {
+            "name": "Garen, Rugged",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Body",
+            "attributes": [
+                "Garen",
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "[ASSAULT 2] [SHIELD 2]."
+        },
+        {
+            "name": "Gentlemen's Duel",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Body",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Give a friendly unit +3 [MIGHT] this turn. Then choose an enemy unit. They deal damage equal to their Mights to each other."
+        },
+        {
+            "name": "Master Yi, Honed",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Body",
+            "attributes": [
+                "Master Yi",
+                "Ionia"
+            ],
+            "energy_cost": 7,
+            "power": 1,
+            "might": 6,
+            "rules_text": "[GANKING] I enter ready."
+        },
+        {
+            "name": "Annie, Stubborn",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Chaos",
+            "attributes": [
+                "Annie",
+                "Noxus"
+            ],
+            "energy_cost": 4,
+            "power": 1,
+            "might": 3,
+            "rules_text": "When you play me, return a spell from your trash to your hand."
+        },
+        {
+            "name": "Flash",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Chaos",
+            "attributes": [],
+            "energy_cost": 2,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Move up to 2 friendly units to base."
+        },
+        {
+            "name": "Blast of Power",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Kill a unit at a battlefield."
+        },
+        {
+            "name": "Garen, Commander",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Order",
+            "attributes": [
+                "Garen",
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "Other friendly units have +1 [MIGHT] here."
+        },
+        {
+            "name": "Lux, Crownguard",
+            "type": "Unit",
+            "supertype": "Champion",
+            "domain": "Order",
+            "attributes": [
+                "Lux",
+                "Demacia"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 2,
+            "rules_text": "[EXHAUST]: [REACTION] – [ADD] [2]. Use only to play spells."
+        },
+        {
+            "name": "Recruit the Vanguard",
+            "type": "Spell",
+            "supertype": "",
+            "domain": "Order",
+            "attributes": [],
+            "energy_cost": 6,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Play four 1 [MIGHT] Recruit unit tokens."
+        },
+        {
+            "name": "Vanguard Attendant",
+            "type": "Unit",
+            "supertype": "",
+            "domain": "Order",
+            "attributes": [
+                "Demacia",
+                "Elite"
+            ],
+            "energy_cost": 6,
+            "power": 1,
+            "might": 5,
+            "rules_text": "I enter ready."
+        },
+        {
+            "name": "Annie, Dark Child",
+            "type": "Leader",
+            "supertype": "",
+            "domain": "Fury|Chaos",
+            "attributes": [
+                "Annie"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "At the end of your turn, ready up to 2 runes."
+        },
+        {
+            "name": "Tibbers",
+            "type": "Unit",
+            "supertype": "Signature",
+            "domain": "Fury|Chaos",
+            "attributes": [
+                "Annie"
+            ],
+            "energy_cost": 8,
+            "power": 2,
+            "might": 7,
+            "rules_text": "When you play me, deal 3 to all units at battlefields."
+        },
+        {
+            "name": "Master Yi, Wuju Bladesman",
+            "type": "Leader",
+            "supertype": "",
+            "domain": "Body|Calm",
+            "attributes": [
+                "Master Yi"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "While a friendly unit defends alone, it gets +2 [MIGHT]."
+        },
+        {
+            "name": "Highlander",
+            "type": "Spell",
+            "supertype": "Signature",
+            "domain": "Body|Calm",
+            "attributes": [
+                "Master Yi"
+            ],
+            "energy_cost": 4,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[REACTION]. Choose a friendly unit. The next time it would die this turn, heal it, exhaust it, and recall it instead."
+        },
+        {
+            "name": "Lux, Lady of Luminosity",
+            "type": "Leader",
+            "supertype": "",
+            "domain": "Mind|Order",
+            "attributes": [
+                "Lux"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you play a spell that costs [5] or more, draw 1."
+        },
+        {
+            "name": "Final Spark",
+            "type": "Spell",
+            "supertype": "Signature",
+            "domain": "Mind|Order",
+            "attributes": [
+                "Lux"
+            ],
+            "energy_cost": 8,
+            "power": 0,
+            "might": 0,
+            "rules_text": "[ACTION]. Deal 8 to a unit."
+        },
+        {
+            "name": "Garen, Might of Demacia",
+            "type": "Leader",
+            "supertype": "",
+            "domain": "Body|Order",
+            "attributes": [
+                "Garen"
+            ],
+            "energy_cost": 0,
+            "power": 0,
+            "might": 0,
+            "rules_text": "When you conquer, if you have 4+ units at that battlefield, draw 2."
+        },
+        {
+            "name": "Decisive Strike",
+            "type": "Spell",
+            "supertype": "Signature",
+            "domain": "Body|Order",
+            "attributes": [
+                "Garen"
+            ],
+            "energy_cost": 5,
+            "power": 1,
+            "might": 0,
+            "rules_text": "[ACTION]. Give friendly units +2 [MIGHT] this turn."
         }
     ]
 }

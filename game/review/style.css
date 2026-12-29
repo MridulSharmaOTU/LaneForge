@@ -28,10 +28,14 @@ header{height:clamp(64px,8.4vh,83px);display:flex;align-items:center;border-bott
 .brand{font:600 26px/1 var(--title);letter-spacing:-.8px;color:#faf0da;gap:10px}
 .brand svg{color:var(--gold)}
 .brand-sub{border-left:1px solid #384250;padding:5px 0 5px 17px;color:var(--muted);font-size:11px;letter-spacing:2px}
-#game{background:#151d29;border:1px solid #303b4c;margin-left:clamp(0px,1vw,24px);padding:10px 15px;gap:14px;max-width:44%}
+#match{display:flex;align-items:stretch;gap:6px;margin-left:clamp(0px,1vw,24px);max-width:46%}
+#game,#reverse{background:#151d29;border:1px solid #303b4c}
+#game{padding:10px 15px;gap:14px}
+#reverse{width:40px;flex:none;color:var(--gold)}
+#reverse[hidden]{display:none}
 #game .cap{font-size:10px;color:var(--gold);border-right:1px solid #394253;padding-right:14px}
 #game svg{color:var(--muted);margin-left:8px}
-#game:hover,.soft:hover,#controls button:not(.play):not(:disabled):hover,.turnpick:hover,#rate button:hover,#step button:hover,.priority button:hover{background:#202a38}
+#game:hover,#reverse:hover,.soft:hover,#controls button:not(.play):not(:disabled):hover,.turnpick:hover,#rate button:hover,#step button:hover,.priority button:hover{background:#202a38}
 .tools{margin-left:auto;gap:12px}
 .soft{padding:9px 10px;color:#bdc7d5}
 .soft b{font-size:12px;padding:1px 6px;border-radius:5px;background:#263140}
@@ -64,10 +68,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25.4vw,390px);
 .ident strong{display:block;font:600 clamp(18px,1.55vw,26px)/1.1 var(--title);color:var(--accent)}
 .ident small{display:block;font-size:11px;color:#b9c1d0;margin-top:3px;line-height:1.25}
 .portrait:hover .ident strong,.piles button:hover,.runes:hover .cap{color:white}
-.score{display:flex;align-items:baseline;color:var(--muted);gap:4px;font-size:13px}
+.score{display:flex;align-items:baseline;color:var(--muted);gap:4px;font-size:13px;white-space:nowrap}
 .score b{font:600 25px/1 var(--title);color:#f6f6f8}
 .pips{display:flex;gap:5px;margin-left:9px;align-self:center}
 .pips i{height:8px;width:8px;background:#ffffff0e;transform:rotate(45deg);border:1px solid #ffffff33;border-radius:1px}
+.pips:has(i:nth-child(10)){gap:4px;margin-left:4px}
+.pips:has(i:nth-child(10)) i{max-width:6px;max-height:6px}
+.portrait{max-width:100%}
+.portrait .ident strong{font-size:clamp(16px,1.45vw,25px)}
 .pips .on{border-color:var(--accent);background:var(--light);box-shadow:0 0 8px var(--base)}
 .runes{align-items:stretch;gap:8px;flex-direction:column;text-align:left}
 .rstat{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11px}
@@ -86,7 +94,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25.4vw,390px);
 .zone-label{color:#97a3b4;position:absolute;top:0;left:16px;writing-mode:vertical-lr;transform:rotate(180deg);height:100%;display:flex;justify-content:center;align-items:center;gap:8px;font-size:9px}
 .zone-label span{color:var(--gold);letter-spacing:.4px}
 .units{display:flex;align-items:center;justify-content:center;gap:clamp(6px,.85vw,16px);min-height:0;width:100%;position:relative;z-index:2}
-.homeunits{padding:4px 8px 4px 24px;height:100%;justify-content:safe center;overflow:auto;scrollbar-width:thin}
+.homeunits{padding:4px 8px 8px 24px;height:100%;justify-content:safe center;overflow:auto;scrollbar-width:thin}
 .emptyhome{font-size:12px;color:#8290a4}
 #fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
 .field{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) minmax(58px,19%) minmax(0,1fr);background:#151c26;border-color:#454654;box-shadow:inset 0 0 0 3px #10162288}
@@ -109,7 +117,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25.4vw,390px);
 .lane.p0{padding:5px 26px 15px}
 .emptylane{width:30px;height:30px;transform:rotate(45deg);border:1px solid #fff4cd40;outline:1px solid #fff4cd30;outline-offset:5px;opacity:.7}
 .total{position:absolute;right:10px;top:10px;font-weight:700;display:flex;flex-direction:column;gap:3px;align-items:center;color:var(--accent);text-shadow:0 0 5px #000}
-.p0 .total{top:auto;bottom:10px}
+.total.p0{top:auto;bottom:10px}
 .piece{flex:0 1 108px;position:relative;isolation:isolate;flex-direction:column;gap:4px;justify-content:center;height:100%;max-height:122px;min-width:68px;max-width:clamp(82px,7.9vw,115px);
  border:1px solid color-mix(in srgb,var(--accent) 70%,#13141a);background:radial-gradient(ellipse at 50% 5%,var(--base),transparent 70%),linear-gradient(165deg,var(--dark),#101421 90%);border-radius:8px;
  box-shadow:0 4px 8px #06070e9c,0 0 0 2px #0c101776,inset 0 0 22px #09081850;text-align:center;color:var(--accent);padding:4px}
@@ -221,7 +229,19 @@ h2{font:600 23px/1.25 var(--title);margin-top:4px}
 .item .tiny{width:25px;height:25px;flex:none;color:var(--gold)}
 .tiny svg:last-child{color:inherit}
 .item.cardlink, .item.gameitem{justify-content:flex-start}
-.item.cardlink>svg,.item.gameitem>svg{margin-left:auto}
+.item.cardlink>svg,.gameinfo{margin-left:auto}
+.gameinfo{text-align:right;white-space:nowrap}
+.gameitem .cap{color:#9baabe}
+.gameitem.selected .cap{color:var(--gold)}
+.gameitem .tiny{color:var(--accent)}
+.gameitem{padding:10px 14px;gap:13px}
+.gameitem:last-child{margin-bottom:0}
+#matches .gameitem b,#matches .gameitem small{margin:0}
+#starters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}
+#starters button{background:#171f2b;border:1px solid #2e3949;color:#c2cede;justify-content:flex-start;padding:10px 14px;gap:8px;font-weight:600}
+#starters button:hover{background:#202b3c;color:#fff}
+#starters .tiny{width:22px;height:22px;color:var(--accent);flex:none}
+#starters [aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--dark)}
 .herald{width:68px;height:68px;color:var(--accent);flex:none}
 .factbox{gap:20px}
 .factbox h4{margin-bottom:10px!important}
@@ -265,7 +285,7 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
   .lane.p0 .badge{bottom:-5px}
   #transport{padding-block:7px}#track{margin-bottom:2px}
   .other .sigil{margin-top:9px}
-  .homeunits{padding-block:2px}
+  .homeunits{padding-block:3px 7px}
 }
 @media(max-width:1100px){
   .brand-sub,#rate span{display:none}
@@ -296,7 +316,8 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
   :root{--edge:10px}
   header{height:auto;flex-wrap:wrap;gap:6px;padding:9px 12px}
   .brand{font-size:20px;gap:7px}.brand svg{width:27px;height:27px}
-  #game{order:3;margin:0;max-width:none;width:100%;padding:8px;justify-content:space-between}
+  #match{order:3;margin:0;max-width:none;width:100%}
+  #game{flex:1;padding:8px;justify-content:space-between}
   #game .cap{display:block}
   .gold,.soft{padding:8px 10px;font-size:12px}
   #playarea{height:auto;gap:9px}
@@ -306,7 +327,7 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
   .base{grid-template-columns:47% 53%;gap:6px 0}
   .identity,.pools{gap:6px}
   .home{grid-column:span 2;grid-row:2;height:88px}
-  .homeunits{height:88px;padding-block:2px}
+  .homeunits{height:90px;padding-block:2px 8px}
   .home:before,.home:after{display:none}
   .ident small{font-size:10px}
   .score b{font-size:20px}
@@ -334,7 +355,19 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
   #rate button{padding:4px 6px}
   #inside{padding:16px}
   .runelist{grid-template-columns:1fr}
+  #starters button{font-size:12px;padding:8px 7px;gap:4px}
+  #starters .tiny{width:19px;height:19px}
+  .gameitem{padding:10px;gap:8px}
+  .gameitem .cap,.gameinfo{display:none}
+  .gameitem>svg{margin-left:auto}
+  .gameitem b{font-size:13px}
+  .gameitem small{font-size:11px}
   aside{height:470px}
+}
+@media(max-width:475px){
+  #starters{grid-template-columns:repeat(2,1fr)}
+  #starters button{padding:8px 10px;gap:7px}
+  .modalhead{padding:16px}
 }
 @media(max-width:400px){
   .tools{gap:1px}
@@ -362,8 +395,19 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
 .piece[data-piece="Champion"]{border-color:#d6b87d;background:radial-gradient(ellipse at 50% 5%,#4b3b2e,transparent 86%),#1a181c}
 .piece[data-piece="Champion"] .sigil{color:var(--gold);margin-top:8px}
 .piece[data-piece="Champion"] .kind{color:var(--gold)}
-.homeunits:has(.piece:nth-child(4)) .piece,.many .piece{min-width:82px}
+.homeunits:has(.piece:nth-child(4)) .piece,.many .piece{min-width:67px;overflow-wrap:anywhere}
 #board .unit .sigil{margin-top:3px}
+@media(min-width:721px){
+  .dense{display:grid;grid-template-columns:repeat(var(--columns),minmax(67px,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+  .dense .piece{width:100%;max-width:none;min-width:0!important;padding:2px 11px 2px 15px}
+  .dense .piece:after,.dense .sigil,.dense .kind{display:none}
+  .dense .cardname{font-size:clamp(9px,.69vw,11px);padding:0;overflow-wrap:normal;line-height:1.05}
+  .dense .might{width:18px;height:18px;font-size:13px}
+  .dense .badge{font-size:9px;bottom:-5px;padding:0 3px}
+  .dense .stance{right:2px;top:2px}.dense .stance svg{width:11px;height:11px}
+  .lane.many{padding-inline:10px 28px}
+  .lane.many .cardname{padding-inline:1px}
+}
 @media(max-width:1180px){
   .brand-sub{display:none}
   #controls button[data-cmd="home"] span{display:none}

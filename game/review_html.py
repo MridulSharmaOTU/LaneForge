@@ -1,38 +1,56 @@
 """Build a standalone, offline judge's replay viewer for verified JSONL duels."""
 
 import argparse
+from base64 import b64encode
 from dataclasses import asdict
+import gzip
+from itertools import permutations
 import json
 from pathlib import Path
 
-from .decks import CARDS, SUPPORTED
+from .decks import CARDS, DECK_ALIASES, SUPPORTED
 from .review_data import load_review
 from .review_checks import audit_frames
 from .rules import TOKENS
 
 ASSETS = Path(__file__).with_name("review")
-EXAMPLES = ASSETS.parents[1] / "examples"
-DEMO = tuple(EXAMPLES / f"{name}.jsonl" for name in ("rivalry", "duel", "showcase"))
+EXAMPLES = ASSETS.parents[1] / "examples" / "replays"
+DEMO = tuple(EXAMPLES / f"{a}-vs-{b}.jsonl" for a, b in permutations(DECK_ALIASES, 2))
 
-# Anchor commentary to the exact verified trace. A different game with the
-# same seed (or a re-trained model) must never inherit these annotations.
-LANDMARKS = {
-    "a1e37f3de1212b83e55086cc03ebd0bf0d54dc09e8a223eb66a3de1e4632efb7": {
-        52: "Grove triggers on hold. Follow the extra draw before Channel.",
-        91: "Discipline targets Lee Sin at base while Dune Drake’s attack trigger waits.",
-        101: "Check assigned damage. Advance once to see four deaths, healing and control.",
-    },
-    "937e7c55dd9f0193526c86446f0cf48cd4465053849062489f0749b933907cd0": {
-        56: "Check Tank assignment before damage goes to Legion Rearguard.",
-        88: "Draven and Soaring Scout move together. Both exhaust on commitment.",
-        93: "Soaring Scout’s Deathknell must finish before control changes.",
-    },
-    "b37572960b9e98b0551bf82fde5eb51fababe8a2c4d8885a6da4fd11725019a2": {
-        136: "Pakaa Cub attacks alone. Check the Mask of Foresight trigger.",
-        272: "A player at seven conquers a single field and draws instead of winning.",
-        285: "Wind Wall responds to Hextech Ray. Follow the chain through the final conquest.",
-    },
-}
+
+def _landmarks(frames):
+    """Pick review moments from this game, including any custom replay."""
+    picks = {}
+    for n, frame in enumerate(frames[1:], 1):
+        action = frame["action"]
+        state = frame["state"]
+        previous = frames[n - 1]["state"]
+        card = action.get("card")
+        if action["kind"] == "play":
+            if previous["chain"]:
+                top = previous["chain"][-1]["name"]
+                picks.setdefault("response", (n, f"{card} responds to {top}. Check priority and resolution order."))
+            if action.get("source") == "hidden":
+                picks.setdefault("hidden", (n, f"{card} is played from hiding. Check the targets and cost."))
+            if action.get("source") == "champion":
+                picks.setdefault("champion", (n, f"{card} leaves the champion zone. Check payment and entry."))
+        if action["kind"] == "save":
+            picks.setdefault("save", (n, f"{card} replaces a death. Compare both boards in Inspect."))
+        if action["kind"] == "order":
+            picks.setdefault("order", (n, "Multiple triggers await ordering. Follow their placement on the chain."))
+        for e in frame["events"]:
+            if e["kind"] == "move" and len(e["units"]) > 1:
+                picks.setdefault("move", (n, "A group moves together. Check each unit’s route and exhaustion."))
+            if e["kind"] == "score" and not e["points"]:
+                picks.setdefault("draw", (n, "Check why this conquest gives a draw instead of the final point."))
+            if e["kind"] == "combat_damage":
+                # Prefer the most populated fight for assignment review.
+                field = previous["showdown"]["field"]
+                count = sum(u["location"] == field for u in previous["units"])
+                if count > picks.get("damage", (None, None, 0))[2]:
+                    name = state["fields"][field]["name"]
+                    picks["damage"] = (n, f"Combat damage at {name}. Compare assignment and survivors.", count)
+    return dict(sorted((n, text) for n, text, *_ in picks.values()))
 
 
 def build(paths=DEMO, *, start=0) -> str:
@@ -42,7 +60,7 @@ def build(paths=DEMO, *, start=0) -> str:
         review = load_review(path)
         if any(other["id"] == review["id"] for other in games):
             raise ValueError(f"Duplicate replay: {path}")
-        review["landmarks"] = LANDMARKS.get(review["id"], {})
+        review["landmarks"] = _landmarks(review["frames"])
         review["warnings"] = audit_frames(review["frames"])
         games.append(review)
     if not games or not 0 <= start < len(games[0]["frames"]):
@@ -52,8 +70,10 @@ def build(paths=DEMO, *, start=0) -> str:
         "start": start,
         "cards": {n: asdict(CARDS[n]) for n in sorted(SUPPORTED | TOKENS)},
     }
-    # Encode as inert script data, including when local file names contain HTML.
-    payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
+    # Snapshots and legal menus repeat across consecutive decisions. Compress
+    # offline and embed as inert text, including for custom paths containing HTML.
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+    payload = b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii")
 
     def resources(name):
         return (ASSETS / name).read_text(encoding="utf-8")
@@ -66,17 +86,17 @@ def build(paths=DEMO, *, start=0) -> str:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("traces", nargs="*", type=Path,
-                        help="game.train trace files. Defaults to three bundled examples.")
+                        help="game.train trace files. Defaults to all 30 Origins matchups.")
     parser.add_argument("--out", type=Path, default=Path("runs/review.html"))
-    parser.add_argument("--start", type=int, help="Initial decision in game 1. Use 0 for setup.")
+    parser.add_argument("--start", type=int, default=0,
+                        help="Initial decision in game 1. Defaults to setup.")
     args = parser.parse_args(argv)
-    start = args.start if args.start is not None else (0 if args.traces else 91)
     try:
         if any(args.out.resolve() == path.resolve() for path in args.traces):
             parser.error("Choose an output separate from your traces")
         if args.out.suffix.lower() != ".html":
             parser.error("Choose an .html output file")
-        page = build(args.traces or DEMO, start=start)
+        page = build(args.traces or DEMO, start=args.start)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(page, encoding="utf-8")
     except (OSError, ValueError) as error:

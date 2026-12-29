@@ -24,6 +24,9 @@ FEATURE_NAMES = (
     "mulligan_count", "mulligan_energy", "mulligan_units",
     "rune_exhausted", "friendly_rune", "target_stunned", "target_buffed", "enemy_spell",
     "friendly_spell", "target_ganking", "confront_active",
+    "helps_friendly_or_hurts_enemy", "save", "decline", "hits_already_lethal",
+    "readies_friendly_rune", "readies_enemy_rune", "bullet_power",
+    "attack_open_field", "withdraw_last_unit", "destination_occupied_by_enemy",
 )
 
 
@@ -31,7 +34,7 @@ def _describe(a: Action) -> dict:
     result = {"kind": a.kind}
     if a.card:
         result.update(card=a.card, source=a.source)
-    if a.kind in ("play", "activate", "hide"):
+    if a.kind in ("play", "activate", "hide", "aim", "save", "target", "pay", "free_play"):
         result.update(accelerate=a.accelerate, cost={
             "energy": a.cost.energy, "domain": a.cost.domain,
             "power": a.cost.power, "any_power": a.cost.any_power,
@@ -44,7 +47,9 @@ def _describe(a: Action) -> dict:
         result["rune_uid"] = a.rune_uid
     if a.counter_target is not None:
         result["counter_target"] = a.counter_target
-    if a.kind == "mulligan":
+    if a.extra:
+        result["extra"] = a.extra
+    if a.kind == "mulligan" or a.cards:
         result["cards"] = a.cards
     return result
 
@@ -89,7 +94,7 @@ def _view(game: Duel, viewer: int | None) -> dict:
         "chain": tuple({"kind": x.kind, "owner": x.owner, "name": x.name,
                         "target": x.target, "hidden_at": x.hidden_at, "location": x.location,
                         "spell_id": x.spell_id, "counter_target": x.counter_target,
-                        "runes": x.runes} for x in game.chain),
+                        "runes": x.runes, "extra": x.extra, "ref": x.ref} for x in game.chain),
         "passed_priority": game.passed_priority, "contested": contested,
         "beginning": game.beginning,
         "delayed": tuple((x.name, x.owner, x.location) for x in game.delayed),
@@ -102,8 +107,15 @@ def _view(game: Duel, viewer: int | None) -> dict:
             "passes": fight.passes, "stage": fight.stage,
             "remaining": fight.remaining, "assigned": dict(fight.assigned),
         },
+        "aiming": _describe(game.aiming) if game.aiming else None,
         "moving": game.moving, "destination": game.destination,
     }
+
+
+_SUPPORT = {"Primal Strength", "Call to Glory", "Discipline", "Cleave", "Whiteflame Protector",
+            "First Mate", "Miss Fortune, Bounty Hunter"}
+_REMOVAL = {*DAMAGE, "Falling Star", "Icathian Rain", "Stupefy", "Fight or Flight", "Gust",
+            "Rebuke", "Hidden Blade"}
 
 
 def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
@@ -124,13 +136,21 @@ def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
     rows = []
     for a in actions:
         c = CARDS.get(a.card)
-        u = units.get(a.target)
+        u = units.get(a.extra[-1] if a.extra and a.card in ("Falling Star", "Icathian Rain") else a.target)
         there = a.destination is not None and a.destination != BASE
         control = state["fields"][a.destination]["controller"] if there else None
         friendly, enemy = (u is not None and u["owner"] == s for s in (seat, 1 - seat))
-        cards = [CARDS[n] for n in a.cards]
+        cards = [CARDS[n] for n in a.cards] if a.kind == "mulligan" else []
+        intent = (int(a.card in _SUPPORT) - int(a.card in _REMOVAL)) * (int(friendly) - int(enemy))
+        last = units.get(a.extra[-1]) if a.extra else u
+        hits = (a.target, *a.extra)
+        hit_size = {"Falling Star": 3, "Icathian Rain": 2}.get(a.card, 0)
+        if hit_size and last:
+            intent = 1 if last["owner"] != seat else -1
+        movement = a.kind in ("move", "join")
+        rune_choice = a.kind in ("select_rune", "target") and a.rune_uid is not None
         values = (
-            1, *(a.kind == kind for kind in KINDS),
+            1, *((a.kind == kind or kind == "play" and a.kind in ("aim", "free_play")) for kind in KINDS),
             c is not None and c.type == CardType.UNIT,
             c is not None and c.type == CardType.SPELL,
             c is not None and c.type == CardType.GEAR,
@@ -155,6 +175,16 @@ def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
             bool(u and u["stunned"]), bool(u and u["buff"]),
             spells.get(a.counter_target) == 1 - seat, spells.get(a.counter_target) == seat,
             bool(u and u["ganking"]), player["confront"] and c is not None and c.type == CardType.UNIT,
+            intent, a.kind == "save", a.kind == "decline",
+            bool(hit_size and last and last["damage"] + hit_size * hits[:-1].count(last["id"]) >= last["might"]),
+            rune_choice and a.rune_uid in player["rune_ids"] and a.rune_uid in exhausted,
+            rune_choice and a.rune_uid not in player["rune_ids"] and a.rune_uid in exhausted,
+            a.cost.any_power / 6 if a.kind == "pay" else 0,
+            movement and there and control is None,
+            bool(movement and u and u["location"] != BASE and sum(
+                v["owner"] == seat and v["location"] == u["location"] for v in units.values()
+            ) == 1),
+            there and totals[a.destination][1 - seat] > 0,
         )
         rows.append(tuple(map(float, values)))
     return tuple(rows)
@@ -167,7 +197,7 @@ class RiftboundEnv:
     player, not necessarily the previous player or that player's opponent.
     """
 
-    def __init__(self, decks: tuple[str | Path | Deck, str | Path | Deck] = ("darius", "kaisa"),
+    def __init__(self, decks: tuple[str | Path | Deck, str | Path | Deck] = ("annie", "kaisa"),
                  max_steps: int = 3000, *, manual_add: bool = False, debug: bool = False):
         if type(max_steps) is not int or max_steps <= 0:
             raise ValueError("max_steps must be a positive integer")

@@ -1,13 +1,13 @@
 """Prevent completed games and mandatory choices from masquerading as active play."""
 
 from collections import Counter
-from pathlib import Path
 import unittest
 
 from game.activity import _decision, _events, _seat_summary, _verify, audit
 from game.env import RiftboundEnv
 from game.policy import Policy
 from game.train import run_games
+from tests.fixtures import load_deck
 
 
 class ActivityTests(unittest.TestCase):
@@ -80,8 +80,8 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(windows["showdown_priority"]["acted"], 1)
 
     def test_completed_control_is_inactive_while_policy_takes_actions(self):
-        env = RiftboundEnv(debug=True)
-        policy = Policy.load(Path(__file__).resolve().parents[1] / "examples" / "policy.json")
+        env = RiftboundEnv((load_deck("darius"), load_deck("kaisa")), debug=True)
+        policy, _ = run_games(env, games=3, seed=1, learning_rate=0.05)
         original = list(policy.weights)
         result = audit(env, policy, games=3, seed=1001)
         _, expected = run_games(env, seed=1001, games=3, policy=policy)

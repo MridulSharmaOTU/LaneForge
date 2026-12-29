@@ -1,8 +1,10 @@
-// Small, deterministic landscape illustrations for the nine battlefield sites.
+// Small, deterministic landscape illustrations for battlefield sites.
 // The game RNG is never consulted by display code.
 const terrain = (() => {
   const cache = new Map();
   const themes = {
+    "The Arena's Greatest": ["#401937","#d0604c","#ffe8ad","#83393b","#251428","arena"],
+    "Reaver's Row": ["#142748","#478bad","#ffcbaf","#34506b","#0d2036","harbor"],
     "Grove of the God-Willow": ["#091a2c","#258883","#a4f7c4","#12424a","#071d2b","grove"],
     "Trifarian War Camp": ["#341a35","#cd5645","#ffcc86","#763443","#211323","camp"],
     "Targon's Peak": ["#1e1b48","#6556a8","#fed2fa","#3b336e","#17172e","peak"],
@@ -83,6 +85,40 @@ const terrain = (() => {
       };
       tree(22,0,1);tree(820,-35,-1);
       if(mode==='cave')for(let i=0;i<38;i++) path(`M${r()*800} 0l${r()*24} ${r()*215}l28 -240`);
+    }else if(mode==='arena'){
+      for(let j=0;j<2;j++){
+        art+=j?'<g transform="translate(800) scale(-1 1)">':'<g>';
+        for(let i=0;i<14;i++){
+          let x=30*i,y=113+130*(1-(x/430-1)**2),w=32;
+          path(`M${x} ${y}l${w} 7v10l${-w} -7Z`,mid);
+          for(let t=0;t<3;t++){
+            const base=y+14+t*44;
+            path(`M${x} ${base}l32 7v44l-6 -2v-21q-10 -20 -20 -4v21l-6 -1Z`,t===0?mid:ink,.95);
+          }
+          if(i%3===1){
+            path(`M${x} ${y}v-78h3v78Z`);
+            path(`M${x} ${y-76}q29 -9 51 5l-17 1 17 12q-16 -9 -51 -1Z`,'#b62735');
+          }
+        }
+        path('M0 81L51 94V116L42 114V287L51 287V305L0 320Z');
+        path('M0 280L70 318L295 348L150 375L0 362Z');
+        art+='</g>';
+      }
+    }else if(mode==='harbor'){
+      for(let i=0;i<35;i++){
+        const x=r()*800,y=214+r()*68;
+        path(`M${x} 330V${y}l19 -24 19 24v110Z`,mid,.82);
+        for(let j=0;j<8;j++)path(`M${x+4+r()*27} ${y+r()*48}h3v6h-3Z`,sun,r()*.9);
+      }
+      const boat=(x,y,k)=>{
+        art+=`<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">`;
+        path('M-99 -29Q1 -14 90 -33L68 0H-60ZM-4 -26V-198H2V-26ZM-91 -39L-12 -170V-46Z');
+        path('M9 -167Q70 -122 48 -56L10 -48Z',ink,.87);
+        path('M0 -197Q-34 -190 -48 -203L-40 -188L-57 -178L0 -178Z');
+        path('M-11 -173L-12 -178L-113 -28ZM62 -32L6 -173L2 -176Z');
+        art+='</g>';
+      };
+      boat(672,312,-.62);boat(751,343,-1.05);boat(109,347,1.38);boat(221,333,.66);
     }else if(mode==='camp'){
       const tower=(x,y,w,c)=>{
         path(`M${x} 375V${y}l${w*.2} 11 ${w*.22} -39 ${w*.32} 37 ${w*.26} -14V375Z`,c);
@@ -113,7 +149,7 @@ const terrain = (() => {
       const x=192+r()*381,y=345+r()*140;
       path(`M${x} ${y}h${r()*60}l-15 2Z`,sun,.05+r()*.18);
     }
-    for(let i=0;i<90;i++){
+    for(let i=0;i<90&&mode!=='harbor'&&mode!=='arena';i++){
       const edge=r()**2*295,x=r()>.5?edge:800-edge;
       pine(x,450+r()*95,(forest?135:73)+r()*155-edge*.25,ink,.94);
     }

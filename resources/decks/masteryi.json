@@ -1,0 +1,30 @@
+{
+  "legend": "Master Yi, Wuju Bladesman",
+  "champion": "Master Yi, Honed",
+  "main": {
+    "Charm": 3,
+    "Defy": 3,
+    "Find Your Center": 3,
+    "Discipline": 3,
+    "Zhonya's Hourglass": 3,
+    "Whiteflame Protector": 3,
+    "Confront": 3,
+    "Mobilize": 3,
+    "Catalyst of Aeons": 3,
+    "Dazzling Aurora": 3,
+    "Deadbloom Predator": 3,
+    "Meditation": 2,
+    "Mountain Drake": 2,
+    "Primal Strength": 2
+  },
+  "battlefields": [
+    "Aspirant's Climb",
+    "Obelisk of Power",
+    "Sigil of the Storm"
+  ],
+  "runes": {
+    "Calm Rune": 6,
+    "Body Rune": 6
+  },
+  "fixed": true
+}

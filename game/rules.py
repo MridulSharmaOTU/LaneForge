@@ -7,6 +7,7 @@ effect. A Seal's Reaction ability does not give the gear itself Reaction.
 from dataclasses import replace
 from typing import TYPE_CHECKING, Iterator
 
+from . import abilities, spells
 from .card_catalog import CardType
 from .decks import CARDS
 from .payment import can_pay, pay
@@ -18,27 +19,30 @@ if TYPE_CHECKING:
 
 
 ACCELERATE = {"Blazing Scorcher", "Legion Rearguard", "Kai'Sa, Survivor",
-              "Lee Sin, Centered", "Tasty Faefolk"}
-TANK = {"Shen, Kinkou", "Lecturing Yordle", "Sunlit Guardian"}
+              "Lee Sin, Centered", "Tasty Faefolk", "Miss Fortune, Captain",
+              "Thousand-Tailed Watcher"}
+TANK = {"Shen, Kinkou", "Lecturing Yordle", "Sunlit Guardian", "Sett, Kingpin"}
 SHIELD = {"Shen, Kinkou": 2, "Jeweled Colossus": 1, "Stalwart Poro": 1, "Sunlit Guardian": 1}
 COUNTER = {"Defy", "Wind Wall"}
 REACTION = {"Consult the Past", "Smoke Screen", "Stupefy", "Shen, Kinkou",
-            "Flurry of Blades", "Discipline", "Cannon Barrage", *COUNTER}
-HIDDEN = {"Consult the Past", "Sprite Call", "Pakaa Cub"}
+            "Flurry of Blades", "Discipline", "Cannon Barrage", *COUNTER, *spells.REACTION}
+HIDDEN = {"Consult the Past", "Sprite Call", "Pakaa Cub", "Tideturner", "Zhonya's Hourglass", *spells.HIDDEN}
 ACTION = {"Cleave", "Hextech Ray", "Void Seeker", "Thermo Beam", "Sprite Call",
-          "Falling Comet", "Grand Strategem", "Confront", "Rune Prison"}
+          "Falling Comet", "Grand Strategem", "Confront", "Rune Prison", *spells.ACTION}
 DAMAGE = {"Iron Ballista": 2, "Hextech Ray": 3, "Void Seeker": 4, "Falling Comet": 6}
 TARGET_UNIT = {*DAMAGE, "Cleave", "Vengeance", "Smoke Screen", "Stupefy", "Discipline",
                "Rune Prison", "Charm"}
 DRAW = {"Void Seeker": 1, "Stupefy": 1, "Consult the Past": 2, "Progress Day": 4,
         "Watchful Sentry": 1, "Lecturing Yordle": 1, "Kai'Sa, Survivor": 1,
-        "Discipline": 1, "Grove of the God-Willow": 1, "Confront": 1, "Tasty Faefolk": 1}
+        "Discipline": 1, "Grove of the God-Willow": 1, "Confront": 1, "Tasty Faefolk": 1,
+        "Scrapheap": 1, "Clockwork Keeper": 1}
 DEATHKNELL = {"Watchful Sentry", "Soaring Scout", "Tasty Faefolk"}
-PLAY_TRIGGERS = {"Lecturing Yordle", "Jeweled Colossus", "Sprite Mother", "Faithful Manufactor"}
+PLAY_TRIGGERS = {"Lecturing Yordle", "Jeweled Colossus", "Sprite Mother", "Faithful Manufactor",
+                 *abilities.ON_PLAY}
 LEGION_TRIGGERS = {"Darius, Executioner", "Trifarian Gloryseeker", "Vanguard Captain"}
-ATTACK_TRIGGERS = {"Dune Drake", "Warwick, Hunter", "Anivia, Primal"}
+ATTACK_TRIGGERS = {"Dune Drake", "Warwick, Hunter", "Anivia, Primal", "Yasuo, Remorseful"}
 TOKENS = {"Sprite", "Recruit"}
-DEFLECT = {"Pouty Poro", "Deadbloom Predator"}
+DEFLECT = {"Pouty Poro", "Deadbloom Predator", "Qiyana, Victorious"}
 
 
 def alone(game: "Duel", unit: Permanent) -> bool:
@@ -46,9 +50,15 @@ def alone(game: "Duel", unit: Permanent) -> bool:
                    for u in game.units.values())
 
 
+def deflect(game: "Duel", unit: Permanent) -> bool:
+    return unit.name in DEFLECT or (unit.name == "Fiora, Victorious" and might(game, unit) >= 5)
+
+
 def ganking(game: "Duel", unit: Permanent) -> bool:
     return ((unit.location != BASE and game.fields[unit.location].name == "Windswept Hillock")
-            or (unit.name == "Bilgewater Bully" and unit.buff))
+            or (unit.name == "Bilgewater Bully" and unit.buff) or unit.gained_ganking
+            or unit.name in ("Miss Fortune, Captain", "Vi, Destructive", "Master Yi, Honed")
+            or (unit.name == "Fiora, Victorious" and might(game, unit) >= 5))
 
 
 def might(game: "Duel", unit: Permanent) -> int:
@@ -60,6 +70,8 @@ def might(game: "Duel", unit: Permanent) -> int:
         value += 1
     if unit.location != BASE and game.fields[unit.location].name == "Trifarian War Camp":
         value += 1
+    if unit.name == "Sett, Kingpin" and unit.location != BASE:
+        value += sum(u.buff for u in game._friendly(unit.owner, unit.location))
     fight = game.showdown
     attacking = False
     if fight and fight.combat and fight.field == unit.location:
@@ -70,6 +82,8 @@ def might(game: "Duel", unit: Permanent) -> int:
             value += unit.assault + int(unit.name in ("Petty Officer", "Daring Poro"))
         else:
             value += SHIELD.get(unit.name, 0)
+            if game.players[unit.owner].legend == "Master Yi, Wuju Bladesman" and alone(game, unit):
+                value += 2
     for ally in game.units.values():
         if ally is unit or ally.owner != unit.owner or ally.location != unit.location:
             continue
@@ -77,6 +91,10 @@ def might(game: "Duel", unit: Permanent) -> int:
             value += 1
         if ally.name == "Lee Sin, Centered" and unit.location != BASE and unit.buff:
             value += 2
+    if unit.name == "Fiora, Victorious" and value >= 5 and fight and fight.combat and (
+        unit.location == fight.field and not attacking
+    ):
+        value += 1
     return max(0, value)
 
 
@@ -95,7 +113,7 @@ def targeted(game: "Duel", action: Action) -> Iterator[Action]:
         if not valid_target(action.card, unit, game.actor):
             continue
         cost = action.cost
-        if unit.owner != game.actor and unit.name in DEFLECT:
+        if unit.owner != game.actor and deflect(game, unit):
             cost = replace(cost, any_power=1)
             if not can_pay(player, cost):
                 continue
@@ -124,19 +142,19 @@ def card_actions(game: "Duel") -> Iterator[Action]:
                 if len(f.hidden) < 1 + int(f.name == "Bandle Tree"):
                     yield Action("hide", name, source, destination=i, cost=Cost(any_power=1))
         discount = 2 if name == "Noxus Hopeful" and player.played else 0
+        if name == "Rhasa the Sunderer":
+            discount = min(card.energy_cost, len(player.trash))
         for fast in ((False, True) if name in ACCELERATE else (False,)):
             cost = Cost(card.energy_cost - discount + fast, card.domain.value,
                         card.power + fast, spell=card.type == CardType.SPELL)
+            action = Action("play", name, source, cost=cost, accelerate=fast)
+            if name in spells.SPELLS:
+                yield from (option for option in spells.actions(game, action) if can_pay(player, option.cost))
+                continue
             if not can_pay(player, cost):
                 continue
-            action = Action("play", name, source, cost=cost, accelerate=fast)
             if card.type == CardType.UNIT:
-                for dest in [BASE, *controlled]:
-                    yield replace(action, destination=dest)
-                if name == "Deadbloom Predator":
-                    for dest, f in enumerate(game.fields):
-                        if f.controller == 1 - game.actor and any(game._friendly(f.controller, dest)):
-                            yield replace(action, destination=dest)
+                yield from unit_actions(game, action)
             elif card.type == CardType.SPELL and name in TARGET_UNIT:
                 yield from targeted(game, action)
             elif name in COUNTER:
@@ -154,8 +172,13 @@ def card_actions(game: "Duel") -> Iterator[Action]:
     for i in controlled:
         for name in dict.fromkeys(n for n, turn in game.fields[i].hidden if turn < game.turn):
             spell = CARDS[name].type == CardType.SPELL
-            yield Action("play", name, "hidden", destination=i, cost=Cost(spell=spell))
+            action = Action("play", name, "hidden", destination=i, cost=Cost(spell=spell))
+            if name in spells.SPELLS:
+                yield from (option for option in spells.actions(game, action) if can_pay(player, option.cost))
+            else:
+                yield action
     if neutral:
+        yield from abilities.activations(game)
         for gear in player.gear.values():
             if gear.name == "Iron Ballista" and gear.ready:
                 yield from targeted(game, Action("activate", gear.name, str(gear.id)))
@@ -168,6 +191,25 @@ def card_actions(game: "Duel") -> Iterator[Action]:
             if u.name == "Malzahar, Fanatic" and u.ready:
                 for obj in [*game._friendly(game.actor), *player.gear.values()]:
                     yield Action("activate", u.name, str(u.id), target=obj.id)
+
+
+def unit_actions(game: "Duel", action: Action) -> Iterator[Action]:
+    for dest in [BASE, 0, 1]:
+        if dest != BASE and game.fields[dest].controller != game.actor:
+            field = game.fields[dest]
+            if action.card == "Sneaky Deckhand":
+                if field.controller is not None or any(u.location == dest for u in game.units.values()):
+                    continue
+            elif action.card == "Deadbloom Predator":
+                if field.controller != 1 - game.actor or not any(game._friendly(field.controller, dest)):
+                    continue
+            else:
+                continue
+        yield replace(action, destination=dest)
+        if action.card == "Clockwork Keeper":
+            cost = replace(action.cost, domain="Calm", power=1)
+            if can_pay(game.players[game.actor], cost):
+                yield replace(action, destination=dest, cost=cost)
 
 
 def _payment(game: "Duel", action: Action) -> None:
@@ -200,6 +242,11 @@ def play(game: "Duel", action: Action) -> None:
     _payment(game, action)
     if action.kind == "activate":
         game.emit("activate", owner, card=name, target=action.target)
+        if name == "Vi, Destructive":
+            player.trash.remove(action.cards[0])
+            game.recycle(owner, action.cards)
+            game.chain.append(Item(owner, name, "ability", int(action.source)))
+            return
         if name == "Malzahar, Fanatic":
             # CR 357.2. Exhausting first permits sacrificing the source.
             game.units[int(action.source)].ready = False
@@ -214,10 +261,12 @@ def play(game: "Duel", action: Action) -> None:
             player.legend_ready = False
         else:
             player.gear[int(action.source)].ready = False
-        game.chain.append(Item(owner, name, "ability", action.target))
+        game.chain.append(Item(owner, name, "ability", action.target, location=action.destination))
         return
     if action.source == "hand":
         player.hand.remove(name)
+    elif action.source == "banishment":
+        pass  # Dazzling Aurora has already removed this unit from the deck.
     elif action.source == "champion":
         player.champion = None
     else:
@@ -234,19 +283,46 @@ def play(game: "Duel", action: Action) -> None:
     game.emit("play", owner, card=name, source=action.source, target=action.target,
               destination=action.destination, accelerate=action.accelerate)
     if category == CardType.SPELL:
+        spells.pay_additional(game, action)
         field = action.destination if action.source == "hidden" else None
         game.chain.append(Item(owner, name, "spell", action.target, field,
                                location=action.destination, spell_id=game.next_spell_id,
-                               counter_target=action.counter_target))
+                               counter_target=action.counter_target, extra=action.extra))
         game.next_spell_id += 1
         return
     if category == CardType.GEAR:
-        game.enter(name, owner, BASE, name != "Iron Ballista")
-        return
-    ready = action.accelerate or name == "Warwick, Hunter" or _ready_entry(game, owner)
-    obj = game.enter(name, owner, action.destination, ready)
-    if name in PLAY_TRIGGERS or (legion and name in LEGION_TRIGGERS):
-        game.triggers.queue([Item(owner, name, "trigger", obj.id)], game.turn_player)
+        loc = action.destination if action.source == "hidden" else BASE
+        obj = game.enter(name, owner, loc, name != "Iron Ballista")
+        if loc != BASE:
+            obj.location = BASE
+            game.emit("recall", owner, uid=obj.id)
+    else:
+        ready = (action.accelerate or name in ("Warwick, Hunter", "Master Yi, Honed")
+                 or _ready_entry(game, owner))
+        obj = game.enter(name, owner, action.destination, ready)
+    items = []
+    if (name in PLAY_TRIGGERS or (legion and name in LEGION_TRIGGERS)
+            or (name == "Clockwork Keeper" and action.cost.power)):
+        items.append(Item(owner, name, "trigger", obj.id))
+    _on_resolved(game, owner, category, obj.id, items)
+
+
+def _on_resolved(game, owner, category, uid, items):
+    """CR 420.4. Finalization counts for Legion, resolution for triggered abilities."""
+    p = game.players[owner]
+    p.resolved += 1
+    for unit in game._friendly(owner):
+        if ((unit.name == "Darius, Trifarian" and p.resolved == 2)
+                or (unit.name == "Ravenbloom Student" and category == CardType.SPELL)
+                or (unit.name == "Cithria of Cloudfield" and category == CardType.UNIT and unit.id != uid)):
+            items.append(Item(owner, unit.name, "trigger", unit.id))
+    if items:
+        game.triggers.queue(items, game.turn_player)
+
+
+def finish_spell(game: "Duel", item: Item) -> None:
+    game.players[item.owner].trash.append(item.name)
+    _on_resolved(game, item.owner, CardType.SPELL, None, [])
 
 
 def _token(game: "Duel", owner: int, name: str, location: int) -> None:
@@ -256,7 +332,11 @@ def _token(game: "Duel", owner: int, name: str, location: int) -> None:
 
 def resolution_choices(game: "Duel", item: Item) -> Iterator[Action]:
     """Limited choices made while resolving, never when choosing spell targets."""
-    if item.name == "Jeweled Colossus":
+    if item.name in spells.SPELLS:
+        yield from spells.resolution_choices(game, item)
+    elif item.name in abilities.EFFECTS:
+        yield from abilities.resolution_choices(game, item)
+    elif item.name == "Jeweled Colossus":
         deck = game.players[item.owner].deck
         if deck:  # CR 437.4: looking at an empty deck does not Burn Out.
             yield Action("keep", deck[-1])
@@ -302,7 +382,11 @@ def resolve(game: "Duel", item: Item, choice: Action | None = None) -> None:
     unit = game.units.get(item.target)
     if unit and not valid_target(name, unit, item.owner):
         unit = None
-    if name in DAMAGE:
+    if name in spells.SPELLS:
+        spells.resolve(game, item, choice)
+    elif name in abilities.EFFECTS:
+        abilities.resolve(game, item, choice)
+    elif name in DAMAGE:
         if unit:
             _deal(game, item, unit, DAMAGE[name])
     elif name in COUNTER:
@@ -318,9 +402,7 @@ def resolve(game: "Duel", item: Item, choice: Action | None = None) -> None:
             blocked = (item.location == BASE and unit.location != BASE and
                        game.fields[unit.location].name == "Vilemaw's Lair")
             if not blocked:
-                unit.location = item.location
-                game.contest(unit.location, unit.owner)
-                game.emit("effect_move", unit.owner, unit=unit.id, destination=unit.location)
+                game.relocate(unit, item.location)
     elif name == "Confront":
         player.confront = True
     elif name == "Rune Prison":
@@ -346,7 +428,7 @@ def resolve(game: "Duel", item: Item, choice: Action | None = None) -> None:
     elif name == "Targon's Peak" and item.kind == "trigger":
         if game.turn_phase not in ("ending", "expiration"):
             game.delayed.append(replace(item, kind="delayed"))
-    elif name in ("Sona, Harmonious", "Targon's Peak"):
+    elif name in ("Sona, Harmonious", "Targon's Peak", "Annie, Dark Child"):
         for seat, rune in rune_targets(game, item):
             if rune.uid in item.runes and not rune.ready:
                 rune.ready = True
@@ -400,4 +482,7 @@ def resolve(game: "Duel", item: Item, choice: Action | None = None) -> None:
     if name in DRAW:
         game.draw(item.owner, DRAW[name])
     if item.kind == "spell":
-        player.trash.append(name)
+        if game.rescues:
+            game.pending_spell = item
+        else:
+            finish_spell(game, item)

@@ -1,0 +1,31 @@
+{
+  "legend": "Miss Fortune, Bounty Hunter",
+  "champion": "Miss Fortune, Captain",
+  "main": {
+    "Mobilize": 3,
+    "Catalyst of Aeons": 3,
+    "Mountain Drake": 3,
+    "Primal Strength": 3,
+    "Sabotage": 3,
+    "Dazzling Aurora": 3,
+    "Fight or Flight": 3,
+    "Gust": 3,
+    "Stacked Deck": 3,
+    "Mindsplitter": 3,
+    "Challenge": 2,
+    "Deadbloom Predator": 2,
+    "Ride the Wind": 2,
+    "Bullet Time": 2,
+    "Rebuke": 1
+  },
+  "battlefields": [
+    "Aspirant's Climb",
+    "Obelisk of Power",
+    "Sigil of the Storm"
+  ],
+  "runes": {
+    "Body Rune": 7,
+    "Chaos Rune": 5
+  },
+  "fixed": true
+}

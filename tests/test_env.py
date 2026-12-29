@@ -7,7 +7,7 @@ import json
 import math
 import unittest
 
-from game.decks import load_deck
+from tests.fixtures import load_deck
 from game.env import FEATURE_NAMES, RiftboundEnv
 from game.train import run_games
 
@@ -80,7 +80,7 @@ class EnvironmentTests(unittest.TestCase):
         )
 
     def test_facedown_card_visible_to_controller_only(self):
-        env = RiftboundEnv(decks=("kaisa", "kaisa"), debug=True)
+        env = RiftboundEnv(decks=(load_deck("kaisa"),) * 2, debug=True)
         obs = env.reset(seed=1)
         owner = obs["player"]
         # Play the champion, move to a battlefield, pass through the showdown
@@ -143,7 +143,7 @@ class EnvironmentTests(unittest.TestCase):
         self.assertEqual(first, env.reset(seed=33))
 
     def test_keep_hands_and_end_every_turn_until_burn_out(self):
-        env = RiftboundEnv(max_steps=256)
+        env = RiftboundEnv((load_deck("darius"), load_deck("kaisa")), max_steps=256)
         obs = env.reset(seed=5)
         for decision in range(256):
             self.assertEqual(obs["actions"][0]["kind"], "mulligan" if decision < 2 else "end")

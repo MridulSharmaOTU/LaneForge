@@ -1,0 +1,184 @@
+{"decks": ["missfortune", "sett"], "seed": 2119, "max_steps": 3000}
+{"seed": 2119, "turn": 0, "player": 0, "legal_count": 11, "index": 0, "action": {"kind": "mulligan", "cards": []}}
+{"seed": 2119, "turn": 0, "player": 1, "legal_count": 11, "index": 8, "action": {"kind": "mulligan", "cards": ["Hidden Blade", "Kinkou Monk"]}}
+{"seed": 2119, "turn": 1, "player": 0, "legal_count": 4, "index": 2, "action": {"kind": "play", "card": "Bullet Time", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body|Chaos", "power": 0, "any_power": 0}, "destination": 1}}
+{"seed": 2119, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 1, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 1, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "pay", "card": "Bullet Time", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 1}, "destination": 1}}
+{"seed": 2119, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 2, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Daring Poro", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Order", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 2, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 2119, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 2, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "recycle", "card": "Dazzling Aurora", "source": "Sabotage", "cards": ["Primal Strength", "Dazzling Aurora", "Mobilize", "Deadbloom Predator"]}}
+{"seed": 2119, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 3, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Mobilize", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 2119, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 3, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 6, "index": 1, "action": {"kind": "move", "target": 1, "destination": 0}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Call to Glory", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Order", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 4, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 6, "index": 4, "action": {"kind": "play", "card": "Miss Fortune, Captain", "source": "champion", "accelerate": true, "cost": {"energy": 6, "domain": "Body", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 5, "index": 4, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 10, "index": 1, "action": {"kind": "target", "card": "Miss Fortune, Captain", "source": "rune", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "rune_uid": 7}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 1}}
+{"seed": 2119, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "recycle", "card": "Hidden Blade", "source": "Sabotage", "cards": ["Qiyana, Victorious", "Hidden Blade", "Lee Sin, Centered"]}}
+{"seed": 2119, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 6, "player": 1, "legal_count": 5, "index": 3, "action": {"kind": "play", "card": "Fiora, Victorious", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Order", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 9, "index": 2, "action": {"kind": "move", "target": 2, "destination": 1}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 6, "index": 5, "action": {"kind": "decline", "card": "Miss Fortune, Captain", "source": ""}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 4, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 7, "index": 5, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 5, "index": 1, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 8, "index": 4, "action": {"kind": "play", "card": "Lee Sin, Centered", "source": "hand", "accelerate": false, "cost": {"energy": 6, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Cithria of Cloudfield", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 3, "destination": 0}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 12, "index": 6, "action": {"kind": "play", "card": "Catalyst of Aeons", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 11, "index": 3, "action": {"kind": "play", "card": "Challenge", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 1, "any_power": 0}, "target": 2, "extra": [3]}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 6, "index": 3, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 9, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 10, "index": 9, "action": {"kind": "play", "card": "Sett, Kingpin", "source": "champion", "accelerate": false, "cost": {"energy": 4, "domain": "Order", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 10, "index": 1, "action": {"kind": "move", "target": 4, "destination": 0}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "join", "target": 5, "destination": 0}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 6}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 14, "index": 4, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": 0}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "keep", "card": "Gust", "source": "Stacked Deck", "cards": ["Ride the Wind", "Sabotage", "Gust"]}}
+{"seed": 2119, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "assign", "target": 4}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 5}}
+{"seed": 2119, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 7}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 6, "index": 3, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 11, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 8, "index": 5, "action": {"kind": "play", "card": "Qiyana, Victorious", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "destination": 0}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 6, "index": 5, "action": {"kind": "play", "card": "Cithria of Cloudfield", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": 0}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "move", "target": 6, "destination": 0}}
+{"seed": 2119, "turn": 12, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Gust", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 5}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 14, "index": 7, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 6}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 8, "index": 4, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Mobilize", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 13, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 10, "index": 5, "action": {"kind": "play", "card": "Cithria of Cloudfield", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": 0}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 6, "index": 3, "action": {"kind": "play", "card": "Call to Glory", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Order", "power": 0, "any_power": 0}, "target": 8}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "move", "target": 8, "destination": -1}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "commit", "destination": -1}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 9, "destination": -1}}
+{"seed": 2119, "turn": 14, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 18, "index": 6, "action": {"kind": "play", "card": "Mountain Drake", "source": "hand", "accelerate": false, "cost": {"energy": 9, "domain": "Body", "power": 0, "any_power": 0}, "destination": 1}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 18, "index": 2, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 19, "index": 4, "action": {"kind": "target", "card": "Miss Fortune, Captain", "source": "rune", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "rune_uid": 22}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 9, "index": 2, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 6}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 10}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 6, "index": 5, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 11}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 8, "index": 7, "action": {"kind": "play", "card": "Pit Rookie", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "order", "card": "Pit Rookie", "source": "0", "target": 12}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "target", "card": "Pit Rookie", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 9}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 7, "index": 2, "action": {"kind": "move", "target": 8, "destination": 0}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "commit", "destination": 0}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 8}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 5, "index": 3, "action": {"kind": "move", "target": 6, "destination": 1}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "commit", "destination": 1}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 11}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 6}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 9, "destination": 0}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 2119, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 9}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "save", "card": "Sett, The Boss", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 1}, "target": 9}}
+{"seed": 2119, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"terminated": true, "truncated": false, "winner": 0}

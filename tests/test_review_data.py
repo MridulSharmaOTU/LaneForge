@@ -8,15 +8,16 @@ import unittest
 from game.env import RiftboundEnv
 from game.review_data import load_review
 from game.train import run_games
+from tests.fixtures import FIXTURES, load_deck, review_fixture
 
 
-SHOWCASE = Path(__file__).resolve().parents[1] / "examples" / "showcase.jsonl"
+SHOWCASE = FIXTURES / "showcase.jsonl"
 
 
 class ReviewDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.review = load_review(SHOWCASE)
+        cls.review = review_fixture("showcase")
 
     def test_serialized_frames_align_with_trace_decisions(self):
         data = json.loads(json.dumps(self.review, allow_nan=False))
@@ -58,7 +59,7 @@ class ReviewDataTests(unittest.TestCase):
         self.assertEqual([d + " Rune" for d, _ in r["runes"]], p["rune_deck"][:2])
         self.assertEqual(r["rune_deck"], p["rune_deck"][2:])
 
-        env = RiftboundEnv(decks=self.review["decks"])
+        env = RiftboundEnv(decks=tuple(map(load_deck, self.review["decks"])))
         obs = env.reset(self.review["seed"])
         saw_hidden = False
         for frame in self.review["frames"][1:]:
@@ -80,8 +81,8 @@ class ReviewDataTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "short.jsonl"
             with path.open("w", encoding="utf-8") as stream:
-                print(json.dumps(dict(decks=["darius", "kaisa"], seed=3, max_steps=1)), file=stream)
-                run_games(RiftboundEnv(max_steps=1), games=1, seed=3, trace=stream)
+                print(json.dumps(dict(decks=["annie", "kaisa"], seed=3, max_steps=1)), file=stream)
+                run_games(RiftboundEnv(("annie", "kaisa"), max_steps=1), games=1, seed=3, trace=stream)
             short = load_review(path)
             self.assertTrue(short["truncated"])
             self.assertIsNone(short["winner"])

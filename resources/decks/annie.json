@@ -1,0 +1,31 @@
+{
+  "legend": "Annie, Dark Child",
+  "champion": "Annie, Stubborn",
+  "main": {
+    "Cleave": 3,
+    "Pouty Poro": 3,
+    "Ride the Wind": 3,
+    "Sneaky Deckhand": 3,
+    "Scrapheap": 3,
+    "Stacked Deck": 3,
+    "Traveling Merchant": 3,
+    "Flash": 3,
+    "Void Seeker": 2,
+    "Fight or Flight": 2,
+    "Gust": 1,
+    "Rebuke": 1,
+    "Darius, Trifarian": 3,
+    "Vi, Destructive": 3,
+    "Kai'Sa, Survivor": 3
+  },
+  "battlefields": [
+    "The Arena's Greatest",
+    "The Dreaming Tree",
+    "Zaun Warrens"
+  ],
+  "runes": {
+    "Fury Rune": 6,
+    "Chaos Rune": 6
+  },
+  "fixed": true
+}

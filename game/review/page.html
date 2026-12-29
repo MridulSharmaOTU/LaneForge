@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>LaneForge · Duel replay</title>
+<title>LaneForge · Origins replays</title>
 <style>/*CSS*/</style>
 </head>
 <body>
@@ -16,8 +16,11 @@
         <path d="M22 16 27 22 22 28 17 22Z"/>
       </svg>LaneForge
     </div>
-    <span class="brand-sub cap">Riftbound replay</span>
-    <button id="game" data-cmd="games" aria-label="Choose replay"></button>
+    <span class="brand-sub cap">Origins</span>
+    <div id="match">
+      <button id="game" data-cmd="games" aria-haspopup="dialog"></button>
+      <button id="reverse" title="Reverse matchup" hidden></button>
+    </div>
     <div class="tools">
       <button class="soft" id="help" data-cmd="help" aria-label="Review guide"></button>
       <button class="soft" id="checks" data-cmd="checks" title="Replay checks" aria-label="Replay checks"></button>
@@ -27,7 +30,7 @@
   </header>
   <main>
     <div id="playarea">
-      <div id="context"></div>
+      <div id="context">Loading replays…</div>
       <section id="board" aria-label="Board after the selected decision"></section>
       <section id="transport" aria-label="Replay controls">
         <div id="track">
@@ -50,12 +53,19 @@
 </div>
 <dialog id="pop"><div id="modal"></div></dialog>
 <noscript>Open the downloaded HTML file in a browser with JavaScript enabled to review the games.</noscript>
-<script type="application/json" id="replays">/*DATA*/</script>
+<script type="application/octet-stream" id="replays">/*DATA*/</script>
 <script>
-(() => {
+(async () => {
 "use strict";
+const compressed = Uint8Array.from(atob(document.getElementById('replays').textContent), c=>c.charCodeAt(0));
+const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const {games, cards, start} = await new Response(stream).json();
 /*JS*/
-})();
+})().catch(error=>{
+  document.getElementById('context').textContent =
+    'Cannot load the replay data. Open the complete HTML file in a current browser.';
+  console.error(error);
+});
 </script>
 </body>
 </html>

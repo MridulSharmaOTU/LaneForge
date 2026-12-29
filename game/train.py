@@ -17,12 +17,13 @@ def run_games(
     games: int,
     seed: int,
     policy: Policy | None = None,
+    opponent: Policy | None = None,
     learning_rate: float | None = None,
     trace: TextIO | None = None,
 ) -> tuple[Policy, dict]:
     """Run consecutive seeds. Omit learning_rate to freeze the policy.
 
-    Both seats share weights. The optional JSONL trace includes private choices
+    Unless an opponent is supplied both seats share weights. The trace includes private choices
     of both seats and is intended for offline review of the first game only.
     """
     if games < 1:
@@ -40,12 +41,13 @@ def run_games(
         rng = Random(f"policy/{game_seed}")  # Independent of the deck shuffle.
         if policy is None:
             policy = Policy.uniform(obs)
+        models = (policy, opponent or policy)
         if training:
             eligibility = [[0.0] * len(policy.weights) for _ in range(2)]
-            gradient = [0.0] * len(policy.weights)
+            gradients = {m: [0.0] * len(m.weights) for m in models}
         while True:
             seat = obs["player"]
-            index = policy.choose(obs, rng, eligibility=eligibility[seat] if training else None)
+            index = models[seat].choose(obs, rng, eligibility=eligibility[seat] if training else None)
             stats["decisions"] += 1
             if trace is not None and game == 0:
                 record = dict(
@@ -59,10 +61,10 @@ def run_games(
                 # Apply each reward to all preceding decisions by that seat.
                 # This is the same sum as weighting each action by its future
                 # return. A single player may make many decisions in a row.
-                for reward, history in zip(rewards, eligibility, strict=True):
+                for model, reward, history in zip(models, rewards, eligibility, strict=True):
                     if reward:
                         for j, value in enumerate(history):
-                            gradient[j] += reward * value
+                            gradients[model][j] += reward * value
             if terminated or truncated:
                 break
 
@@ -79,7 +81,8 @@ def run_games(
         else:
             stats["wins"][winner] += 1
         if training:
-            policy.update(gradient, learning_rate)
+            for model, gradient in gradients.items():
+                model.update(gradient, learning_rate)
     return policy, stats
 
 
@@ -88,7 +91,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("train", "evaluate"))
-    parser.add_argument("--decks", nargs=2, default=("darius", "kaisa"))
+    parser.add_argument("--decks", nargs=2, default=("annie", "kaisa"))
     parser.add_argument("--games", type=int, default=100)
     parser.add_argument("--max-steps", type=int, default=3000)
     parser.add_argument("--seed", type=int, default=0)
@@ -98,15 +101,20 @@ def main():
         "--checkpoint", type=Path, default=Path("policy.json"),
         help="train writes a fresh model here, evaluate loads it (default policy.json)",
     )
+    parser.add_argument("--opponent-checkpoint", type=Path,
+                        help="evaluation only, use a separate checkpoint for the second deck")
     parser.add_argument("--learning-rate", type=float, help="training only, default 0.05")
     parser.add_argument(
         "--trace", type=Path, help="write first game as JSONL, including private choices",
     )
     args = parser.parse_args()
     train = args.mode == "train"
+    if train and args.opponent_checkpoint:
+        parser.error("--opponent-checkpoint is for evaluation. Use game.benchmark to train six models")
     if not train and args.learning_rate is not None:
         parser.error("--learning-rate applies only to training")
-    if args.trace and args.trace.resolve() == args.checkpoint.resolve():
+    if args.trace and any(path and path.resolve() == args.trace.resolve()
+                          for path in (args.checkpoint, args.opponent_checkpoint)):
         parser.error("use different paths for --checkpoint and --trace")
     rate = args.learning_rate if args.learning_rate is not None else 0.05
     if args.games < 1 or args.max_steps < 1:
@@ -115,6 +123,7 @@ def main():
         parser.error("--learning-rate must be finite and positive")
     env = RiftboundEnv(decks=tuple(args.decks), max_steps=args.max_steps, debug=args.debug)
     policy = None if train else Policy.load(args.checkpoint)
+    opponent = Policy.load(args.opponent_checkpoint) if args.opponent_checkpoint else None
     if args.trace:
         args.trace.parent.mkdir(parents=True, exist_ok=True)
     with (args.trace.open("w", encoding="utf-8") if args.trace else nullcontext()) as trace:
@@ -122,7 +131,7 @@ def main():
             config = dict(decks=args.decks, seed=args.seed, max_steps=args.max_steps)
             print(json.dumps(config), file=trace)
         policy, stats = run_games(
-            env, games=args.games, seed=args.seed, policy=policy,
+            env, games=args.games, seed=args.seed, policy=policy, opponent=opponent,
             learning_rate=rate if train else None, trace=trace,
         )
     if train:

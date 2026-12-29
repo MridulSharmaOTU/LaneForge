@@ -3,7 +3,7 @@
 from collections import Counter
 import unittest
 
-from game.decks import load_deck
+from tests.fixtures import load_deck
 from game.engine import Duel
 from game.state import BASE, Action, Permanent
 

@@ -10,6 +10,7 @@ from .card_catalog import CATALOG_PATH, Card, CardType, Domain, Supertype, load_
 
 CARDS = {card.name: card for card in load_cards()}
 DECK_DIR = CATALOG_PATH.parent / "decks"
+DECK_ALIASES = ("annie", "kaisa", "masteryi", "missfortune", "sett", "yasuo")
 
 # A catalog entry alone does not implement its rules. Keep this independent of
 # user-editable deck lists, so an unsupported effect never becomes a blank card.
@@ -31,7 +32,7 @@ SUPPORTED = frozenset({
     "Consult the Past", "Falling Comet", "Lecturing Yordle", "Mega-Mech",
     "Smoke Screen", "Stupefy", "Watchful Sentry", "Energy Conduit",
     "Progress Day", "Seal of Insight", "Sprite Mother", "Jeweled Colossus", "Sprite Call",
-    # Third Duel list and the Action-speed Add ability.
+    # Other Origins cards used by the regression suite.
     "Lee Sin, Blind Monk", "Stalwart Poro", "Sunlit Guardian",
     "Wielder of Water", "Wizened Elder", "Sona, Harmonious",
     "Tasty Faefolk", "Pakaa Cub", "Dune Drake",
@@ -43,6 +44,20 @@ SUPPORTED = frozenset({
     "Seal of Strength", "Body Rune", "Calm Rune",
     "Obelisk of Power", "Grove of the God-Willow", "Targon's Peak",
     "Malzahar, Fanatic",
+    # Tournament pool, including the five Proving Grounds cards in the submissions.
+    "Annie, Dark Child", "Annie, Stubborn", "Flash", "Master Yi, Honed",
+    "Master Yi, Wuju Bladesman", "Miss Fortune, Bounty Hunter", "Miss Fortune, Captain",
+    "Sett, The Boss", "Sett, Kingpin", "Yasuo, Remorseful", "Yasuo, Unforgiven",
+    "The Arena's Greatest", "Reaver's Row", "Chaos Rune",
+    "Arena Bar", "Bullet Time", "Call to Glory", "Catalyst of Aeons", "Challenge",
+    "Cithria of Cloudfield", "Clockwork Keeper", "Darius, Trifarian", "Dazzling Aurora",
+    "En Garde", "Falling Star", "Fight or Flight", "Find Your Center", "Fiora, Victorious",
+    "First Mate", "Gust", "Hidden Blade", "Icathian Rain", "Kinkou Monk", "Meditation",
+    "Mindsplitter", "Mobilize", "Mountain Drake", "Pit Rookie", "Primal Strength",
+    "Qiyana, Victorious", "Ravenbloom Student", "Rebuke", "Retreat", "Rhasa the Sunderer",
+    "Ride the Wind", "Sabotage", "Scrapheap", "Showstopper", "Sneaky Deckhand",
+    "Stacked Deck", "Thousand-Tailed Watcher", "Tideturner", "Traveling Merchant",
+    "Vi, Destructive", "Whiteflame Protector", "Zhonya's Hourglass",
 })
 
 
@@ -55,15 +70,16 @@ class Deck:
     main: tuple[str, ...]
     runes: tuple[str, ...]
     battlefields: tuple[str, ...]
+    fixed: bool = False
 
 
-def _card(name: str, *types: CardType) -> Card:
+def _card(name: str, *types: CardType, playable: bool = True) -> Card:
     if not isinstance(name, str) or name not in CARDS:
         raise ValueError(f"Unknown card {name!r}")
     card = CARDS[name]
     if card.type not in types:
         raise ValueError(f"Expected {' or '.join(types)}, got {name!r} ({card.type})")
-    if name not in SUPPORTED:
+    if playable and name not in SUPPORTED:
         raise ValueError(f"Unsupported card {name!r}")
     return card
 
@@ -89,7 +105,14 @@ def validate_deck(deck: Deck) -> None:
         _card(name, CardType.UNIT, CardType.SPELL, CardType.GEAR) for name in deck.main
     ]
     runes = [_card(name, CardType.RUNE) for name in deck.runes]
-    fields = [_card(name, CardType.BATTLEFIELD) for name in deck.battlefields]
+    if type(deck.fixed) is not bool:
+        raise ValueError("fixed must be a boolean")
+    # Check identity and type for all submitted fields. Only those that can
+    # appear in play in this format must also have implemented effects.
+    fields = [
+        _card(name, CardType.BATTLEFIELD, playable=not deck.fixed or index == 0)
+        for index, name in enumerate(deck.battlefields)
+    ]
     if len(set(deck.battlefields)) != 3:
         raise ValueError("Battlefields must have different names")
     for name, copies in Counter(card.name for card in main).items():
@@ -129,16 +152,16 @@ def _unique_keys(pairs: list[tuple]) -> dict:
     return result
 
 
-def load_deck(path_or_alias: str | Path = "darius") -> Deck:
-    """Load 'darius', 'kaisa', 'leesin', or a JSON file with name-to-count maps for main and runes."""
-    if path_or_alias in ("darius", "kaisa", "leesin"):
+def load_deck(path_or_alias: str | Path = "annie") -> Deck:
+    """Load a registered list or a JSON file with name-to-count maps for main and runes."""
+    if path_or_alias in DECK_ALIASES:
         path = DECK_DIR / f"{path_or_alias}.json"
     else:
         path = Path(path_or_alias)
     data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_keys)
     keys = {"legend", "champion", "main", "runes", "battlefields"}
-    if not isinstance(data, dict) or data.keys() != keys:
-        raise ValueError("Expected legend, champion, main, runes and battlefields")
+    if not isinstance(data, dict) or data.keys() - {"fixed"} != keys:
+        raise ValueError("Expected legend, champion, main, runes, battlefields and optional fixed")
     if not isinstance(data["battlefields"], list):
         raise ValueError("battlefields must be an array of names")
     deck = Deck(
@@ -147,6 +170,7 @@ def load_deck(path_or_alias: str | Path = "darius") -> Deck:
         main=_expand(data["main"], "main", 3),
         runes=_expand(data["runes"], "runes", 12),
         battlefields=tuple(data["battlefields"]),
+        fixed=data.get("fixed", False),
     )
     validate_deck(deck)
     return deck

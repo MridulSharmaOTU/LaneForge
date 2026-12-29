@@ -1,0 +1,31 @@
+{
+  "legend": "Sett, The Boss",
+  "champion": "Sett, Kingpin",
+  "main": {
+    "Arena Bar": 3,
+    "First Mate": 3,
+    "Pit Rookie": 3,
+    "Cithria of Cloudfield": 3,
+    "Primal Strength": 3,
+    "Sabotage": 3,
+    "Call to Glory": 3,
+    "Hidden Blade": 3,
+    "Showstopper": 3,
+    "Kinkou Monk": 2,
+    "Daring Poro": 2,
+    "Challenge": 1,
+    "Fiora, Victorious": 3,
+    "Lee Sin, Centered": 2,
+    "Qiyana, Victorious": 2
+  },
+  "battlefields": [
+    "Grove of the God-Willow",
+    "Monastery of Hirana",
+    "Windswept Hillock"
+  ],
+  "runes": {
+    "Body Rune": 7,
+    "Order Rune": 5
+  },
+  "fixed": true
+}
