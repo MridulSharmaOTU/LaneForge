@@ -1,0 +1,101 @@
+{"decks": ["masteryi", "missfortune"], "seed": 40012, "max_steps": 3000}
+{"seed": 40012, "turn": 0, "player": 0, "legal_count": 8, "index": 0, "action": {"kind": "mulligan", "cards": []}}
+{"seed": 40012, "turn": 0, "player": 1, "legal_count": 11, "index": 7, "action": {"kind": "mulligan", "cards": ["Dazzling Aurora", "Stacked Deck"]}}
+{"seed": 40012, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 2, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 40012, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 2, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 2, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "recycle", "card": "Dazzling Aurora", "source": "Sabotage", "cards": ["Defy", "Mountain Drake", "Dazzling Aurora", "Mountain Drake", "Find Your Center"]}}
+{"seed": 40012, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 3, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Find Your Center", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Calm", "power": 0, "any_power": 0}}}
+{"seed": 40012, "turn": 3, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 4, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Bullet Time", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body|Chaos", "power": 0, "any_power": 0}, "destination": 0}}
+{"seed": 40012, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 4, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Defy", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Calm", "power": 1, "any_power": 0}, "counter_target": 3}}
+{"seed": 40012, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 5, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 6, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "Miss Fortune, Captain", "source": "champion", "accelerate": true, "cost": {"energy": 6, "domain": "Body", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40012, "turn": 6, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 40012, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 6, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 6, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 7, "player": 0, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Master Yi, Honed", "source": "champion", "accelerate": false, "cost": {"energy": 7, "domain": "Body", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40012, "turn": 7, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40012, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 10, "index": 7, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "recycle", "card": "Primal Strength", "source": "Sabotage", "cards": ["Mountain Drake", "Mountain Drake", "Deadbloom Predator", "Primal Strength", "Meditation", "Primal Strength"]}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 9, "index": 4, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 1}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 5, "index": 1, "action": {"kind": "move", "target": 1, "destination": 0}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 11, "index": 7, "action": {"kind": "target", "card": "Miss Fortune, Captain", "source": "rune", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "rune_uid": 14}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 12, "index": 5, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": 0}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 1}}
+{"seed": 40012, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 3}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 2, "destination": 1}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 10, "player": 1, "legal_count": 7, "index": 3, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40012, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 10, "player": 1, "legal_count": 4, "index": 1, "action": {"kind": "play", "card": "Rebuke", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 2, "any_power": 1}, "target": 3}}
+{"seed": 40012, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 10, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 11, "player": 0, "legal_count": 10, "index": 8, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40012, "turn": 11, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40012, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 12, "player": 1, "legal_count": 4, "index": 1, "action": {"kind": "play", "card": "Mobilize", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 40012, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 12, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 13, "player": 0, "legal_count": 15, "index": 5, "action": {"kind": "play", "card": "Mountain Drake", "source": "hand", "accelerate": false, "cost": {"energy": 9, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40012, "turn": 13, "player": 0, "legal_count": 5, "index": 4, "action": {"kind": "move", "target": 4, "destination": 1}}
+{"seed": 40012, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 13, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 14, "player": 1, "legal_count": 8, "index": 3, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": 1}}
+{"seed": 40012, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 4}}
+{"seed": 40012, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 6}}
+{"seed": 40012, "turn": 14, "player": 1, "legal_count": 4, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 15, "player": 0, "legal_count": 20, "index": 7, "action": {"kind": "play", "card": "Mountain Drake", "source": "hand", "accelerate": false, "cost": {"energy": 9, "domain": "Body", "power": 0, "any_power": 0}, "destination": 0}}
+{"seed": 40012, "turn": 15, "player": 0, "legal_count": 15, "index": 11, "action": {"kind": "play", "card": "Discipline", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Calm", "power": 0, "any_power": 0}, "target": 4}}
+{"seed": 40012, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 15, "player": 0, "legal_count": 8, "index": 0, "action": {"kind": "end"}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 9, "index": 2, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": 0}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "assign", "target": 7}}
+{"seed": 40012, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 8}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 5, "index": 1, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40012, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"terminated": true, "truncated": false, "winner": 0}

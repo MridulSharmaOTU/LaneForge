@@ -1,0 +1,17 @@
+{
+  "energy": 0,
+  "power": 0,
+  "might": 0,
+  "damage": 0,
+  "cards": 0,
+  "combat": 0,
+  "point_1": 0,
+  "point_2": 0,
+  "point_3": 0,
+  "point_4": 0,
+  "point_5": 0,
+  "point_6": 0,
+  "overcommit": 0,
+  "penultimate": 0,
+  "win": 100
+}

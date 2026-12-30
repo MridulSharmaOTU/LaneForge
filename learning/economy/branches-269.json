@@ -1,0 +1,114 @@
+{
+  "decks": [
+    "masteryi",
+    "missfortune"
+  ],
+  "deal": 2113,
+  "decision": 269,
+  "turn": 25,
+  "player": 0,
+  "recorded": 2,
+  "recorded_winner": 0,
+  "conditional_on": "Fixed deal and hidden zones. Only continuation policy samples vary.",
+  "seed": 50000,
+  "samples_per_action": 100,
+  "options": [
+    {
+      "index": 0,
+      "action": {
+        "kind": "end"
+      },
+      "policy_probability": 0.00010194499226597933,
+      "wins": 71,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.71,
+      "ci95": [
+        0.6146092505999206,
+        0.7898529302601586
+      ]
+    },
+    {
+      "index": 1,
+      "action": {
+        "kind": "move",
+        "target": 17,
+        "destination": 0
+      },
+      "policy_probability": 0.9982592856790083,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 2,
+      "action": {
+        "kind": "move",
+        "target": 17,
+        "destination": 1
+      },
+      "policy_probability": 1.5365230810518894e-05,
+      "wins": 82,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.82,
+      "ci95": [
+        0.7333246397578691,
+        0.8829986834574897
+      ]
+    },
+    {
+      "index": 3,
+      "action": {
+        "kind": "play",
+        "card": "Catalyst of Aeons",
+        "source": "hand",
+        "accelerate": false,
+        "cost": {
+          "energy": 4,
+          "domain": "Body",
+          "power": 0,
+          "any_power": 0
+        }
+      },
+      "policy_probability": 0.0007122469204207119,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 4,
+      "action": {
+        "kind": "play",
+        "card": "Confront",
+        "source": "hand",
+        "accelerate": false,
+        "cost": {
+          "energy": 2,
+          "domain": "Body",
+          "power": 0,
+          "any_power": 0
+        }
+      },
+      "policy_probability": 0.0009111571774945114,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "energy": 1,
+  "power": 1.5,
+  "might": 1,
+  "damage": 1,
+  "cards": 1,
+  "combat": 2,
+  "point_1": 1,
+  "point_2": 1,
+  "point_3": 1,
+  "point_4": 2,
+  "point_5": 2,
+  "point_6": 3,
+  "penultimate": 50,
+  "win": 100
+}

@@ -1,0 +1,2 @@
+# train.cmd installs the optional CUDA build of PyTorch separately on NVIDIA PCs.
+numpy==2.3.5

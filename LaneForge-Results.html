@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaneForge · Self-play results</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc989;--blue:#80d1ff;--muted:#b3c0d3;--line:#29394c}
+body{background:#0c111a;color:#e3edf9;max-width:1140px;margin:auto;padding:30px 22px 70px;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;gap:18px;align-items:baseline;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+header b{font: bold 25px Georgia,serif;text-transform:none;letter-spacing:0;color:#ffeed1}
+h1,h2,h3,strong{font: normal 28px/1.2 Georgia,serif;color:#fff3e0;margin:0}
+h1{font-size:clamp(30px,5vw,50px);margin:32px 0 10px}
+h2{margin:32px 0 12px}h3{font-size:21px}
+p{max-width:850px;color:var(--muted);margin:8px 0 16px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+article,.line,.scroll{background:#131c29;border:1px solid var(--line);border-radius:12px}
+article{padding:21px 23px;color:var(--muted);font-size:14px}
+.note{margin-top:7px;min-height:42px}strong{font-size:38px;color:var(--blue);margin-right:9px}
+article p{margin:10px 0 5px}
+summary{cursor:pointer;color:var(--gold);padding:10px 0 3px}
+details{margin-top:12px;border-top:1px solid var(--line)}
+.bar{display:grid;align-items:center;grid-template-columns:100px 1fr 70px;gap:8px;margin:8px 0}
+.bar b{text-align:right}
+.track{background:#26364b;position:relative;height:8px}.track:after{content:'';position:absolute;left:50%;width:1px;top:-3px;height:14px;background:#fff}.track i{display:block;height:100%;background:#4da3d9}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px 16px;text-align:right;white-space:nowrap}
+th{color:#b3c0d3;font-size:13px;background:#182436}td{border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+small{color:var(--muted);display:block}.up{color:var(--blue)}.down{color:#ffa58f}
+.line{padding:14px 18px}.line summary{padding:0}.line .scroll{margin-top:12px}
+@media(max-width:700px){body{padding:18px 14px 50px}section{grid-template-columns:1fr}.note{min-height:0}header{letter-spacing:.07em}article{padding:15px}td,th{padding:10px}.bar{font-size:12px;grid-template-columns:85px 1fr 52px}}
+</style></head>
+<body>
+<header><b>LaneForge</b> Origins · Self-play results</header>
+<h1>How often did the economy model win?</h1>
+<p>The model learned from 135,087 choices in 1,800 self-play games across six decks. Each comparison below uses 300 deals held out of training. We played each deal twice, switching which policy piloted each deck. The intervals treat those two games as a pair.</p>
+<section><article><h3>Before self-play</h3><div class="note">Same tactical preferences, with zero learned adjustment</div>
+          <p><strong>64.3%</strong> 386 of 600 wins</p>
+          Approx. 95% interval &nbsp; 61.0% – 67.6%
+          <details><summary>By deck and starting seat</summary>
+          <div class="bar">Annie<div class="track">
+              <i style="width:53.000%"></i></div>
+              <b>53/100</b></div><div class="bar">Kai’Sa<div class="track">
+              <i style="width:82.000%"></i></div>
+              <b>82/100</b></div><div class="bar">Master Yi<div class="track">
+              <i style="width:80.000%"></i></div>
+              <b>80/100</b></div><div class="bar">Miss Fortune<div class="track">
+              <i style="width:56.000%"></i></div>
+              <b>56/100</b></div><div class="bar">Sett<div class="track">
+              <i style="width:65.000%"></i></div>
+              <b>65/100</b></div><div class="bar">Yasuo<div class="track">
+              <i style="width:50.000%"></i></div>
+              <b>50/100</b></div>
+          <p>First 72.7% · Second 56.0%</p>
+          7,864 plays · 2,635 moves<br>
+          Active in 600/600 games · 0 timeouts
+          </details></article><article><h3>Original policies</h3><div class="note">Six original deck models, without the new tactical preferences</div>
+          <p><strong>71.3%</strong> 428 of 600 wins</p>
+          Approx. 95% interval &nbsp; 68.2% – 74.5%
+          <details><summary>By deck and starting seat</summary>
+          <div class="bar">Annie<div class="track">
+              <i style="width:64.000%"></i></div>
+              <b>64/100</b></div><div class="bar">Kai’Sa<div class="track">
+              <i style="width:86.000%"></i></div>
+              <b>86/100</b></div><div class="bar">Master Yi<div class="track">
+              <i style="width:82.000%"></i></div>
+              <b>82/100</b></div><div class="bar">Miss Fortune<div class="track">
+              <i style="width:65.000%"></i></div>
+              <b>65/100</b></div><div class="bar">Sett<div class="track">
+              <i style="width:72.000%"></i></div>
+              <b>72/100</b></div><div class="bar">Yasuo<div class="track">
+              <i style="width:59.000%"></i></div>
+              <b>59/100</b></div>
+          <p>First 75.3% · Second 67.3%</p>
+          7,812 plays · 2,603 moves<br>
+          Active in 600/600 games · 0 timeouts
+          </details></article><article><h3>Reduced spending</h3><div class="note">Same training with 20% of the energy and power rewards</div>
+          <p><strong>49.8%</strong> 299 of 600 wins</p>
+          Approx. 95% interval &nbsp; 46.5% – 53.2%
+          <details><summary>By deck and starting seat</summary>
+          <div class="bar">Annie<div class="track">
+              <i style="width:39.000%"></i></div>
+              <b>39/100</b></div><div class="bar">Kai’Sa<div class="track">
+              <i style="width:67.000%"></i></div>
+              <b>67/100</b></div><div class="bar">Master Yi<div class="track">
+              <i style="width:71.000%"></i></div>
+              <b>71/100</b></div><div class="bar">Miss Fortune<div class="track">
+              <i style="width:34.000%"></i></div>
+              <b>34/100</b></div><div class="bar">Sett<div class="track">
+              <i style="width:52.000%"></i></div>
+              <b>52/100</b></div><div class="bar">Yasuo<div class="track">
+              <i style="width:36.000%"></i></div>
+              <b>36/100</b></div>
+          <p>First 57.0% · Second 42.7%</p>
+          7,985 plays · 2,846 moves<br>
+          Active in 600/600 games · 0 timeouts
+          </details></article><article><h3>Wins only</h3><div class="note">Same training with only the match outcome rewarded</div>
+          <p><strong>47.2%</strong> 283 of 600 wins</p>
+          Approx. 95% interval &nbsp; 43.9% – 50.4%
+          <details><summary>By deck and starting seat</summary>
+          <div class="bar">Annie<div class="track">
+              <i style="width:35.000%"></i></div>
+              <b>35/100</b></div><div class="bar">Kai’Sa<div class="track">
+              <i style="width:64.000%"></i></div>
+              <b>64/100</b></div><div class="bar">Master Yi<div class="track">
+              <i style="width:71.000%"></i></div>
+              <b>71/100</b></div><div class="bar">Miss Fortune<div class="track">
+              <i style="width:32.000%"></i></div>
+              <b>32/100</b></div><div class="bar">Sett<div class="track">
+              <i style="width:48.000%"></i></div>
+              <b>48/100</b></div><div class="bar">Yasuo<div class="track">
+              <i style="width:33.000%"></i></div>
+              <b>33/100</b></div>
+          <p>First 54.0% · Second 40.3%</p>
+          7,841 plays · 2,658 moves<br>
+          Active in 600/600 games · 0 timeouts
+          </details></article></section>
+<p>The same deals were used for all four comparisons. The results show one training run per recipe. The intervals reflect variation between deals and omit variation across training runs. No professional matches were used.</p>
+<h2>Which play would the model choose?</h2>
+<p>These are probabilities of choosing specific actions in the original replays. The starting model already favors winning captures, efficient damage and stopping a winning hold. The last column measures the change from self-play in percentage points.</p>
+<div class="scroll"><table><thead><tr><th>Decision in the original viewer</th><th>Original</th><th>Before training</th><th>After training</th><th>Change</th></tr></thead><tbody><tr><td>Master Yi completes the immediate win<small>#269 ·
+        Master Yi vs Miss Fortune</small></td>
+        <td>13.43%</td><td>99.33%</td><td>99.65%</td>
+        <td class="up">+0.33</td></tr><tr><td>Bullet Time pays exactly 10 Power<small>#286 ·
+        Master Yi vs Miss Fortune</small></td>
+        <td>0.05%</td><td>93.07%</td><td>92.30%</td>
+        <td class="down">-0.76</td></tr><tr><td>Yasuo targets Qiyana through Deflect<small>#187 ·
+        Sett vs Yasuo</small></td>
+        <td>19.39%</td><td>82.60%</td><td>84.33%</td>
+        <td class="up">+1.74</td></tr><tr><td>Kai’Sa completes the immediate win<small>#192 ·
+        Annie vs Kai’Sa</small></td>
+        <td>46.14%</td><td>99.62%</td><td>99.82%</td>
+        <td class="up">+0.20</td></tr><tr><td>Yasuo completes the immediate win<small>#108 ·
+        Yasuo vs Sett</small></td>
+        <td>8.18%</td><td>98.81%</td><td>98.65%</td>
+        <td class="down">-0.16</td></tr><tr><td>Bullet Time pays zero on an empty field<small>#6 ·
+        Miss Fortune vs Yasuo</small></td>
+        <td>56.73%</td><td>98.98%</td><td>99.65%</td>
+        <td class="up">+0.68</td></tr></tbody></table></div>
+<h2>What if the player chose differently?</h2>
+<p>Open a decision to compare the outcomes. We forced each legal first choice, then sampled both players’ decisions 100 times with the trained model. The actual hidden hands and deck order stayed fixed. The intervals cover uncertainty from those samples alone. These results cannot establish the best move across unknown hands.</p>
+<details class="line"><summary>#269 · Master Yi
+          on turn 25</summary><div class="scroll"><table><thead><tr><th>Action</th>
+          <th>Model choice</th><th>Wins</th><th>95% interval</th></tr></thead>
+          <tbody><tr><td>End</td>
+              <td>0.01%</td>
+              <td>71/100</td>
+              <td>61.5% – 79.0%</td></tr><tr><td>Move Drake to field 0</td>
+              <td>99.83%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Move Drake to field 1 · recorded</td>
+              <td>0.00%</td>
+              <td>82/100</td>
+              <td>73.3% – 88.3%</td></tr><tr><td>Catalyst of Aeons</td>
+              <td>0.07%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Confront</td>
+              <td>0.09%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr></tbody></table></div></details><details class="line"><summary>#286 · Miss Fortune
+          on turn 26</summary><div class="scroll"><table><thead><tr><th>Action</th>
+          <th>Model choice</th><th>Wins</th><th>95% interval</th></tr></thead>
+          <tbody><tr><td>Pay 0 Power · recorded</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 1 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 2 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 3 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 4 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 5 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 6 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 7 Power</td>
+              <td>0.00%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 8 Power</td>
+              <td>0.01%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 9 Power</td>
+              <td>0.01%</td>
+              <td>0/100</td>
+              <td>0.0% – 3.7%</td></tr><tr><td>Pay 10 Power</td>
+              <td>92.30%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Pay 11 Power</td>
+              <td>7.10%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Pay 12 Power</td>
+              <td>0.56%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr></tbody></table></div></details><details class="line"><summary>#187 · Yasuo
+          on turn 12</summary><div class="scroll"><table><thead><tr><th>Action</th>
+          <th>Model choice</th><th>Wins</th><th>95% interval</th></tr></thead>
+          <tbody><tr><td>First Mate #6 · recorded</td>
+              <td>7.17%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Qiyana #9</td>
+              <td>84.33%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>First Mate #10</td>
+              <td>7.17%</td>
+              <td>100/100</td>
+              <td>96.3% – 100.0%</td></tr><tr><td>Yasuo, Remorseful</td>
+              <td>1.33%</td>
+              <td>99/100</td>
+              <td>94.6% – 99.8%</td></tr></tbody></table></div></details>
+</body></html>

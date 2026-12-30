@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LaneForge · Reward tuner</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" width="36" height="36" fill="currentColor" aria-hidden="true">
+      <path d="M22 1 34 15 30 20 22 10 14 20 10 15ZM3 12 20 32 20 42 3 21ZM41 12 24 32 24 42 41 21Z"/>
+      <path d="M22 16 27 22 22 28 17 22Z"/>
+    </svg>LaneForge
+  </div>
+  <h1>Reward tuner</h1>
+  <div id="match">
+    <select id="game" aria-label="Choose replay"></select>
+    <button id="reverse" title="Reverse matchup" aria-label="Reverse matchup">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>
+    </button>
+  </div>
+  <button id="help" aria-label="How scoring works">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18ZM12 16v-4m0-4v.2"/></svg>
+    <span>How it works</span>
+  </button>
+  <button id="export">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5"/></svg>
+    Save weights
+  </button>
+</header>
+<main>
+  <section id="history">
+    <div class="title">
+      <h2>Cumulative reward</h2>
+      <select id="scale" aria-label="Chart units">
+        <option value="total">All energy</option>
+        <option value="play">Before win bonuses</option>
+        <option value="train">Attributed return</option>
+      </select>
+    </div>
+    <div id="players"></div>
+    <div id="plot">
+      <svg id="chart" role="img" aria-label="Cumulative energy equivalents by turn for both decks"></svg>
+      <output id="tip" hidden></output>
+    </div>
+    <div class="context"><span id="result"></span><span id="goal"></span></div>
+    <div id="setups" aria-label="Jump to a penultimate point or excess payment"></div>
+  </section>
+  <section id="editor">
+    <div class="title">
+      <h2>Reward weights</h2>
+      <button id="reset" title="Restore the initial weights">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+        Reset
+      </button>
+    </div>
+    <div class="tabs" aria-label="Breakdown range">
+      <button id="whole">Full game</button>
+      <button id="oneTurn">Turn</button>
+      <button id="oneStep">Decision</button>
+    </div>
+    <div id="scope"></div>
+    <table aria-label="Reward components in energy equivalents">
+      <thead>
+        <tr><th>Component</th><th>Weight</th><th class="s0">P1</th><th class="s1">P2</th><th>Net</th></tr>
+      </thead>
+      <tbody id="weights"></tbody>
+      <tfoot>
+        <tr><th colspan="2">Energy total</th><td class="s0" id="first"></td><td class="s1" id="second"></td><td id="net"></td></tr>
+        <tr><th colspan="2">Attributed return</th><td class="s0" id="train0"></td><td class="s1" id="train1"></td><td>—</td></tr>
+      </tfoot>
+    </table>
+    <p id="status" role="status">Adjust a weight to rescore every replay. Actions and game results stay fixed.</p>
+  </section>
+  <section id="log">
+    <div class="title">
+      <h2>Decisions</h2>
+      <div class="nav">
+        <button id="prev" aria-label="Previous turn">‹</button>
+        <select id="turn" aria-label="Choose turn"></select>
+        <button id="next" aria-label="Next turn">›</button>
+      </div>
+      <form id="find">
+        <input type="number" min="1" id="jump" aria-label="Jump to decision" placeholder="# " required>
+        <button title="Jump to decision">Go</button>
+      </form>
+    </div>
+    <div class="entry cap"><span>#</span><span>Player &amp; action</span><span class="s0">P1</span><span class="s1">P2</span><span>Net</span></div>
+    <div id="entries"></div>
+    <p>Choose a row for its breakdown. Each decision includes all effects through the next choice.</p>
+  </section>
+</main>
+<dialog id="guide">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>How scoring works</h2>
+  <p>Pick a replay, a turn or a decision. Each contribution equals the signed quantity times its weight in energy. Net always subtracts the second deck from the first. Hover over a value to see the calculation.</p>
+  <p>The chart shows running totals through each turn. Click the chart or use the turn selector to inspect a turn. Each choice belongs to the turn when it was made. The last choice can include automatic events from the next turn.</p>
+  <h3>Resources and combat</h3>
+  <p>Energy and power count actual payments. Cards count net changes in hand after setup. Might counts changes in lasting strength across base and both fields after temporary effects expire. Damage counts useful marks on opposing units up to lethal and reverses when marks clear or units leave. Combat wins count separately.</p>
+  <h3>Points and winning</h3>
+  <p>Each weight applies to the same tier across games. Point labels change with the battlefields. Aspirant’s Climb extends the middle tiers. The Arena’s Greatest shifts the early tiers and gives no credit for free points.</p>
+  <p>Click a point below the chart to inspect the play. A single hold that wins on the player’s next turn earns setup credit. On an eight-point board, two holds or two conquests would already win from six. Those lines receive the win reward alone.</p>
+  <p>For a capture one point short, the first two energy equivalents keep their spending credit. Each excess unit costs the excess spending weight. This applies to payments in the opening chain and showdown, including Power at 1.5 each. Same-turn wins, decisive holds and control of both fields at handoff are exempt. Use an excess payment link to see its cost.</p>
+  <h3>Using your weights</h3>
+  <p>Attributed return shows how the completed game’s reward splits across decisions. Ordinary play contributes up to ±0.25 using a tanh curve. The result adds ±1. The chart assigns part of the win to its setup, up to 75%, using setup weight divided by win weight. This is a retrospective view. During training the setup strengthens credit for earlier decisions. Every later decision still sees the full value of winning.</p>
+  <p>Changing weights here only rescores existing games. Save the JSON file and run a new training session from the project folder.</p>
+  <code>python -m game.learn --config rewards.json --out runs/custom</code>
+</dialog>
+<noscript>Open this offline HTML in a browser with JavaScript enabled.</noscript>
+<script type="application/octet-stream" id="data">/*DATA*/</script>
+<script>
+(async () => {
+"use strict";
+const compressed = Uint8Array.from(atob(document.getElementById('data').textContent), c=>c.charCodeAt(0));
+const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const {games, weights} = await new Response(stream).json();
+/*JS*/
+})().catch(error => {
+  document.getElementById('status').textContent = 'Could not load this file. Open the complete HTML in a current browser.';
+  console.error(error);
+});
+</script>
+</body>
+</html>

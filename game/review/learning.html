@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaneForge · Self-play results</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc989;--blue:#80d1ff;--muted:#b3c0d3;--line:#29394c}
+body{background:#0c111a;color:#e3edf9;max-width:1140px;margin:auto;padding:30px 22px 70px;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;gap:18px;align-items:baseline;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+header b{font: bold 25px Georgia,serif;text-transform:none;letter-spacing:0;color:#ffeed1}
+h1,h2,h3,strong{font: normal 28px/1.2 Georgia,serif;color:#fff3e0;margin:0}
+h1{font-size:clamp(30px,5vw,50px);margin:32px 0 10px}
+h2{margin:32px 0 12px}h3{font-size:21px}
+p{max-width:850px;color:var(--muted);margin:8px 0 16px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+article,.line,.scroll{background:#131c29;border:1px solid var(--line);border-radius:12px}
+article{padding:21px 23px;color:var(--muted);font-size:14px}
+.note{margin-top:7px;min-height:42px}strong{font-size:38px;color:var(--blue);margin-right:9px}
+article p{margin:10px 0 5px}
+summary{cursor:pointer;color:var(--gold);padding:10px 0 3px}
+details{margin-top:12px;border-top:1px solid var(--line)}
+.bar{display:grid;align-items:center;grid-template-columns:100px 1fr 70px;gap:8px;margin:8px 0}
+.bar b{text-align:right}
+.track{background:#26364b;position:relative;height:8px}.track:after{content:'';position:absolute;left:50%;width:1px;top:-3px;height:14px;background:#fff}.track i{display:block;height:100%;background:#4da3d9}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px 16px;text-align:right;white-space:nowrap}
+th{color:#b3c0d3;font-size:13px;background:#182436}td{border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+small{color:var(--muted);display:block}.up{color:var(--blue)}.down{color:#ffa58f}
+.line{padding:14px 18px}.line summary{padding:0}.line .scroll{margin-top:12px}
+@media(max-width:700px){body{padding:18px 14px 50px}section{grid-template-columns:1fr}.note{min-height:0}header{letter-spacing:.07em}article{padding:15px}td,th{padding:10px}.bar{font-size:12px;grid-template-columns:85px 1fr 52px}}
+</style></head>
+<body>
+<header><b>LaneForge</b> Origins · Self-play results</header>
+<h1>How often did the economy model win?</h1>
+<p>The model learned from {{choices}} choices in {{games}} self-play games across six decks. Each comparison below uses {{deals}} deals held out of training. We played each deal twice, switching which policy piloted each deck. The intervals treat those two games as a pair.</p>
+<section>{{comparisons}}</section>
+<p>The same deals were used for all four comparisons. The results show one training run per recipe. The intervals reflect variation between deals and omit variation across training runs. No professional matches were used.</p>
+<h2>Which play would the model choose?</h2>
+<p>These are probabilities of choosing specific actions in the original replays. The starting model already favors winning captures, efficient damage and stopping a winning hold. The last column measures the change from self-play in percentage points.</p>
+<div class="scroll"><table><thead><tr><th>Decision in the original viewer</th><th>Original</th><th>Before training</th><th>After training</th><th>Change</th></tr></thead><tbody>{{probes}}</tbody></table></div>
+<h2>What if the player chose differently?</h2>
+<p>Open a decision to compare the outcomes. We forced each legal first choice, then sampled both players’ decisions {{samples}} times with the trained model. The actual hidden hands and deck order stayed fixed. The intervals cover uncertainty from those samples alone. These results cannot establish the best move across unknown hands.</p>
+{{branches}}
+</body></html>

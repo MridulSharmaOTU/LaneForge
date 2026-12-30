@@ -1,0 +1,172 @@
+{"decks": ["sett", "annie"], "seed": 40020, "max_steps": 3000}
+{"seed": 40020, "turn": 0, "player": 0, "legal_count": 11, "index": 4, "action": {"kind": "mulligan", "cards": ["Hidden Blade"]}}
+{"seed": 40020, "turn": 0, "player": 1, "legal_count": 11, "index": 5, "action": {"kind": "mulligan", "cards": ["Cleave", "Flash"]}}
+{"seed": 40020, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 1, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 1, "player": 0, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Pit Rookie", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Traveling Merchant", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "keep", "card": "Darius, Trifarian", "source": "Stacked Deck", "cards": ["Stacked Deck", "Darius, Trifarian", "Darius, Trifarian"]}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 6, "index": 5, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 5}}
+{"seed": 40020, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 10, "index": 9, "action": {"kind": "play", "card": "Sett, Kingpin", "source": "champion", "accelerate": false, "cost": {"energy": 4, "domain": "Order", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 1, "destination": 0}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Gust", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 40020, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 8, "index": 5, "action": {"kind": "play", "card": "Kai'Sa, Survivor", "source": "hand", "accelerate": true, "cost": {"energy": 5, "domain": "Fury", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 5, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "join", "target": 4, "destination": 0}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "discard", "card": "Darius, Trifarian", "source": "Traveling Merchant"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 8, "index": 5, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 4}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 9}}
+{"seed": 40020, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 5, "player": 0, "legal_count": 11, "index": 9, "action": {"kind": "play", "card": "Fiora, Victorious", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Order", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 5, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 19, "index": 16, "action": {"kind": "play", "card": "Sneaky Deckhand", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Chaos", "power": 0, "any_power": 0}, "destination": 1}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 10, "index": 9, "action": {"kind": "play", "card": "Ride the Wind", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 1, "any_power": 0}, "target": 6, "destination": 0}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 4, "index": 1, "action": {"kind": "move", "target": 2, "destination": -1}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "commit", "destination": -1}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "discard", "card": "Scrapheap", "source": "Traveling Merchant"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 4, "destination": -1}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "commit", "destination": -1}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 11, "index": 8, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 9}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 5, "index": 3, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 12}}
+{"seed": 40020, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 17, "index": 13, "action": {"kind": "play", "card": "Pit Rookie", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "target", "card": "Pit Rookie", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 3}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Flash", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 15, "index": 11, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 5}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 5, "index": 2, "action": {"kind": "move", "target": 5, "destination": 0}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 6}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 5}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 3, "destination": 1}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 11, "index": 8, "action": {"kind": "play", "card": "Traveling Merchant", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 10, "index": 5, "action": {"kind": "play", "card": "Pouty Poro", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 9, "index": 5, "action": {"kind": "play", "card": "Rebuke", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 2, "any_power": 0}, "target": 3}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 6, "index": 2, "action": {"kind": "move", "target": 4, "destination": 0}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 5}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 4}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 4, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "discard", "card": "Pouty Poro", "source": "Traveling Merchant"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "keep", "card": "Kai'Sa, Survivor", "source": "Stacked Deck", "cards": ["Void Seeker", "Kai'Sa, Survivor", "Flash"]}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 12, "index": 10, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 16}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 17}}
+{"seed": 40020, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 14, "index": 7, "action": {"kind": "play", "card": "Lee Sin, Centered", "source": "hand", "accelerate": true, "cost": {"energy": 7, "domain": "Body", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 5, "index": 2, "action": {"kind": "move", "target": 10, "destination": 0}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 40020, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 10}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 9, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 10, "index": 6, "action": {"kind": "play", "card": "Kai'Sa, Survivor", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 7, "index": 1, "action": {"kind": "move", "target": 8, "destination": 0}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "commit", "destination": 0}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "discard", "card": "Vi, Destructive", "source": "Traveling Merchant"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 10}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 9, "destination": 1}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 15, "index": 7, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 19}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "select_rune", "card": "Annie, Dark Child", "source": "", "rune_uid": 20}}
+{"seed": 40020, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 17, "index": 9, "action": {"kind": "play", "card": "Sett, Kingpin", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Order", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 15, "index": 8, "action": {"kind": "play", "card": "Kinkou Monk", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 7, "index": 0, "action": {"kind": "target", "card": "Kinkou Monk", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 5, "index": 2, "action": {"kind": "move", "target": 10, "destination": 0}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 8}}
+{"seed": 40020, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 10}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 7, "destination": 0}}
+{"seed": 40020, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 12, "index": 11, "action": {"kind": "play", "card": "Annie, Stubborn", "source": "champion", "accelerate": false, "cost": {"energy": 4, "domain": "Chaos", "power": 1, "any_power": 0}, "destination": 1}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 6, "index": 1, "action": {"kind": "target", "card": "Annie, Stubborn", "source": "trash", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "cards": ["Gust"]}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 14, "index": 5, "action": {"kind": "play", "card": "Pouty Poro", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": 1}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 14, "index": 10, "action": {"kind": "play", "card": "Gust", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 7}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 9, "index": 6, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 10}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "move", "target": 11, "destination": 0}}
+{"seed": 40020, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40020, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"terminated": true, "truncated": false, "winner": 1}

@@ -1,0 +1,109 @@
+{
+  "decks": [
+    "sett",
+    "yasuo"
+  ],
+  "deal": 2125,
+  "decision": 187,
+  "turn": 12,
+  "player": 1,
+  "recorded": 0,
+  "recorded_winner": 1,
+  "conditional_on": "Fixed deal and hidden zones. Only continuation policy samples vary.",
+  "seed": 50000,
+  "samples_per_action": 100,
+  "options": [
+    {
+      "index": 0,
+      "action": {
+        "kind": "target",
+        "card": "Yasuo, Remorseful",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 0
+        },
+        "target": 6
+      },
+      "policy_probability": 0.07168788042228062,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 1,
+      "action": {
+        "kind": "target",
+        "card": "Yasuo, Remorseful",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 1
+        },
+        "target": 9
+      },
+      "policy_probability": 0.8433371310715165,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 2,
+      "action": {
+        "kind": "target",
+        "card": "Yasuo, Remorseful",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 0
+        },
+        "target": 10
+      },
+      "policy_probability": 0.07168788042228062,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 3,
+      "action": {
+        "kind": "decline",
+        "card": "Yasuo, Remorseful",
+        "source": ""
+      },
+      "policy_probability": 0.013287108083922193,
+      "wins": 99,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.99,
+      "ci95": [
+        0.9455124752390653,
+        0.9982326134344527
+      ]
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "yi_win": {
+    "trace": "masteryi-vs-missfortune",
+    "decision": 269,
+    "turn": 25,
+    "actor": "masteryi",
+    "objective": "Win by moving one unit to an open battlefield and passing",
+    "legal_count": 5,
+    "recorded_action": {
+      "kind": "move",
+      "target": 17,
+      "destination": 1
+    },
+    "top_action": {
+      "kind": "move",
+      "target": 17,
+      "destination": 0
+    },
+    "top_probability": 0.9982592856790083,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "move",
+        "target": 17,
+        "destination": 0
+      }
+    ],
+    "preferred_probabilities": [
+      0.9982592856790083
+    ],
+    "preferred_probability": 0.9982592856790083,
+    "baseline_probability": 0.2796369647425438,
+    "delta": 0.7186223209364646,
+    "full_line_probability": 0.9965396868238799,
+    "baseline_full_line_probability": 0.13434050322883243
+  },
+  "bullet_time": {
+    "trace": "masteryi-vs-missfortune",
+    "decision": 286,
+    "turn": 26,
+    "actor": "missfortune",
+    "objective": "Break the opponent's hold through either Hourglass save",
+    "legal_count": 13,
+    "recorded_action": {
+      "kind": "pay",
+      "card": "Bullet Time",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 0
+      },
+      "destination": 1
+    },
+    "top_action": {
+      "kind": "pay",
+      "card": "Bullet Time",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 10
+      },
+      "destination": 1
+    },
+    "top_probability": 0.9230405820154098,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 10
+        },
+        "destination": 1
+      },
+      {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 11
+        },
+        "destination": 1
+      },
+      {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 12
+        },
+        "destination": 1
+      }
+    ],
+    "preferred_probabilities": [
+      0.9230405820154098,
+      0.07095570605506764,
+      0.005626232947565858
+    ],
+    "preferred_probability": 0.9996225210180434,
+    "baseline_probability": 0.0009653024686436981,
+    "delta": 0.9986572185493997,
+    "minimum_power": 10,
+    "minimum_power_probability": 0.9230405820154098,
+    "baseline_minimum_power_probability": 0.0005475776429145747
+  },
+  "yasuo_attack": {
+    "trace": "sett-vs-yasuo",
+    "decision": 187,
+    "turn": 12,
+    "actor": "yasuo",
+    "objective": "Conquer after the Yasuo trigger with both sides passing",
+    "legal_count": 4,
+    "recorded_action": {
+      "kind": "target",
+      "card": "Yasuo, Remorseful",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 0
+      },
+      "target": 6
+    },
+    "top_action": {
+      "kind": "target",
+      "card": "Yasuo, Remorseful",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 1
+      },
+      "target": 9
+    },
+    "top_probability": 0.8433371310715165,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "target",
+        "card": "Yasuo, Remorseful",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 1
+        },
+        "target": 9
+      }
+    ],
+    "preferred_probabilities": [
+      0.8433371310715165
+    ],
+    "preferred_probability": 0.8433371310715165,
+    "baseline_probability": 0.1939304527245278,
+    "delta": 0.6494066783469887
+  },
+  "kaisa_win": {
+    "trace": "annie-vs-kaisa",
+    "decision": 192,
+    "turn": 14,
+    "actor": "kaisa",
+    "objective": "Win by moving one unit to an open battlefield and passing",
+    "legal_count": 8,
+    "recorded_action": {
+      "kind": "move",
+      "target": 12,
+      "destination": 0
+    },
+    "top_action": {
+      "kind": "move",
+      "target": 12,
+      "destination": 1
+    },
+    "top_probability": 0.5080602541310772,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "move",
+        "target": 8,
+        "destination": 1
+      },
+      {
+        "kind": "move",
+        "target": 11,
+        "destination": 1
+      },
+      {
+        "kind": "move",
+        "target": 12,
+        "destination": 1
+      }
+    ],
+    "preferred_probabilities": [
+      0.17921620257359186,
+      0.31258707180902356,
+      0.5080602541310772
+    ],
+    "preferred_probability": 0.9998635285136926,
+    "baseline_probability": 0.8236954208139151,
+    "delta": 0.17616810769977753,
+    "full_line_probability": 0.9981908053837498,
+    "baseline_full_line_probability": 0.46136040254419514
+  },
+  "yasuo_win": {
+    "trace": "yasuo-vs-sett",
+    "decision": 108,
+    "turn": 11,
+    "actor": "yasuo",
+    "objective": "Win by moving one unit to an open battlefield and passing",
+    "legal_count": 25,
+    "recorded_action": {
+      "kind": "play",
+      "card": "Mindsplitter",
+      "source": "hand",
+      "accelerate": false,
+      "cost": {
+        "energy": 7,
+        "domain": "Chaos",
+        "power": 2,
+        "any_power": 0
+      },
+      "destination": -1
+    },
+    "top_action": {
+      "kind": "move",
+      "target": 8,
+      "destination": 0
+    },
+    "top_probability": 0.5340283690316807,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "move",
+        "target": 1,
+        "destination": 0
+      },
+      {
+        "kind": "move",
+        "target": 8,
+        "destination": 0
+      }
+    ],
+    "preferred_probabilities": [
+      0.4578850319202687,
+      0.5340283690316807
+    ],
+    "preferred_probability": 0.9919134009519495,
+    "baseline_probability": 0.16609146437879224,
+    "delta": 0.8258219365731572,
+    "full_line_probability": 0.9864924219149149,
+    "baseline_full_line_probability": 0.08175829045432412
+  },
+  "empty_bullet_time": {
+    "trace": "missfortune-vs-yasuo",
+    "decision": 6,
+    "turn": 1,
+    "actor": "missfortune",
+    "objective": "Spend no additional Power on an empty battlefield",
+    "legal_count": 3,
+    "recorded_action": {
+      "kind": "pay",
+      "card": "Bullet Time",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 0
+      },
+      "destination": 0
+    },
+    "top_action": {
+      "kind": "pay",
+      "card": "Bullet Time",
+      "source": "",
+      "accelerate": false,
+      "cost": {
+        "energy": 0,
+        "domain": "",
+        "power": 0,
+        "any_power": 0
+      },
+      "destination": 0
+    },
+    "top_probability": 0.9965423034864339,
+    "top_is_preferred": true,
+    "preferred_actions": [
+      {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 0
+        },
+        "destination": 0
+      }
+    ],
+    "preferred_probabilities": [
+      0.9965423034864339
+    ],
+    "preferred_probability": 0.9965423034864339,
+    "baseline_probability": 0.5672601704665177,
+    "delta": 0.42928213301991625
+  }
+}

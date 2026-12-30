@@ -350,7 +350,11 @@ class Duel:
             p.confront = False
             p.played = p.resolved = 0
             p.scored.clear()
-        self.emit("expire", None)
+        # Capture both boards before a single decision advances through the
+        # next beginning (including Sprite expiry or a new hold).
+        self.emit("expire", None, might=tuple(
+            sum(rules.might(self, u) for u in self._friendly(s)) for s in (0, 1)
+        ))
         self._empty_pools()
         self.repeat_expiration = bool(self.chain or self.triggers)
 

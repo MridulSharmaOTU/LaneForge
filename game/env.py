@@ -265,3 +265,28 @@ class RiftboundEnv:
         info = {"winner": winner, "points": tuple(p.points for p in self.game.players),
                 "steps": self.steps, "events": tuple(e.copy() for e in self.game.events)}
         return self.observe(), rewards, terminated, truncated, info
+
+
+class EconomyEnv(RiftboundEnv):
+    """Opt in to shaped returns. A conditional credit goes live only at victory."""
+
+    def __init__(self, *args, config=None, **kwargs):
+        from .rewards import load_config
+
+        super().__init__(*args, **kwargs)
+        self.weights = load_config(config)
+
+    def reset(self, seed=None):
+        from .rewards import Ledger, RewardStream
+
+        obs = super().reset(seed)
+        self.ledger = Ledger(obs["state"])
+        self.stream = RewardStream(self.weights)
+        return obs
+
+    def step(self, index):
+        obs, _, done, truncated, info = super().step(index)
+        pair = self.ledger.step(obs["state"], info["events"])
+        info["reward_units"] = tuple(d.copy() for d in pair)
+        info["confirmed_setup"] = self.ledger.confirmed
+        return obs, self.stream.step(pair), done, truncated, info

@@ -1,0 +1,342 @@
+{
+  "decks": [
+    "masteryi",
+    "missfortune"
+  ],
+  "deal": 2113,
+  "decision": 286,
+  "turn": 26,
+  "player": 1,
+  "recorded": 0,
+  "recorded_winner": 0,
+  "conditional_on": "Fixed deal and hidden zones. Only continuation policy samples vary.",
+  "seed": 50000,
+  "samples_per_action": 100,
+  "options": [
+    {
+      "index": 0,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 0
+        },
+        "destination": 1
+      },
+      "policy_probability": 2.6205747094979645e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 1,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 1
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.61424014738131e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 2,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 2
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.2460448889315975e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 3,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 3
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.1197107423262212e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 4,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 4
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.1046830830150406e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 5,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 5
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.1530004920341486e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 6,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 6
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.2452658446392852e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 7,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 7
+        },
+        "destination": 1
+      },
+      "policy_probability": 1.3733737585366812e-05,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 8,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 8
+        },
+        "destination": 1
+      },
+      "policy_probability": 0.00013525648438366845,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 9,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 9
+        },
+        "destination": 1
+      },
+      "policy_probability": 0.0001274535609094879,
+      "wins": 0,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ]
+    },
+    {
+      "index": 10,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 10
+        },
+        "destination": 1
+      },
+      "policy_probability": 0.9230405820154098,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 11,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 11
+        },
+        "destination": 1
+      },
+      "policy_probability": 0.07095570605506764,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    },
+    {
+      "index": 12,
+      "action": {
+        "kind": "pay",
+        "card": "Bullet Time",
+        "source": "",
+        "accelerate": false,
+        "cost": {
+          "energy": 0,
+          "domain": "",
+          "power": 0,
+          "any_power": 12
+        },
+        "destination": 1
+      },
+      "policy_probability": 0.005626232947565858,
+      "wins": 100,
+      "completed": 100,
+      "truncated": 0,
+      "win_rate": 1.0,
+      "ci95": [
+        0.963005192523998,
+        0.9999999999999998
+      ]
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "replays": [
+    {
+      "decks": [
+        "annie",
+        "kaisa"
+      ],
+      "battlefields": [
+        "The Arena's Greatest",
+        "Reaver's Row"
+      ],
+      "seed": 40000,
+      "attempts": 1,
+      "file": "annie-vs-kaisa.jsonl",
+      "winner": 1,
+      "scores": [
+        7,
+        9
+      ],
+      "turns": 16,
+      "decisions": 235,
+      "plays": [
+        16,
+        17
+      ],
+      "moves": [
+        3,
+        9
+      ]
+    },
+    {
+      "decks": [
+        "annie",
+        "masteryi"
+      ],
+      "battlefields": [
+        "The Arena's Greatest",
+        "Aspirant's Climb"
+      ],
+      "seed": 40001,
+      "attempts": 1,
+      "file": "annie-vs-masteryi.jsonl",
+      "winner": 1,
+      "scores": [
+        4,
+        9
+      ],
+      "turns": 14,
+      "decisions": 162,
+      "plays": [
+        15,
+        9
+      ],
+      "moves": [
+        3,
+        2
+      ]
+    },
+    {
+      "decks": [
+        "annie",
+        "missfortune"
+      ],
+      "battlefields": [
+        "The Arena's Greatest",
+        "Aspirant's Climb"
+      ],
+      "seed": 40002,
+      "attempts": 1,
+      "file": "annie-vs-missfortune.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        1
+      ],
+      "turns": 13,
+      "decisions": 195,
+      "plays": [
+        14,
+        10
+      ],
+      "moves": [
+        8,
+        2
+      ]
+    },
+    {
+      "decks": [
+        "annie",
+        "sett"
+      ],
+      "battlefields": [
+        "The Arena's Greatest",
+        "Grove of the God-Willow"
+      ],
+      "seed": 40003,
+      "attempts": 1,
+      "file": "annie-vs-sett.jsonl",
+      "winner": 1,
+      "scores": [
+        7,
+        8
+      ],
+      "turns": 18,
+      "decisions": 330,
+      "plays": [
+        25,
+        15
+      ],
+      "moves": [
+        8,
+        9
+      ]
+    },
+    {
+      "decks": [
+        "annie",
+        "yasuo"
+      ],
+      "battlefields": [
+        "The Arena's Greatest",
+        "Targon's Peak"
+      ],
+      "seed": 40004,
+      "attempts": 1,
+      "file": "annie-vs-yasuo.jsonl",
+      "winner": 1,
+      "scores": [
+        7,
+        9
+      ],
+      "turns": 16,
+      "decisions": 262,
+      "plays": [
+        23,
+        14
+      ],
+      "moves": [
+        4,
+        8
+      ]
+    },
+    {
+      "decks": [
+        "kaisa",
+        "annie"
+      ],
+      "battlefields": [
+        "Reaver's Row",
+        "The Arena's Greatest"
+      ],
+      "seed": 40005,
+      "attempts": 1,
+      "file": "kaisa-vs-annie.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        2
+      ],
+      "turns": 11,
+      "decisions": 128,
+      "plays": [
+        8,
+        12
+      ],
+      "moves": [
+        6,
+        4
+      ]
+    },
+    {
+      "decks": [
+        "kaisa",
+        "masteryi"
+      ],
+      "battlefields": [
+        "Reaver's Row",
+        "Aspirant's Climb"
+      ],
+      "seed": 40006,
+      "attempts": 1,
+      "file": "kaisa-vs-masteryi.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        2
+      ],
+      "turns": 13,
+      "decisions": 102,
+      "plays": [
+        13,
+        11
+      ],
+      "moves": [
+        3,
+        1
+      ]
+    },
+    {
+      "decks": [
+        "kaisa",
+        "missfortune"
+      ],
+      "battlefields": [
+        "Reaver's Row",
+        "Aspirant's Climb"
+      ],
+      "seed": 40037,
+      "attempts": 2,
+      "file": "kaisa-vs-missfortune.jsonl",
+      "winner": 1,
+      "scores": [
+        4,
+        9
+      ],
+      "turns": 18,
+      "decisions": 196,
+      "plays": [
+        18,
+        15
+      ],
+      "moves": [
+        5,
+        6
+      ]
+    },
+    {
+      "decks": [
+        "kaisa",
+        "sett"
+      ],
+      "battlefields": [
+        "Reaver's Row",
+        "Grove of the God-Willow"
+      ],
+      "seed": 40008,
+      "attempts": 1,
+      "file": "kaisa-vs-sett.jsonl",
+      "winner": 1,
+      "scores": [
+        4,
+        8
+      ],
+      "turns": 14,
+      "decisions": 200,
+      "plays": [
+        17,
+        13
+      ],
+      "moves": [
+        7,
+        5
+      ]
+    },
+    {
+      "decks": [
+        "kaisa",
+        "yasuo"
+      ],
+      "battlefields": [
+        "Reaver's Row",
+        "Targon's Peak"
+      ],
+      "seed": 40009,
+      "attempts": 1,
+      "file": "kaisa-vs-yasuo.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        2
+      ],
+      "turns": 13,
+      "decisions": 167,
+      "plays": [
+        13,
+        15
+      ],
+      "moves": [
+        5,
+        4
+      ]
+    },
+    {
+      "decks": [
+        "masteryi",
+        "annie"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "The Arena's Greatest"
+      ],
+      "seed": 40010,
+      "attempts": 1,
+      "file": "masteryi-vs-annie.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        5
+      ],
+      "turns": 13,
+      "decisions": 157,
+      "plays": [
+        11,
+        13
+      ],
+      "moves": [
+        1,
+        4
+      ]
+    },
+    {
+      "decks": [
+        "masteryi",
+        "kaisa"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Reaver's Row"
+      ],
+      "seed": 40011,
+      "attempts": 1,
+      "file": "masteryi-vs-kaisa.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        8
+      ],
+      "turns": 17,
+      "decisions": 126,
+      "plays": [
+        11,
+        15
+      ],
+      "moves": [
+        1,
+        10
+      ]
+    },
+    {
+      "decks": [
+        "masteryi",
+        "missfortune"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Aspirant's Climb"
+      ],
+      "seed": 40012,
+      "attempts": 1,
+      "file": "masteryi-vs-missfortune.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        1
+      ],
+      "turns": 17,
+      "decisions": 99,
+      "plays": [
+        8,
+        11
+      ],
+      "moves": [
+        4,
+        1
+      ]
+    },
+    {
+      "decks": [
+        "masteryi",
+        "sett"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Grove of the God-Willow"
+      ],
+      "seed": 40013,
+      "attempts": 1,
+      "file": "masteryi-vs-sett.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        2
+      ],
+      "turns": 15,
+      "decisions": 144,
+      "plays": [
+        14,
+        12
+      ],
+      "moves": [
+        3,
+        6
+      ]
+    },
+    {
+      "decks": [
+        "masteryi",
+        "yasuo"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Targon's Peak"
+      ],
+      "seed": 40014,
+      "attempts": 1,
+      "file": "masteryi-vs-yasuo.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        4
+      ],
+      "turns": 17,
+      "decisions": 154,
+      "plays": [
+        15,
+        16
+      ],
+      "moves": [
+        4,
+        2
+      ]
+    },
+    {
+      "decks": [
+        "missfortune",
+        "annie"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "The Arena's Greatest"
+      ],
+      "seed": 40045,
+      "attempts": 2,
+      "file": "missfortune-vs-annie.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        8
+      ],
+      "turns": 17,
+      "decisions": 230,
+      "plays": [
+        13,
+        16
+      ],
+      "moves": [
+        5,
+        5
+      ]
+    },
+    {
+      "decks": [
+        "missfortune",
+        "kaisa"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Reaver's Row"
+      ],
+      "seed": 40046,
+      "attempts": 2,
+      "file": "missfortune-vs-kaisa.jsonl",
+      "winner": 1,
+      "scores": [
+        2,
+        10
+      ],
+      "turns": 12,
+      "decisions": 91,
+      "plays": [
+        6,
+        7
+      ],
+      "moves": [
+        1,
+        8
+      ]
+    },
+    {
+      "decks": [
+        "missfortune",
+        "masteryi"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Aspirant's Climb"
+      ],
+      "seed": 40017,
+      "attempts": 1,
+      "file": "missfortune-vs-masteryi.jsonl",
+      "winner": 1,
+      "scores": [
+        1,
+        10
+      ],
+      "turns": 16,
+      "decisions": 107,
+      "plays": [
+        11,
+        7
+      ],
+      "moves": [
+        3,
+        3
+      ]
+    },
+    {
+      "decks": [
+        "missfortune",
+        "sett"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Grove of the God-Willow"
+      ],
+      "seed": 40018,
+      "attempts": 1,
+      "file": "missfortune-vs-sett.jsonl",
+      "winner": 1,
+      "scores": [
+        4,
+        9
+      ],
+      "turns": 18,
+      "decisions": 207,
+      "plays": [
+        14,
+        16
+      ],
+      "moves": [
+        2,
+        6
+      ]
+    },
+    {
+      "decks": [
+        "missfortune",
+        "yasuo"
+      ],
+      "battlefields": [
+        "Aspirant's Climb",
+        "Targon's Peak"
+      ],
+      "seed": 40019,
+      "attempts": 1,
+      "file": "missfortune-vs-yasuo.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        4
+      ],
+      "turns": 19,
+      "decisions": 240,
+      "plays": [
+        13,
+        19
+      ],
+      "moves": [
+        5,
+        8
+      ]
+    },
+    {
+      "decks": [
+        "sett",
+        "annie"
+      ],
+      "battlefields": [
+        "Grove of the God-Willow",
+        "The Arena's Greatest"
+      ],
+      "seed": 40020,
+      "attempts": 1,
+      "file": "sett-vs-annie.jsonl",
+      "winner": 1,
+      "scores": [
+        5,
+        8
+      ],
+      "turns": 12,
+      "decisions": 170,
+      "plays": [
+        8,
+        17
+      ],
+      "moves": [
+        6,
+        8
+      ]
+    },
+    {
+      "decks": [
+        "sett",
+        "kaisa"
+      ],
+      "battlefields": [
+        "Grove of the God-Willow",
+        "Reaver's Row"
+      ],
+      "seed": 40021,
+      "attempts": 1,
+      "file": "sett-vs-kaisa.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        3
+      ],
+      "turns": 11,
+      "decisions": 121,
+      "plays": [
+        10,
+        11
+      ],
+      "moves": [
+        5,
+        3
+      ]
+    },
+    {
+      "decks": [
+        "sett",
+        "masteryi"
+      ],
+      "battlefields": [
+        "Grove of the God-Willow",
+        "Aspirant's Climb"
+      ],
+      "seed": 40022,
+      "attempts": 1,
+      "file": "sett-vs-masteryi.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        2
+      ],
+      "turns": 17,
+      "decisions": 179,
+      "plays": [
+        16,
+        17
+      ],
+      "moves": [
+        2,
+        5
+      ]
+    },
+    {
+      "decks": [
+        "sett",
+        "missfortune"
+      ],
+      "battlefields": [
+        "Grove of the God-Willow",
+        "Aspirant's Climb"
+      ],
+      "seed": 40023,
+      "attempts": 1,
+      "file": "sett-vs-missfortune.jsonl",
+      "winner": 1,
+      "scores": [
+        7,
+        10
+      ],
+      "turns": 20,
+      "decisions": 226,
+      "plays": [
+        16,
+        13
+      ],
+      "moves": [
+        8,
+        5
+      ]
+    },
+    {
+      "decks": [
+        "sett",
+        "yasuo"
+      ],
+      "battlefields": [
+        "Grove of the God-Willow",
+        "Targon's Peak"
+      ],
+      "seed": 40024,
+      "attempts": 1,
+      "file": "sett-vs-yasuo.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        5
+      ],
+      "turns": 15,
+      "decisions": 200,
+      "plays": [
+        15,
+        17
+      ],
+      "moves": [
+        4,
+        7
+      ]
+    },
+    {
+      "decks": [
+        "yasuo",
+        "annie"
+      ],
+      "battlefields": [
+        "Targon's Peak",
+        "The Arena's Greatest"
+      ],
+      "seed": 40025,
+      "attempts": 1,
+      "file": "yasuo-vs-annie.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        7
+      ],
+      "turns": 15,
+      "decisions": 231,
+      "plays": [
+        16,
+        15
+      ],
+      "moves": [
+        9,
+        4
+      ]
+    },
+    {
+      "decks": [
+        "yasuo",
+        "kaisa"
+      ],
+      "battlefields": [
+        "Targon's Peak",
+        "Reaver's Row"
+      ],
+      "seed": 40026,
+      "attempts": 1,
+      "file": "yasuo-vs-kaisa.jsonl",
+      "winner": 0,
+      "scores": [
+        8,
+        5
+      ],
+      "turns": 13,
+      "decisions": 174,
+      "plays": [
+        14,
+        14
+      ],
+      "moves": [
+        4,
+        11
+      ]
+    },
+    {
+      "decks": [
+        "yasuo",
+        "masteryi"
+      ],
+      "battlefields": [
+        "Targon's Peak",
+        "Aspirant's Climb"
+      ],
+      "seed": 40027,
+      "attempts": 1,
+      "file": "yasuo-vs-masteryi.jsonl",
+      "winner": 0,
+      "scores": [
+        10,
+        0
+      ],
+      "turns": 13,
+      "decisions": 105,
+      "plays": [
+        12,
+        11
+      ],
+      "moves": [
+        5,
+        3
+      ]
+    },
+    {
+      "decks": [
+        "yasuo",
+        "missfortune"
+      ],
+      "battlefields": [
+        "Targon's Peak",
+        "Aspirant's Climb"
+      ],
+      "seed": 40028,
+      "attempts": 1,
+      "file": "yasuo-vs-missfortune.jsonl",
+      "winner": 0,
+      "scores": [
+        9,
+        4
+      ],
+      "turns": 15,
+      "decisions": 206,
+      "plays": [
+        20,
+        12
+      ],
+      "moves": [
+        8,
+        2
+      ]
+    },
+    {
+      "decks": [
+        "yasuo",
+        "sett"
+      ],
+      "battlefields": [
+        "Targon's Peak",
+        "Grove of the God-Willow"
+      ],
+      "seed": 40029,
+      "attempts": 1,
+      "file": "yasuo-vs-sett.jsonl",
+      "winner": 1,
+      "scores": [
+        7,
+        8
+      ],
+      "turns": 16,
+      "decisions": 198,
+      "plays": [
+        20,
+        15
+      ],
+      "moves": [
+        7,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+LaneForge  |  Windows 10 and 11, 64-bit
+
+1. Extract the whole ZIP to a writable local folder.
+2. Double-click train.cmd. To start it in PowerShell from that folder, run
+
+   .\train.cmd
+
+Keep the window open and the PC plugged in. First launch needs internet
+and several GB of free space. The launcher sets up private copies of Python,
+NumPy and, for NVIDIA systems, the CUDA build of PyTorch. Watch for the
+training device and the first round in the console.
+
+Optional GPU test before training
+
+   .\train.cmd --check-gpu
+
+Look for your RTX 4070 and "GPU check passed". This tests a real CUDA
+training update on a temporary model. It exits without saving a checkpoint.
+To require CUDA for the full session, run .\train.cmd --device cuda
+
+To continue the bundled 1,800-game trial with the new scoring and require
+CUDA, use .\train.cmd --continue-trial --device cuda instead. Repeat the
+same command to resume. In this mode, all output goes to runs\hold-trial.
+
+Open LaneForge-Point-Examples.html to inspect the new scoring rule.
+The buttons below the chart jump directly to the relevant decisions.
+
+The default session lasts eight hours after setup. The final checks and
+replay export take a little longer. Press Ctrl+C once to save early.
+Rerun the same command in the same folder to continue for another session.
+
+In the morning, open runs\overnight\morning\review.html for the new games.
+The newest trained model is runs\overnight\policy.npz. The strongest
+checkpoint on the validation deals is runs\overnight\best.npz.
+
+More options and troubleshooting are in OVERNIGHT.md.

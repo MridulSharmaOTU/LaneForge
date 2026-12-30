@@ -150,14 +150,16 @@ def _verify(obs, action, after, events):
             raise AssertionError("Moving unit did not exhaust at the chosen destination")
 
 
-def _episode(env, policy, seed):
+def _episode(env, policy, seed, *, rngs=None):
     obs = env.reset(seed=seed)
-    rng = Random(f"policy/{seed}")  # Identical stream to game.train evaluation.
+    if rngs is None:
+        # Default audits share the same sampling stream as game.train.
+        rngs = (Random(f"policy/{seed}"),) * 2
     seats = (Counter(), Counter())
     scored = set()
     while True:
         model = policy[obs["player"]] if isinstance(policy, tuple) else policy
-        index = _decline(obs) if model is None else model.choose(obs, rng)
+        index = _decline(obs) if model is None else model.choose(obs, rngs[obs["player"]])
         after, _, terminated, truncated, info = env.step(index)
         action = obs["actions"][index]
         if env.debug:

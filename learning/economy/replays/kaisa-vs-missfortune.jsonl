@@ -1,0 +1,198 @@
+{"decks": ["kaisa", "missfortune"], "seed": 40037, "max_steps": 3000}
+{"seed": 40037, "turn": 0, "player": 0, "legal_count": 8, "index": 7, "action": {"kind": "mulligan", "cards": ["Void Seeker", "Void Seeker"]}}
+{"seed": 40037, "turn": 0, "player": 1, "legal_count": 11, "index": 2, "action": {"kind": "mulligan", "cards": ["Fight or Flight"]}}
+{"seed": 40037, "turn": 1, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Ravenbloom Student", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 2, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40037, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 2, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "keep", "card": "Deadbloom Predator", "source": "Stacked Deck", "cards": ["Deadbloom Predator", "Bullet Time", "Stacked Deck"]}}
+{"seed": 40037, "turn": 2, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 6, "index": 5, "action": {"kind": "play", "card": "Kai'Sa, Survivor", "source": "champion", "accelerate": false, "cost": {"energy": 4, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 1, "destination": 1}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 3, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Gust", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 40037, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 4, "player": 1, "legal_count": 5, "index": 1, "action": {"kind": "play", "card": "Catalyst of Aeons", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 40037, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 4, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 7, "index": 5, "action": {"kind": "play", "card": "Darius, Trifarian", "source": "hand", "accelerate": false, "cost": {"energy": 5, "domain": "Fury", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Retreat", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Mind", "power": 0, "any_power": 0}, "target": 3}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 8, "index": 1, "action": {"kind": "play", "card": "Mindsplitter", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Chaos", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 7, "index": 5, "action": {"kind": "discard", "card": "Darius, Trifarian", "source": "Mindsplitter", "cards": ["Icathian Rain", "Thousand-Tailed Watcher", "Falling Star", "Ravenbloom Student", "Void Seeker", "Darius, Trifarian", "Cleave"]}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 6, "index": 1, "action": {"kind": "play", "card": "Ride the Wind", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 1, "any_power": 0}, "target": 4, "destination": 0}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "decline", "card": "Reaver's Row", "source": ""}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 4}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 4}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 4, "destination": 1}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 8, "index": 1, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4, "extra": [4]}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4, "extra": [4, 4]}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4, "extra": [4, 4, 4]}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4, "extra": [4, 4, 4, 4]}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "play", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 4, "extra": [4, 4, 4, 4, 4]}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Miss Fortune, Captain", "source": "champion", "accelerate": true, "cost": {"energy": 6, "domain": "Body", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 5, "index": 4, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 5}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "move", "target": 5, "destination": 1}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 12, "index": 7, "action": {"kind": "target", "card": "Miss Fortune, Captain", "source": "rune", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "rune_uid": 9}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Cleave", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Fury", "power": 0, "any_power": 0}, "target": 5}}
+{"seed": 40037, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 8, "index": 4, "action": {"kind": "play", "card": "Ravenbloom Student", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 6, "index": 3, "action": {"kind": "play", "card": "Void Seeker", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Fury", "power": 1, "any_power": 0}, "target": 5}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 6, "index": 5, "action": {"kind": "play", "card": "Hextech Ray", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Fury", "power": 1, "any_power": 0}, "target": 5}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "Cleave", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Fury", "power": 0, "any_power": 0}, "target": 6}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 10, "player": 1, "legal_count": 5, "index": 1, "action": {"kind": "play", "card": "Deadbloom Predator", "source": "hand", "accelerate": false, "cost": {"energy": 8, "domain": "Body", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 10, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 7}}
+{"seed": 40037, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 10, "index": 4, "action": {"kind": "play", "card": "Thousand-Tailed Watcher", "source": "hand", "accelerate": true, "cost": {"energy": 8, "domain": "Mind", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "Retreat", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Mind", "power": 0, "any_power": 0}, "target": 8}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 6, "destination": 0}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 11, "index": 8, "action": {"kind": "play", "card": "Mindsplitter", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Chaos", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Gust", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 6}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "discard", "card": "Thousand-Tailed Watcher", "source": "Mindsplitter", "cards": ["Falling Star", "Icathian Rain", "Thousand-Tailed Watcher", "Ravenbloom Student"]}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 5, "index": 3, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 7}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 7, "destination": 0}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 12, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 7, "index": 4, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 1}, "target": 9, "extra": [7]}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 1}, "target": 9, "extra": [7, 9]}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 2}, "target": 9, "extra": [7, 9, 7]}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 3}, "target": 9, "extra": [7, 9, 7, 7]}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 3}, "target": 9, "extra": [7, 9, 7, 7, 9]}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 5, "index": 4, "action": {"kind": "play", "card": "Hextech Ray", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Fury", "power": 1, "any_power": 1}, "target": 7}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 13, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "Ravenbloom Student", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 13, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 9, "index": 7, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 7, "index": 3, "action": {"kind": "play", "card": "Mobilize", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 6, "index": 3, "action": {"kind": "play", "card": "Primal Strength", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 1, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 4, "index": 1, "action": {"kind": "move", "target": 9, "destination": 0}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "recycle", "card": "Falling Star", "source": "Sabotage", "cards": ["Falling Star"]}}
+{"seed": 40037, "turn": 14, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 5, "index": 3, "action": {"kind": "play", "card": "Stupefy", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Mind", "power": 0, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 4, "index": 3, "action": {"kind": "play", "card": "Pouty Poro", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 10, "destination": 1}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 15, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 9, "index": 5, "action": {"kind": "play", "card": "Sabotage", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Body", "power": 1, "any_power": 0}}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 8, "index": 4, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "target": 10}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 5, "index": 2, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 9, "destination": 1}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 16, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 17, "player": 0, "legal_count": 6, "index": 5, "action": {"kind": "play", "card": "Noxus Hopeful", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40037, "turn": 17, "player": 0, "legal_count": 5, "index": 1, "action": {"kind": "move", "target": 10, "destination": 0}}
+{"seed": 40037, "turn": 17, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "join", "target": 11, "destination": 0}}
+{"seed": 40037, "turn": 17, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 17, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 17, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 7, "index": 2, "action": {"kind": "play", "card": "Catalyst of Aeons", "source": "hand", "accelerate": false, "cost": {"energy": 4, "domain": "Body", "power": 0, "any_power": 0}}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 6, "index": 2, "action": {"kind": "activate", "card": "Miss Fortune, Bounty Hunter", "source": "legend", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 9}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 9, "destination": 0}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "target", "card": "Reaver's Row", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 10}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40037, "turn": 18, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 11}}
+{"seed": 40037, "turn": 18, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 9}}
+{"terminated": true, "truncated": false, "winner": 1}

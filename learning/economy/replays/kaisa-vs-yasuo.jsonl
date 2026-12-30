@@ -1,0 +1,169 @@
+{"decks": ["kaisa", "yasuo"], "seed": 40009, "max_steps": 3000}
+{"seed": 40009, "turn": 0, "player": 0, "legal_count": 11, "index": 1, "action": {"kind": "mulligan", "cards": ["Cleave"]}}
+{"seed": 40009, "turn": 0, "player": 1, "legal_count": 11, "index": 0, "action": {"kind": "mulligan", "cards": []}}
+{"seed": 40009, "turn": 1, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Ravenbloom Student", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 1, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 2, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "play", "card": "Traveling Merchant", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 2, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40009, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 2, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 2, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "keep", "card": "Tideturner", "source": "Stacked Deck", "cards": ["Tideturner", "Scrapheap", "Defy"]}}
+{"seed": 40009, "turn": 2, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 8, "index": 5, "action": {"kind": "play", "card": "Stupefy", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Mind", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Retreat", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Mind", "power": 0, "any_power": 0}, "target": 1}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Pouty Poro", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 3, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 4, "player": 1, "legal_count": 8, "index": 3, "action": {"kind": "play", "card": "Scrapheap", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40009, "turn": 4, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 4, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 4, "player": 1, "legal_count": 7, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 12, "index": 11, "action": {"kind": "play", "card": "Kai'Sa, Survivor", "source": "champion", "accelerate": true, "cost": {"energy": 5, "domain": "Fury", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 7, "index": 3, "action": {"kind": "move", "target": 3, "destination": 1}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "join", "target": 5, "destination": 1}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "play", "card": "Fight or Flight", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 1}, "target": 3}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "order", "card": "Kai'Sa, Survivor", "source": "0", "target": 5}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 7, "index": 3, "action": {"kind": "play", "card": "Legion Rearguard", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 11, "index": 5, "action": {"kind": "select_rune", "card": "Targon's Peak", "source": "", "rune_uid": 11}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "select_rune", "card": "Targon's Peak", "source": "", "rune_uid": 12}}
+{"seed": 40009, "turn": 5, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 5, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 8, "index": 5, "action": {"kind": "play", "card": "Yasuo, Remorseful", "source": "champion", "accelerate": false, "cost": {"energy": 6, "domain": "Calm", "power": 2, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "move", "target": 2, "destination": 0}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 4, "index": 0, "action": {"kind": "discard", "card": "Mindsplitter", "source": "Traveling Merchant"}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 6, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 6, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 19, "index": 13, "action": {"kind": "play", "card": "Darius, Trifarian", "source": "hand", "accelerate": false, "cost": {"energy": 5, "domain": "Fury", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 12, "index": 3, "action": {"kind": "move", "target": 6, "destination": 0}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "target", "card": "Reaver's Row", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 5, "index": 3, "action": {"kind": "discard", "card": "Mindsplitter", "source": "Traveling Merchant"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 13, "index": 4, "action": {"kind": "play", "card": "Lecturing Yordle", "source": "hand", "accelerate": false, "cost": {"energy": 3, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "order", "card": "Darius, Trifarian", "source": "1", "target": 8}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 6, "index": 4, "action": {"kind": "move", "target": 3, "destination": 1}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "join", "target": 8, "destination": 1}}
+{"seed": 40009, "turn": 7, "player": 0, "legal_count": 2, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 24, "index": 2, "action": {"kind": "move", "target": 7, "destination": 0}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "target", "card": "Yasuo, Remorseful", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 6}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "decline", "card": "Reaver's Row", "source": ""}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 25, "index": 19, "action": {"kind": "play", "card": "Clockwork Keeper", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Calm", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 28, "index": 16, "action": {"kind": "play", "card": "Discipline", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Calm", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 21, "index": 7, "action": {"kind": "play", "card": "Zhonya's Hourglass", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Calm", "power": 0, "any_power": 0}}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 4, "index": 3, "action": {"kind": "hide", "card": "Tideturner", "source": "hand", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 1}, "destination": 0}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 2, "destination": 1}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 4, "index": 0, "action": {"kind": "discard", "card": "Rhasa the Sunderer", "source": "Traveling Merchant"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "assign", "target": 3}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "assign", "target": 8}}
+{"seed": 40009, "turn": 8, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 2}}
+{"seed": 40009, "turn": 8, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 26, "index": 10, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 6, "index": 0, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10, "extra": [2]}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 6, "index": 2, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10, "extra": [2, 7]}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 6, "index": 2, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10, "extra": [2, 7, 7]}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 6, "index": 2, "action": {"kind": "aim", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10, "extra": [2, 7, 7, 7]}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 6, "index": 2, "action": {"kind": "play", "card": "Icathian Rain", "source": "hand", "accelerate": false, "cost": {"energy": 7, "domain": "Fury|Mind", "power": 3, "any_power": 0}, "target": 10, "extra": [2, 7, 7, 7, 7]}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "play", "card": "Tideturner", "source": "hidden", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "destination": 0}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "target", "card": "Tideturner", "source": "", "accelerate": false, "cost": {"energy": 0, "domain": "", "power": 0, "any_power": 0}, "target": 2}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 4, "index": 2, "action": {"kind": "discard", "card": "Tideturner", "source": "Traveling Merchant"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 15, "index": 3, "action": {"kind": "move", "target": 9, "destination": 0}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 4, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 16, "index": 6, "action": {"kind": "play", "card": "Noxus Hopeful", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 9, "player": 0, "legal_count": 3, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 16, "index": 9, "action": {"kind": "play", "card": "Charm", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Calm", "power": 1, "any_power": 0}, "target": 13, "destination": 0}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "play", "card": "En Garde", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Calm", "power": 0, "any_power": 0}, "target": 12}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 7, "index": 4, "action": {"kind": "play", "card": "Clockwork Keeper", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Calm", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 8, "index": 3, "action": {"kind": "play", "card": "Stacked Deck", "source": "hand", "accelerate": false, "cost": {"energy": 1, "domain": "Chaos", "power": 0, "any_power": 0}}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 2, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 3, "index": 0, "action": {"kind": "keep", "card": "Traveling Merchant", "source": "Stacked Deck", "cards": ["Traveling Merchant", "Wielder of Water", "Gust"]}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 3, "index": 2, "action": {"kind": "move", "target": 12, "destination": 1}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "assign", "target": 8}}
+{"seed": 40009, "turn": 10, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 12}}
+{"seed": 40009, "turn": 10, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 23, "index": 20, "action": {"kind": "play", "card": "Darius, Trifarian", "source": "hand", "accelerate": false, "cost": {"energy": 5, "domain": "Fury", "power": 1, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 21, "index": 15, "action": {"kind": "aim", "card": "Falling Star", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 2, "any_power": 0}, "target": 14}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 6, "index": 4, "action": {"kind": "play", "card": "Falling Star", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Fury", "power": 2, "any_power": 0}, "target": 14, "extra": [14]}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "order", "card": "Darius, Trifarian", "source": "1", "target": 15}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 14, "index": 7, "action": {"kind": "play", "card": "Ravenbloom Student", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Mind", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 7, "index": 6, "action": {"kind": "move", "target": 15, "destination": 1}}
+{"seed": 40009, "turn": 11, "player": 0, "legal_count": 5, "index": 0, "action": {"kind": "end"}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 7, "index": 1, "action": {"kind": "play", "card": "Traveling Merchant", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 0, "any_power": 0}, "destination": -1}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 8, "index": 4, "action": {"kind": "play", "card": "Rebuke", "source": "hand", "accelerate": false, "cost": {"energy": 2, "domain": "Chaos", "power": 2, "any_power": 0}, "target": 13}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 3, "index": 1, "action": {"kind": "activate", "card": "Yasuo, Unforgiven", "source": "legend", "accelerate": false, "cost": {"energy": 2, "domain": "", "power": 0, "any_power": 0}, "target": 17, "destination": 0}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 2, "index": 1, "action": {"kind": "discard", "card": "Mindsplitter", "source": "Traveling Merchant"}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 2, "index": 1, "action": {"kind": "decline", "card": "Reaver's Row", "source": ""}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "pass"}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 9}}
+{"seed": 40009, "turn": 12, "player": 0, "legal_count": 1, "index": 0, "action": {"kind": "assign", "target": 17}}
+{"seed": 40009, "turn": 12, "player": 1, "legal_count": 1, "index": 0, "action": {"kind": "end"}}
+{"terminated": true, "truncated": false, "winner": 0}
