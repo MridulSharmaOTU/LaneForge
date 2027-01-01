@@ -91,6 +91,10 @@ class DeckTests(unittest.TestCase):
 
     def test_unimplemented_reserve_battlefields_cannot_be_selected(self):
         deck = load_deck("annie")
+        validate_deck(replace(deck, fixed=False))
+        validate_deck(replace(deck, battlefields=deck.battlefields[::-1]))
+        deck = replace(deck, battlefields=deck.battlefields[:2] + ("Altar to Unity",))
+        validate_deck(deck)
         with self.assertRaisesRegex(ValueError, "boolean"):
             validate_deck(replace(deck, fixed=1))
         with self.assertRaisesRegex(ValueError, "Unsupported"):

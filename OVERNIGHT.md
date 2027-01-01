@@ -1,9 +1,11 @@
 # Overnight training on Windows
 
-Extract the entire ZIP to a local folder you can write to, such as a short path in your user directory. In File Explorer, open the extracted folder, type `powershell` in the address bar and press Enter. Run one command or double-click **train.cmd**.
+This guide covers the earlier BO1 experiment. For continuous best-of-three training with `train.cmd`, use [the Phase 2 guide](PHASE2.md).
+
+Extract the entire ZIP to a local folder you can write to, such as a short path in your user directory. In File Explorer, open the extracted folder, type `powershell` in the address bar and press Enter. Run one command or double-click **train-bo1.cmd**.
 
 ```powershell
-.\train.cmd
+.\train-bo1.cmd
 ```
 
 The console prints the selected training device, worker count, games per second and time remaining. Wait for the first completed round to confirm startup. Keep the console open. The launcher requests that Windows stay awake while training. The monitor can turn off. Manual sleep, closing a laptop lid, shutting down or a Windows restart can interrupt the run.
@@ -14,12 +16,12 @@ The following commands are optional. The first checks whether the NVIDIA driver 
 
 ```powershell
 nvidia-smi
-.\train.cmd --check-gpu
+.\train-bo1.cmd --check-gpu
 ```
 
 Expect the name **NVIDIA GeForce RTX 4070**, the installed PyTorch and CUDA versions, available hardware capacity in GiB, and **GPU check passed**. The CUDA version shown by the driver can differ from the one PyTorch uses. A driver listing alone cannot confirm that PyTorch can train.
 
-Use `.\train.cmd --device cuda` to start the overnight run and stop on any GPU failure. A console line with **CUDA  round** confirms a completed update. The `device` field in `runs\overnight\status.json` records the most recent training device. Normal `.\train.cmd` allows CPU fallback. To watch usage, run `nvidia-smi -l 2` in a separate PowerShell window. Expect mostly CPU activity between brief GPU updates.
+Use `.\train-bo1.cmd --device cuda` to start the overnight run and stop on any GPU failure. A console line with **CUDA  round** confirms a completed update. The `device` field in `runs\overnight\status.json` records the most recent training device. Normal `.\train-bo1.cmd` allows CPU fallback. To watch usage, run `nvidia-smi -l 2` in a separate PowerShell window. Expect mostly CPU activity between brief GPU updates.
 
 ## First launch
 
@@ -33,12 +35,12 @@ If CUDA setup or an update fails in automatic mode, a console message identifies
 
 The first run starts from [the economy model](learning/economy/policy.npz) trained on the six lists. It trains with the [revised reward schedule](LEARNING.md), including the decisive hold test and the excess spending adjustment. The supplied starting policy predates this change. No pro data is used. Overnight training uses a fresh Adam optimizer with learning rate 0.0002, three epochs per round and minibatches of 512 choices. It starts at shuffle seed 100000. Every subsequent run in the same output folder restores the saved model, moments, optimizer step, random generator, reward weights and next deal. GPU and CPU numerical results can differ.
 
-**Upgrading a previous run.** Existing checkpoints retain their saved weights and optimizer. New games use the updated hold test. Old default, tempered and win-only checkpoints receive excess spending weights of 2, 0.4 and 0 respectively. Historical counts remain in the totals. Use a separate folder such as `.\train.cmd --out runs\new-rules` for an independent run and clean counters.
+**Upgrading a previous run.** Existing checkpoints retain their saved weights and optimizer. New games use the updated hold test. Old default, tempered and win-only checkpoints receive excess spending weights of 2, 0.4 and 0 respectively. Historical counts remain in the totals. Use a separate folder such as `.\train-bo1.cmd --out runs\new-rules` for an independent run and clean counters.
 
 **Continue the supplied 1,800-game trial.** Run the following command to continue from the included [trial model](learning/hold-v2/policy.npz), optimizer and next deal (101800). This uses `runs\hold-trial` for all output, leaving the supplied example intact. Use the same command again to resume your own progress in that folder.
 
 ```powershell
-.\train.cmd --continue-trial --device cuda
+.\train-bo1.cmd --continue-trial --device cuda
 ```
 
 Each invocation adds **eight hours** by default. The timer starts after setup. The current round finishes before stopping. Every 15 minutes and at normal completion, the trainer checks the latest policy against the original economy checkpoint on 90 fixed validation deals. It exchanges seats to play 180 games each time. The validation results never feed the PPO updates. The best score helps select a checkpoint. Measuring playing strength requires separate games. Longer runs can regress. The trainer keeps both the latest and highest-scoring models.
@@ -68,13 +70,13 @@ The final checks and replay export take additional time. The output is saved bef
 Each line is a separate alternative. The short test uses a different output folder. Use a fresh folder to start an independent experiment or change rewards. Editing a run’s exported JSON does not change its checkpoint.
 
 ```powershell
-.\train.cmd --rounds 1 --out runs\test
-.\train.cmd --hours 10
-.\train.cmd --workers 6 --device cpu
-.\train.cmd --config rewards.json --out runs\custom
-.\train.cmd --config resources\rewards-tempered.json --out runs\tempered
-.\train.cmd --config resources\rewards-outcome.json --out runs\outcome
-.\train.cmd --help
+.\train-bo1.cmd --rounds 1 --out runs\test
+.\train-bo1.cmd --hours 10
+.\train-bo1.cmd --workers 6 --device cpu
+.\train-bo1.cmd --config rewards.json --out runs\custom
+.\train-bo1.cmd --config resources\rewards-tempered.json --out runs\tempered
+.\train-bo1.cmd --config resources\rewards-outcome.json --out runs\outcome
+.\train-bo1.cmd --help
 ```
 
 The Python entry point is `python -m game.overnight` in an already prepared environment. Its default is automatic device selection. The Windows launcher handles dependency installation. Use `--no-eval` to skip validation or `--no-review` to omit the HTML export.

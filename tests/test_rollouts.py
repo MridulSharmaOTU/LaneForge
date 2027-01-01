@@ -6,6 +6,7 @@ import unittest
 
 from game.decks import DECK_ALIASES, SUPPORTED, load_deck
 from game.env import FEATURE_NAMES, RiftboundEnv
+from game.match import registration
 from tests.fixtures import load_deck as fixture
 
 
@@ -16,6 +17,9 @@ class RolloutTests(unittest.TestCase):
         pool = {c for d in decks + archived for c in
                 (d.legend, d.champion, *d.main, *d.runes,
                  *(d.battlefields[:1] if d.fixed else d.battlefields))}
+        for alias in DECK_ALIASES:
+            pool.update(registration(alias).plan)
+            pool.update(registration(alias).reserve)
         self.assertEqual(pool, SUPPORTED)
         for group in (archived, decks):
             for seed, (a, b, manual) in enumerate(product(group, group, (False, True))):

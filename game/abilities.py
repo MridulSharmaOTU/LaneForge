@@ -14,13 +14,14 @@ if TYPE_CHECKING:
 
 
 ON_PLAY = {"Annie, Stubborn", "First Mate", "Kinkou Monk", "Mindsplitter", "Pit Rookie",
-           "Scrapheap", "Thousand-Tailed Watcher", "Tideturner", "Whiteflame Protector"}
+           "Scrapheap", "Thousand-Tailed Watcher", "Tideturner", "Whiteflame Protector", "Sett, Brawler"}
 TARGETED = {"Annie, Stubborn", "First Mate", "Kinkou Monk", "Miss Fortune, Captain",
-            "Pit Rookie", "Reaver's Row", "Tideturner", "Whiteflame Protector", "Yasuo, Remorseful"}
+            "Pit Rookie", "Reaver's Row", "Tideturner", "Whiteflame Protector", "Yasuo, Remorseful",
+            "Vayne, Hunter"}
 EFFECTS = {*TARGETED, "Arena Bar", "Cithria of Cloudfield", "Darius, Trifarian", "Dazzling Aurora",
            "Mindsplitter", "Miss Fortune, Bounty Hunter", "Qiyana, Victorious", "Ravenbloom Student",
            "Sett, The Boss", "The Arena's Greatest", "Thousand-Tailed Watcher", "Traveling Merchant",
-           "Vi, Destructive", "Yasuo, Unforgiven"}
+           "Vi, Destructive", "Yasuo, Unforgiven", "Sett, Brawler", "Volibear, Imposing"}
 
 
 def activations(game: "Duel") -> Iterator[Action]:
@@ -33,6 +34,8 @@ def activations(game: "Duel") -> Iterator[Action]:
                 if not u.ready:
                     yield Action("activate", gear.name, str(gear.id), u.id)
     for u in game._friendly(seat):
+        if u.name == "Sett, Brawler" and u.buff:
+            yield Action("activate", u.name, str(u.id), u.id)
         if u.name == "Vi, Destructive":
             for card in dict.fromkeys(p.trash):
                 yield Action("activate", u.name, str(u.id), u.id, cards=(card,))
@@ -77,6 +80,13 @@ def targets(game: "Duel", item: Item) -> Iterator[Action]:
     seat, name = item.owner, item.name
     p = game.players[seat]
     base = Action("target", name)
+    if name == "Vayne, Hunter":
+        # CR 383.3.a–b. "You may pay [1] to..." is decided and paid
+        # during finalization. The ability references its own source.
+        yield Action("decline", name)
+        if can_pay(p, Cost(1)):
+            yield replace(base, source="return", cost=Cost(1))
+        return
     if name == "Annie, Stubborn":
         for card in dict.fromkeys(p.trash):
             if CARDS[card].type == CardType.SPELL:
@@ -111,7 +121,7 @@ def targets(game: "Duel", item: Item) -> Iterator[Action]:
 
 
 def select(game: "Duel", item: Item, action: Action) -> Item:
-    if action.cost.any_power:
+    if action.cost.any_power or action.cost.energy:
         from .rules import _payment
         _payment(game, action)
     return replace(item, ref=action.cards[0] if action.cards else action.source,
@@ -125,7 +135,7 @@ def resolution_choices(game: "Duel", item: Item) -> Iterator[Action]:
         other = seat if item.name == "Traveling Merchant" else 1 - seat
         hand = game.players[other].hand
         if other != seat:
-            game.emit("reveal", other, cards=tuple(hand))
+            hand = game.reveal_hand(other)
         for card in dict.fromkeys(hand):
             yield Action("discard", card, source=item.name, cards=tuple(hand) if other != seat else ())
     elif item.name == "Qiyana, Victorious":
@@ -193,6 +203,17 @@ def resolve(game: "Duel", item: Item, choice: Action | None) -> None:
         _captain(game, item, target)
     elif name == "Sett, The Boss":
         p.legend_ready = True
+    elif name == "Sett, Brawler":
+        if source:
+            if item.kind == "ability":
+                source.modifier += 4
+            else:
+                source.buff = True
+    elif name == "Vayne, Hunter":
+        if source:
+            game.bounce(source)
+    elif name == "Volibear, Imposing":
+        game.draw(seat, 1)
     elif name == "Cithria of Cloudfield":
         if source:
             source.buff = True

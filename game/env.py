@@ -6,6 +6,7 @@ from pathlib import Path
 from .card_catalog import CardType
 from .decks import CARDS, Deck, load_deck
 from .engine import Duel
+from .field_effects import TREE
 from .rules import DAMAGE, DRAW, TANK, TOKENS, ganking, might
 from .state import BASE, Action, Permanent
 
@@ -62,6 +63,7 @@ def _unit_view(game: Duel, u: Permanent) -> dict:
         "mighty": value >= 5, "token": u.name in TOKENS,
         "stunned": u.stunned, "ganking": ganking(game, u),
         "buff": u.buff, "modifier": u.modifier, "extra_assault": u.assault,
+        "temporary": u.temporary,
     }
 
 
@@ -75,10 +77,13 @@ def _view(game: Duel, viewer: int | None) -> dict:
         "trash": tuple(p.trash), "energy": p.energy, "power": dict(p.power),
         "runes": tuple((r.domain, r.ready) for r in p.runes),
         "rune_ids": tuple(r.uid for r in p.runes), "confront": p.confront,
-        "gear": tuple({"id": x.id, "name": x.name, "ready": x.ready} for x in p.gear.values()),
+        "banishment": tuple(p.banishment),
+        "gear": tuple({"id": x.id, "name": x.name, "ready": x.ready, "temporary": x.temporary}
+                      for x in p.gear.values()),
     } for i, p in enumerate(game.players))
     fields = tuple({
         "name": f.name, "controller": f.controller, "provided_by": i,
+        **({"dreamed": tuple(s for s in (0, 1) if (i, s) in game.tree_triggered)} if f.name == TREE else {}),
         "hidden": tuple((name if f.controller == viewer or game.winner is not None else None, turn)
                         for name, turn in f.hidden),
     } for i, f in enumerate(game.fields))
@@ -90,6 +95,8 @@ def _view(game: Duel, viewer: int | None) -> dict:
     return {
         "phase": game.phase, "turn_phase": game.turn_phase, "priority": game.priority,
         "turn_player": game.turn_player, "goal": game.goal,
+        "turns_taken": tuple(game.turns_taken), "extra_turns": tuple(reversed(game.extra_turns)),
+        "prevent_damage": game.prevent_damage,
         "players": players, "fields": fields, "units": units,
         "chain": tuple({"kind": x.kind, "owner": x.owner, "name": x.name,
                         "target": x.target, "hidden_at": x.hidden_at, "location": x.location,
@@ -115,7 +122,7 @@ def _view(game: Duel, viewer: int | None) -> dict:
 _SUPPORT = {"Primal Strength", "Call to Glory", "Discipline", "Cleave", "Whiteflame Protector",
             "First Mate", "Miss Fortune, Bounty Hunter"}
 _REMOVAL = {*DAMAGE, "Falling Star", "Icathian Rain", "Stupefy", "Fight or Flight", "Gust",
-            "Rebuke", "Hidden Blade"}
+            "Rebuke", "Hidden Blade", "Fading Memories", "Salvage"}
 
 
 def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
@@ -140,8 +147,17 @@ def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
         there = a.destination is not None and a.destination != BASE
         control = state["fields"][a.destination]["controller"] if there else None
         friendly, enemy = (u is not None and u["owner"] == s for s in (seat, 1 - seat))
+        gear = None
+        if a.card in ("Salvage", "Fading Memories") and a.target is not None and not u:
+            for owner, pl in enumerate(state["players"]):
+                gear = next((g for g in pl["gear"] if g["id"] == a.target), None)
+                if gear:
+                    friendly, enemy = owner == seat, owner != seat
+                    break
         cards = [CARDS[n] for n in a.cards] if a.kind == "mulligan" else []
         intent = (int(a.card in _SUPPORT) - int(a.card in _REMOVAL)) * (int(friendly) - int(enemy))
+        if a.card == "Fading Memories" and (u or gear or {}).get("temporary"):
+            intent = 0
         last = units.get(a.extra[-1]) if a.extra else u
         hits = (a.target, *a.extra)
         hit_size = {"Falling Star": 3, "Icathian Rain": 2}.get(a.card, 0)
@@ -157,7 +173,7 @@ def _features(state: dict, seat: int, actions: tuple[Action, ...]) -> tuple:
             a.source == "champion", a.source == "hidden", a.accelerate,
             a.cost.energy / 10, a.cost.power / 3, a.cost.any_power,
             c.might / 10 if c else 0, DRAW.get(a.card, 0) / 4, DAMAGE.get(a.card, 0) / 6,
-            u is not None, friendly, enemy, u["ready"] if u else 0,
+            u is not None or gear is not None, friendly, enemy, (u or gear)["ready"] if u or gear else 0,
             u["might"] / 10 if u else 0, u["damage"] / 10 if u else 0,
             u is not None and u["name"] in TANK, u is not None and u["location"] != BASE,
             bool(u and fight and u["location"] == fight["field"]), enemy and a.card in DAMAGE,

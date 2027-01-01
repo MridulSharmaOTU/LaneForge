@@ -45,6 +45,7 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
         ' for ' + a.card + ' · hit ' + ((a.extra?.length||0)+1);
       case 'pay': return 'Pays ' + a.cost.any_power + ' power for ' + a.card + ' at ' + where;
       case 'target': {
+        if(a.source==='return') return 'Pays '+a.cost.energy+' energy to return '+a.card+' on resolution';
         const choice = a.rune_uid!=null ? 'rune #' + a.rune_uid :
           a.source?.startsWith('legend:') ? player(f,Number(a.source.split(':')[1])) + ' legend' :
           a.source==='trash' ? a.cards.join(' + ') + ' in trash' : targets(a,f,prev);
@@ -84,9 +85,15 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
         (target ? ' for ' + target : where ? ' at ' + where : '') + ' (trigger ' + (Number(a.source) + 1) + ')';
       case 'select_showdown': return 'Opens showdown at ' + where;
       case 'select_rune': return 'Selects rune #' + a.rune_uid + ' for ' + a.card;
+      case 'recycle_rune': return 'Recycles '+a.source+' rune #'+a.rune_uid+' for '+a.card;
+      case 'spend_buff': return 'Spends the buff on '+target+' for '+a.card;
+      case 'kill_gear': return 'Chooses to kill '+target+' with '+a.card;
+      case 'stun': return 'Chooses to stun '+target+' with '+a.card;
       case 'finish_targets': return 'Finishes choosing runes for ' + a.card;
-      case 'keep': return a.source==='Stacked Deck' ? 'Takes ' + a.card + ' into hand' : 'Keeps ' + a.card + ' on top';
-      case 'recycle': return a.source==='Sabotage' ? 'Chooses ' + a.card + ' for opponent to recycle' :
+      case 'keep': return a.source==='The Candlelit Sanctum' ? 'Keeps on top, first to last · '+a.cards.join(' → ') :
+        a.source==='Stacked Deck' ? 'Takes ' + a.card + ' into hand' : 'Keeps ' + a.card + ' on top';
+      case 'recycle': return a.source==='The Candlelit Sanctum' ? 'Recycles '+a.cards.join(' and ')+' with '+a.source :
+        a.source==='Sabotage' ? 'Chooses ' + a.card + ' for opponent to recycle' :
         'Recycles ' + a.card + ' to the bottom';
       case 'summon': return 'Summons ' + a.card + ' to ' + where;
       default: return [a.kind.replaceAll('_',' '),a.card,target,where].filter(Boolean).join(' · ');
@@ -118,6 +125,12 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
       case 'draw': return p + ' draws ' + count(e.count, 'card');
       case 'reveal': return p + ' reveals ' + (e.cards.join(', ') || 'no cards');
       case 'banish': return p + ' banishes ' + e.card;
+      case 'recycle_rune': return p+' recycles '+e.domain+' rune #'+e.rune+' without adding Power';
+      case 'stun': return ref(e.unit)+' is stunned';
+      case 'extra_turn': return p+' gets an extra turn after this one';
+      case 'prevent_damage': return e.card+' prevents spell and ability damage this turn';
+      case 'prevented': return e.amount+' damage from '+e.card+' to '+ref(e.unit)+' prevented';
+      case 'temporary': return ref(e.uid)+' gains Temporary';
       case 'discard': return p + ' discards ' + e.card;
       case 'return': return ref(e.uid) + ' returns to ' + p + '’s hand';
       case 'recycle': return p + ' recycles ' + count(e.count, 'card') + ' to the bottom';
@@ -174,11 +187,11 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
     }
   }
 
-  function ruleRefs(f, prev) {
-    if (!f.action) return 'CR 110–116 · 487';
+  function ruleRefs(f, prev, format=487) {
+    if (!f.action) return 'CR 110–116 · '+format;
     const a = f.action, state = prev.state;
     const phase = {
-      mulligan:'117 · 417', end:'317 · 315 · 487.7',
+      mulligan:'117 · 417', end:'317 · 315 · '+format+'.7',
       move:'144 · 447–455', join:'144 · 447–455', commit:'144 · 447–455',
       pass:state.chain.length ? '337–340' : '345–348',
       play:'349–359', free_play:'349–359', aim:'355', target:'355 · 383', pay:'359',
@@ -186,8 +199,10 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
       discard:'423', save:'367–370', decline:state.phase==='replacement'?'367–370':'383',
       order:'383.3.d', select_showdown:'323.11–12',
       select_rune:'355 · 383', finish_targets:'355 · 383',
-      keep:a.source==='Stacked Deck'?'359 · 417':'437 · 817',
-      recycle:a.source==='Sabotage'?'359 · 417':'417 · 437 · 817', summon:'185 · 420.3', assign:'467',
+      recycle_rune:'355.10.f · 417', spend_buff:'383 · 427', kill_gear:'355.12', stun:'355.11 · 424',
+      keep:a.source==='Stacked Deck'?'359 · 417':a.source==='The Candlelit Sanctum'?'383 · 355.10.a':'437 · 817',
+      recycle:a.source==='The Candlelit Sanctum'?'383 · 417':a.source==='Sabotage'?'359 · 417':'417 · 437 · 817',
+      summon:'185 · 420.3', assign:'467',
     }[a.kind];
     const refs = [phase];
     const has = kind => f.events.some(e => e.kind === kind);
@@ -199,6 +214,9 @@ const {describeAction, describeEvent, ruleRefs, fieldLabel} = (() => {
       if (a.cost?.any_power && a.target!=null) refs.push('809');
     }
     if (has('counter')) refs.push('426');
+    if (has('extra_turn')) refs.push('734–738');
+    if (has('prevented') || has('prevent_damage')) refs.push('438');
+    if (has('temporary')) refs.push('816');
     if (has('combat_result') || has('combat_damage')) refs.push('468');
     else if (has('showdown')) refs.push(f.state.showdown?.combat ? '466' : '344–348');
     else if (has('combat_total') && a.kind !== 'assign') refs.push('467');

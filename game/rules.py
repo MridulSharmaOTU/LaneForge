@@ -7,7 +7,7 @@ effect. A Seal's Reaction ability does not give the gear itself Reaction.
 from dataclasses import replace
 from typing import TYPE_CHECKING, Iterator
 
-from . import abilities, spells
+from . import abilities, field_effects, spells
 from .card_catalog import CardType
 from .decks import CARDS
 from .payment import can_pay, pay
@@ -21,8 +21,10 @@ if TYPE_CHECKING:
 ACCELERATE = {"Blazing Scorcher", "Legion Rearguard", "Kai'Sa, Survivor",
               "Lee Sin, Centered", "Tasty Faefolk", "Miss Fortune, Captain",
               "Thousand-Tailed Watcher"}
-TANK = {"Shen, Kinkou", "Lecturing Yordle", "Sunlit Guardian", "Sett, Kingpin"}
-SHIELD = {"Shen, Kinkou": 2, "Jeweled Colossus": 1, "Stalwart Poro": 1, "Sunlit Guardian": 1}
+TANK = {"Shen, Kinkou", "Lecturing Yordle", "Sunlit Guardian", "Sett, Kingpin",
+        "Volibear, Imposing"}
+SHIELD = {"Shen, Kinkou": 2, "Jeweled Colossus": 1, "Stalwart Poro": 1, "Sunlit Guardian": 1,
+          "Volibear, Imposing": 3}
 COUNTER = {"Defy", "Wind Wall"}
 REACTION = {"Consult the Past", "Smoke Screen", "Stupefy", "Shen, Kinkou",
             "Flurry of Blades", "Discipline", "Cannon Barrage", *COUNTER, *spells.REACTION}
@@ -35,7 +37,7 @@ TARGET_UNIT = {*DAMAGE, "Cleave", "Vengeance", "Smoke Screen", "Stupefy", "Disci
 DRAW = {"Void Seeker": 1, "Stupefy": 1, "Consult the Past": 2, "Progress Day": 4,
         "Watchful Sentry": 1, "Lecturing Yordle": 1, "Kai'Sa, Survivor": 1,
         "Discipline": 1, "Grove of the God-Willow": 1, "Confront": 1, "Tasty Faefolk": 1,
-        "Scrapheap": 1, "Clockwork Keeper": 1}
+        "Scrapheap": 1, "Clockwork Keeper": 1, "Salvage": 1}
 DEATHKNELL = {"Watchful Sentry", "Soaring Scout", "Tasty Faefolk"}
 PLAY_TRIGGERS = {"Lecturing Yordle", "Jeweled Colossus", "Sprite Mother", "Faithful Manufactor",
                  *abilities.ON_PLAY}
@@ -80,6 +82,8 @@ def might(game: "Duel", unit: Permanent) -> int:
         attacking = unit.owner == fight.attacker
         if attacking:
             value += unit.assault + int(unit.name in ("Petty Officer", "Daring Poro"))
+            if unit.name == "Vayne, Hunter":
+                value += 3
         else:
             value += SHIELD.get(unit.name, 0)
             if game.players[unit.owner].legend == "Master Yi, Wuju Bladesman" and alone(game, unit):
@@ -242,9 +246,15 @@ def play(game: "Duel", action: Action) -> None:
     _payment(game, action)
     if action.kind == "activate":
         game.emit("activate", owner, card=name, target=action.target)
+        if name == "Sett, Brawler":
+            unit = game.units[int(action.source)]
+            unit.buff = False
+            game.emit("spend_buff", owner, unit=unit.id)
+            game.chain.append(Item(owner, name, "ability", unit.id))
+            return
         if name == "Vi, Destructive":
             player.trash.remove(action.cards[0])
-            game.recycle(owner, action.cards)
+            game.recycle(owner, action.cards, public=True)
             game.chain.append(Item(owner, name, "ability", int(action.source)))
             return
         if name == "Malzahar, Fanatic":
@@ -289,6 +299,7 @@ def play(game: "Duel", action: Action) -> None:
                                location=action.destination, spell_id=game.next_spell_id,
                                counter_target=action.counter_target, extra=action.extra))
         game.next_spell_id += 1
+        field_effects.on_spell(game, action)
         return
     if category == CardType.GEAR:
         loc = action.destination if action.source == "hidden" else BASE
@@ -298,6 +309,7 @@ def play(game: "Duel", action: Action) -> None:
             game.emit("recall", owner, uid=obj.id)
     else:
         ready = (action.accelerate or name in ("Warwick, Hunter", "Master Yi, Honed")
+                 or (name == "Vayne, Hunter" and any(f.controller == 1 - owner for f in game.fields))
                  or _ready_entry(game, owner))
         obj = game.enter(name, owner, action.destination, ready)
     items = []
@@ -321,7 +333,13 @@ def _on_resolved(game, owner, category, uid, items):
 
 
 def finish_spell(game: "Duel", item: Item) -> None:
-    game.players[item.owner].trash.append(item.name)
+    # Time Warp banishes itself only on resolution. A countered copy
+    # bypasses finish_spell and goes directly to trash.
+    if item.name == "Time Warp":
+        game.players[item.owner].banishment.append(item.name)
+        game.emit("banish", item.owner, card=item.name)
+    else:
+        game.players[item.owner].trash.append(item.name)
     _on_resolved(game, item.owner, CardType.SPELL, None, [])
 
 
@@ -332,8 +350,12 @@ def _token(game: "Duel", owner: int, name: str, location: int) -> None:
 
 def resolution_choices(game: "Duel", item: Item) -> Iterator[Action]:
     """Limited choices made while resolving, never when choosing spell targets."""
+    if item.ref == "temporary":
+        return
     if item.name in spells.SPELLS:
         yield from spells.resolution_choices(game, item)
+    elif item.name in field_effects.EFFECTS:
+        yield from field_effects.resolution_choices(game, item)
     elif item.name in abilities.EFFECTS:
         yield from abilities.resolution_choices(game, item)
     elif item.name == "Jeweled Colossus":
@@ -351,6 +373,11 @@ def resolution_choices(game: "Duel", item: Item) -> Iterator[Action]:
 def _deal(game: "Duel", item: Item, unit: Permanent, amount: int) -> None:
     if unit.location != BASE and game.fields[unit.location].name == "Void Gate":
         amount += 1
+    # CR 418.6, 438. Challenge and combat have units as sources. Only
+    # damage from spells and abilities flows through this function.
+    if game.prevent_damage:
+        game.emit("prevented", item.owner, card=item.name, unit=unit.id, amount=amount)
+        return
     unit.damage += amount
     game.emit("damage", item.owner, card=item.name, unit=unit.id, amount=amount)
 
@@ -380,10 +407,20 @@ def resolve(game: "Duel", item: Item, choice: Action | None = None) -> None:
     name = item.name
     player = game.players[item.owner]
     unit = game.units.get(item.target)
+    if item.ref == "temporary":
+        # The granted ability applies to the same object, even if it has
+        # since moved. A bounced and replayed copy has a new public ID.
+        if unit:
+            game.kill([unit])
+        elif item.target in player.gear:
+            game.kill_gear(item.owner, item.target)
+        return
     if unit and not valid_target(name, unit, item.owner):
         unit = None
     if name in spells.SPELLS:
         spells.resolve(game, item, choice)
+    elif name in field_effects.EFFECTS:
+        field_effects.resolve(game, item, choice)
     elif name in abilities.EFFECTS:
         abilities.resolve(game, item, choice)
     elif name in DAMAGE:

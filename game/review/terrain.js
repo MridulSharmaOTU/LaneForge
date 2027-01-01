@@ -13,6 +13,11 @@ const terrain = (() => {
     "Obelisk of Power": ["#24113a","#496caa","#fff2cb","#46305b","#16172f","pillar"],
     "Aspirant's Climb": ["#312a45","#a15e80","#ffdbba","#4b375c","#19152f","peak"],
     "Void Gate": ["#210d29","#913d88","#ffa0e0","#49274a","#140c21","pillar"],
+    "Monastery of Hirana": ["#2b1d40","#a96782","#fff2bb","#663652","#211931","temple"],
+    "Sigil of the Storm": ["#17253e","#4579a8","#b8f1ff","#3c4873","#0c1531","storm"],
+    "The Candlelit Sanctum": ["#2e1529","#af5937","#fff196","#6a3928","#1d111c","sanctum"],
+    "The Dreaming Tree": ["#221238","#985ca8","#ffd6ef","#573256","#170f29","grove"],
+    "Zaun Warrens": ["#052a2b","#479876","#c3f889","#17574a","#0a1b24","city"],
     "Windswept Hillock": ["#142f4c","#4f94b1","#fef2bc","#345875","#0d2032","hill"]
   };
   function landscape(name) {
@@ -85,6 +90,44 @@ const terrain = (() => {
       };
       tree(22,0,1);tree(820,-35,-1);
       if(mode==='cave')for(let i=0;i<38;i++) path(`M${r()*800} 0l${r()*24} ${r()*215}l28 -240`);
+    }else if(mode==='temple'){
+      for(const [x,y,k] of [[662,222,.7],[97,157,1],[195,208,.8]]){
+        art+=`<g transform="translate(${x} ${y}) scale(${k})">`;
+        path('M-2 0V-72H2V0Z');
+        for(let i=0;i<4;i++){
+          const w=51+i*12, base=i*52;
+          path(`M-32 ${base}h64v52h-64Z`);
+          for(let j=-2;j<=2;j++)path(`M${10*j-2} ${base+21}h4v12h-4Z`,sun,.82);
+          path(`M0 ${base-32}Q${w/2} ${base+5} ${w} ${base-5}l-18 20H${18-w}l-18 -20Q${-w/2} ${base+5} 0 ${base-32}Z`);
+          path(`M${-w} ${base-4}q${w} 12 ${w*2} 0q${-w} 21 ${-w*2} 0`,sky,.7);
+        }
+        art+='</g>';
+      }
+    }else if(mode==='storm'){
+      fog(175,135,190,150);
+      path('M219 0L122 135L187 126L139 221L168 205L106 341L212 175L182 183L256 86L163 114Z',sun);
+      path('M144 111L93 122L37 205L98 133L136 130ZM199 164L282 216L306 312L295 210Z',sun,.76);
+      path('M684 36L619 118L655 109L564 243L687 92L631 104Z',sun,.57);
+    }else if(mode==='sanctum'){
+      for(let x=-40;x<800;x+=160){
+        path(`M${x} 0h160v328h-17V201q0 -43 -63 -103q-63 60 -63 103v127H${x}Z`);
+        path(`M${x-23} 190h46v17h-46Z`,mid);
+      }
+      for(let i=0;i<18;i++){
+        const x=i<9?r()*180:620+r()*180,y=260+r()*60;
+        fog(x,y-20,48,54);
+        path(`M${x-6} ${y}h12v70h-12Z`,mid);
+        path(`M${x} ${y-35}q15 22 0 32q-14 -10 0 -32Z`,sun);
+      }
+    }else if(mode==='city'){
+      for(let i=0;i<41;i++){
+        const x=r()*800, y=240+r()*72-Math.abs(x-400)*.35, w=19+r()*39;
+        const c=i<25?mid:ink;
+        path(`M${x} 356V${y}h${w}V356Z`,c);
+        path(`M${x+5} ${y}v-54h-3v-8h14v8h-3v54Z`,c);
+        for(let j=0;j<4;j++)path(`M${x+4+j*(w-8)/4} ${y+8}h4v14h-4Z`,sun,.25+r()*.65);
+      }
+      path('M0 138Q200 271 396 182Q617 282 800 121V132Q620 299 396 195Q200 280 0 152Z');
     }else if(mode==='arena'){
       for(let j=0;j<2;j++){
         art+=j?'<g transform="translate(800) scale(-1 1)">':'<g>';
@@ -149,7 +192,7 @@ const terrain = (() => {
       const x=192+r()*381,y=345+r()*140;
       path(`M${x} ${y}h${r()*60}l-15 2Z`,sun,.05+r()*.18);
     }
-    for(let i=0;i<90&&mode!=='harbor'&&mode!=='arena';i++){
+    for(let i=0;i<90&&!['harbor','arena','city','sanctum'].includes(mode);i++){
       const edge=r()**2*295,x=r()>.5?edge:800-edge;
       pine(x,450+r()*95,(forest?135:73)+r()*155-edge*.25,ink,.94);
     }

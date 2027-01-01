@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from .card_catalog import CATALOG_PATH, Card, CardType, Domain, Supertype, load_cards
+from .field_effects import EFFECTS as FIELD_EFFECTS
 
 
 CARDS = {card.name: card for card in load_cards()}
@@ -58,6 +59,11 @@ SUPPORTED = frozenset({
     "Ride the Wind", "Sabotage", "Scrapheap", "Showstopper", "Sneaky Deckhand",
     "Stacked Deck", "Thousand-Tailed Watcher", "Tideturner", "Traveling Merchant",
     "Vi, Destructive", "Whiteflame Protector", "Zhonya's Hourglass",
+})
+SUPPORTED |= FIELD_EFFECTS
+SUPPORTED |= frozenset({
+    "Facebreaker", "Fading Memories", "Salvage", "Sett, Brawler", "Time Warp",
+    "Unchecked Power", "Unyielding Spirit", "Vayne, Hunter", "Volibear, Imposing",
 })
 
 

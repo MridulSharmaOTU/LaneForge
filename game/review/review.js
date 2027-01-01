@@ -42,7 +42,7 @@ const label = s => `<span class="p${s} seat">${esc(formatName(s))}</span>`;
 const opener = (g,offset=0) => (g.frames[0].state.turn_player + offset) % 2;
 const legend = (g,offset=0) => short(g.frames[0].state.players[opener(g,offset)].legend);
 const pair = g => legend(g)+' vs '+legend(g,1);
-const starters = [...new Set(games.map(g=>legend(g)))];
+const starters = [...new Set(series.map(group=>legend(games[group.first])))];
 const gameIndex = new Map(games.map((g,i)=>[g.id,i]));
 const serial = i => String(i+1).padStart(2,'0');
 const site = (g,offset=0) => g.frames[0].state.fields[opener(g,offset)].name;
@@ -61,7 +61,7 @@ function readNotes(){
 function listNotes(){
   // Do not scan thousands of unrelated frames on each scrub.
   return Object.entries(notes).flatMap(([key,note])=>{
-    const [id,number]=key.split('-'), i=gameIndex.get(id), g=games[i], n=Number(number), f=g?.frames[n];
+    const split=key.lastIndexOf('-'), i=gameIndex.get(key.slice(0,split)), g=games[i], n=Number(key.slice(split+1)), f=g?.frames[n];
     return f && typeof note==='string'?[{g,i,n,f,note}]:[];
   }).sort((a,b)=>a.i-b.i || a.n-b.n);
 }
@@ -78,15 +78,20 @@ function selectGame(i,n){
   turns=frames.flatMap((f,j)=>!j||frames[j-1].turn!==f.turn?[j]:[]);
   names=frames[0].state.players.map(p=>short(p.legend));
   filter='all';tab='log';$('position').max=last;
-  $('game').innerHTML=`<span class="cap">${serial(i)} / ${games.length}</span><strong>${esc(pair(game))}</strong>${icon('down',15)}`;
-  $('game').setAttribute('aria-label','Choose replay · '+pair(game));
-  $('game').title='Choose a replay';
-  const reverse=games.findIndex(g=>g!==game && [0,1].every(k=>g.decks[opener(g,k)]===game.decks[opener(game,1-k)]));
+  const group=seriesFor[i], first=games[group.first];
+  if(bestOfThree)document.querySelector('.brand-sub').textContent='Best of 3';
+  $('game').innerHTML=`<span class="cap">${serial(group.number)} / ${series.length}</span><strong>${esc(pair(game))}</strong>${icon('down',15)}`;
+  $('game').title=bestOfThree?'Choose a match':'Choose a replay';
+  $('game').setAttribute('aria-label',$('game').title+' · '+pair(game));
+  const reverse=series.find(s=>s!==group && [0,1].every(k=>{
+    const other=games[s.first];
+    return other.decks[opener(other,k)]===first.decks[opener(first,1-k)];
+  }))?.first??-1;
   $('reverse').hidden=reverse<0;
   if(reverse>=0){
     $('reverse').dataset.game=reverse;
     $('reverse').innerHTML=icon('reverse',17);
-    $('reverse').title='Open '+pair(games[reverse]);
+    $('reverse').title='Open '+pair(games[reverse])+(bestOfThree?' · Game 1':'');
     $('reverse').setAttribute('aria-label',$('reverse').title);
   }
   go(n);
@@ -115,6 +120,7 @@ function render(){
     showdown:'Showdown',finished:'Finished'}[state.phase];
   const s=state.turn_player;
   const ended=!showingBefore&&step===last;
+  renderSeries(ended);
   const status=ended?(game.truncated?'Step limit':game.winner==null?'Draw':`${label(game.winner)} wins`):!shown.turn?'Mulligan':
     `${dot(s)} <strong>${esc(names[s])}</strong> <span class="crumb">${esc(state.turn_phase)}</span>${phase?icon('right',13)+phase:''}`;
   $('context').innerHTML=`<button data-cmd="turns" class="turnpick">${shown.turn?'Turn '+shown.turn:'Setup'} ${icon('down',14)}</button>
@@ -167,7 +173,7 @@ function piece(u,kind='Unit'){
     shown.events.some(e=>e.uid===u.id&&e.kind==='enter'||e.kind==='move'&&e.units.includes(u.id)||e.kind==='effect_move'&&e.unit===u.id));
   const stats=unit?` · ${u.might} Might · ${u.damage} damage`:'';
   const status=kind==='Champion'?'Champion zone':u.ready?'Ready':'Exhausted';
-  const badges=[u.stunned?'Stun':'',u.damage?`${u.damage} dmg`:'',u.buff?'Buff':'',pending?`${pending} assigned`:''].filter(Boolean);
+  const badges=[u.stunned?'Stun':'',u.damage?`${u.damage} dmg`:'',u.buff?'Buff':'',u.temporary?'Temporary':'',pending?`${pending} assigned`:''].filter(Boolean);
   const badge=badges.join(' · ');
   return `<button class="piece p${u.owner} ${unit?'unit':'other'} ${affected?'affected':''} ${u.ready?'ready':''}"
     data-piece="${kind}" data-card="${esc(u.name)}" data-seat="${u.owner}" data-id="${u.id??''}" title="${esc(u.name)}${u.id?' #'+u.id:''} · ${status}${stats} · Inspect">
@@ -297,6 +303,8 @@ window.addEventListener('resize',centerLog);
 function chainInfo(){
   const fight=state.showdown;
   const text=[];
+  if(state.extra_turns?.length)text.push(`<h4>Extra turns queued</h4><p>${state.extra_turns.map(label).join(' → ')}</p>`);
+  if(state.prevent_damage)text.push('<p>Unyielding Spirit · Spell and ability damage prevented this turn</p>');
   if(fight){
     text.push(`<p><b>${esc(fieldLabel(state,fight.field))}</b><br>${label(fight.attacker)} ${fight.combat?'attacks':'challenges'} · ${fight.stage==='open'?fight.passes+' consecutive Focus passes':fight.stage==='assign'?fight.remaining+' damage left to assign':'Resolving combat'}</p>`);
   }
@@ -305,7 +313,7 @@ function chainInfo(){
       const ids=[x.target,...(x.extra||[])].filter(id=>id!=null);
       const target=(ids.length?' · #'+ids.join(', #'):'')+
         (x.runes?.length?' · runes '+x.runes.join(', '):x.counter_target?' · spell #'+x.counter_target:'')+
-        (x.ref?.startsWith('legend:')?' · '+names[Number(x.ref.at(-1))]+' legend':cards[x.ref]?' · '+x.ref:'');
+        (x.ref==='temporary'?' · Temporary':x.ref?.startsWith('legend:')?' · '+names[Number(x.ref.at(-1))]+' legend':cards[x.ref]?' · '+x.ref:'');
       return `<button class="item" data-card="${esc(x.name)}"><span>${label(x.owner)} · ${esc(x.kind)}${esc(target)}<b>${esc(x.name)}</b></span>${icon('right',14)}</button>`;
     }).join('')+`<p>${state.passed_priority?1:0} consecutive priority passes</p>`);
   }
@@ -323,11 +331,13 @@ function costText(c){
 function inspect(){
   const a=cur.action;
   const chosen=frameTitle(cur,step);
-  const code=esc(ruleRefs(cur,prev));
+  const code=esc(references(game,cur,prev));
   const events=cur.events.map((e,i)=>`<li class="ev-${e.kind}"><span>${esc(describeEvent(e,cur,prev))}</span></li>`).join('');
   const options=cur.legal.map((x,i)=>`<li class="${i===cur.index?'selected':''}">${i===cur.index?'✓ ':''}${esc(describeAction(x,cur,prev))}<small>${esc(costText(x.cost))}</small></li>`).join('');
   return `<div class="inspecthead"><span class="cap">Decision ${step} · ${cur.actor==null?'Setup':label(cur.actor)}</span>
     <h3>${esc(chosen)}</h3><small>${code}</small></div>
+    ${cur.evaluation?`<div class="evalbox">${label(cur.evaluation.actor)} · Win estimates before #${step}<div>${estimateText(cur.evaluation)}</div><small>${estimateNote}</small></div>`:''}
+    ${game.match&&!step?`<button class="item" data-cmd="prep">View setup &amp; sideboard ${icon('right',14)}</button>`:''}
     ${a?.card?cardLink(a.card):''}
     ${step?`<div class="beforeafter"><button aria-pressed="${showingBefore}" data-cmd="before">Before</button><button aria-pressed="${!showingBefore}" data-cmd="after">After</button><button data-cmd="flag">${icon('flag',14)} ${typeof notes[hereKey()]==='string'?'Edit flag':'Flag'}</button></div>`:''}
     ${cur.events.some(e=>['score','victory','bonus_point','burn_out'].includes(e.kind))?'<p>'+prev.state.players.map(p=>p.points).join('–')+' → '+cur.state.players.map(p=>p.points).join('–')+' · '+esc(names.join(' / '))+'</p>':''}
@@ -352,17 +362,17 @@ function cardInfo(n,uid,s){
   const c=cards[n];
   let u=state.units.find(x=>x.id===uid);
   const g=state.players.flatMap(x=>x.gear).find(x=>x.id===uid);
-  const back=$('pop').open&&$('sectionNav')?'zoneback':$('pop').open&&$('occupants')?'fieldback':'';
+  const back=$('pop').open?($('sectionNav')?'zoneback':$('occupants')?'fieldback':$('prepSummary')?'prep':''):'';
   const properties=[c.supertype,c.type,c.domain!=='None'?c.domain.replace('|',' · '):'',...c.attributes].filter(Boolean).join(' · ');
   const numbers=`<div class="stats"><span>${icon('bolt')} ${c.energy_cost} Energy</span><span>${icon('gem')} ${c.power} Power</span>
     ${c.type==='Unit'?`<span>${icon('fight')} ${c.might} Might</span>`:''}</div>`;
-  const modifiers=u?[u.buff?'Buffed':'',u.ganking?'Ganking':'',u.stunned?'Stunned':'',
+  const modifiers=u?[u.buff?'Buffed':'',u.ganking?'Ganking':'',u.stunned?'Stunned':'',u.temporary?'Temporary':'',
      u.modifier?'Temporary Might '+(u.modifier>0?'+':'')+u.modifier:'',u.extra_assault?'Assault +'+u.extra_assault:'',
      u.token?'Token':'',state.showdown?.assigned[u.id]?state.showdown.assigned[u.id]+' damage assigned':''].filter(Boolean):[];
   show(n,`<div class="factbox"><div class="herald ${s===null?'':'p'+s}">${crest(n)}</div>
        <div><h4>${esc(properties)}</h4>${numbers}</div></div>
        <h4>Card text</h4><p class="rules">${esc(c.rules_text||'No printed ability.')}</p>
-       ${u||g?`<h4>On the board</h4><p>${label(s)} · ${u&&u.location!==-1?esc(fieldLabel(state,u.location)):'Base'} · ${(u||g).ready?'Ready':'Exhausted'}</p>`:''}
+       ${u||g?`<h4>On the board</h4><p>${label(s)} · ${u&&u.location!==-1?esc(fieldLabel(state,u.location)):'Base'} · ${(u||g).ready?'Ready':'Exhausted'}${g?.temporary?' · Temporary':''}</p>`:''}
        ${u?`<div class="stats"><span>${u.might} current Might</span><span>${u.damage} marked damage</span></div>
        <p>${esc(modifiers.join(' · '))}</p>`:''}
        ${s!==null?`<button class="item" data-zone="${s}" data-section="legend">Inspect ${esc(names[s])}’s zones ${icon('right',15)}</button>`:''}`,
@@ -375,6 +385,7 @@ function fieldInfo(i){
   const units=state.units.filter(u=>u.location===i);
   show(fieldLabel(state,i),`<p class="rules">${esc(cards[f.name].rules_text)}</p>
     <h4>Control</h4><p>${f.controller===null?'Uncontrolled':label(f.controller)+' controls this field.'} ${i in state.contested?'Contested by '+label(state.contested[i])+'.':''}</p>
+    ${f.dreamed?`<p>Triggered this turn · ${f.dreamed.map(label).join(', ')||'Neither player'}</p>`:''}
     ${state.players.map((p,s)=>`<p>${label(s)} · ${p.scored.includes(i)?'Scored':'Has not scored'} here this turn</p>`).join('')}
     <h4 id="occupants">Units · ${units.length}</h4>
     ${units.map(u=>`<button class="item" data-card="${esc(u.name)}" data-id="${u.id}" data-seat="${u.owner}">
@@ -386,6 +397,7 @@ let zoneSeat,zoneName;
 function zone(s,section){
   zoneSeat=s;zoneName=section;const p=state.players[s];
   const types={legend:'Legend',hand:'Hand',deck:'Deck',trash:'Trash',runes:'Runes'};
+  if(p.banishment?.length)types.banishment='Banishment';
   const rows=(zone,order)=>p[zone].map((n,i)=>cardLink(n,order?'#'+(i+1)+(i===0?' · Top':i===p[zone].length-1?' · Bottom':''):'')).join('')||'<p>Empty</p>';
   const head=`<div id="sectionNav">${Object.entries(types).map(([k,n])=>
     `<button data-zone="${s}" data-section="${k}" class="${section===k?'active':''}">${n}</button>`).join('')}</div>`;
@@ -405,7 +417,8 @@ function zone(s,section){
 }
 
 
-function gameList(active=starters.indexOf(legend(game))){
+function gameList(active=starters.indexOf(legend(games[seriesFor[gameNo].first]))){
+  if(bestOfThree)return matchList(active);
   const grouped=games.length>6 && starters.length>1;
   const tabs=grouped?`<h4>Starting deck</h4><div id="starters">${starters.map((name,j)=>{
     const match=games.find(g=>legend(g)===name);
@@ -447,7 +460,7 @@ function checks(){
     ${list}
     <p>The simulator replayed the recorded choices and matched the saved result. A separate check compared events with the boards before and after each choice.</p>
     <h4>Checks included</h4>
-    <ul><li>Opening zones, deck counts and mulligans</li><li>Turn order, regular draw and channel timing</li><li>Rune exhaustion, recycling and channel order</li><li>Move timing, routes, group membership and exhaustion</li><li>Opening Focus, pass sequences and board-wide healing</li><li>Repeated scores, final-point restrictions and point changes</li></ul>
+    <ul>${game.match?'<li>Series score, starter choice, battlefield reuse and sideboard exchanges against registration</li>':''}<li>Opening zones, deck counts and mulligans</li><li>Turn order, regular draw and channel timing</li><li>Rune exhaustion, recycling and channel order</li><li>Move timing, routes, group membership and exhaustion</li><li>Opening Focus, pass sequences and board-wide healing</li><li>Repeated scores, final-point restrictions and point changes</li></ul>
     <p>These checks cover specific transitions. Use Inspect to review card interactions and flag anything that looks wrong.</p>`,pair(game)+' · Seed '+game.seed);
 }
 function flag(){
@@ -458,7 +471,7 @@ function flag(){
     <p class="muted">Saved in this browser when available. Export flags to share the exact decision and both sides of the board.</p>
     <div class="endrow">${typeof old==='string'?'<button type="button" data-cmd="remove">Remove flag</button>':''}
     <button type="submit" class="gold">${icon('flag',15)} Save flag</button></div></form>`,
-    `${pair(game)} · Turn ${cur.turn} · #${step}`);
+    `${pair(game)} · ${gameNumber(game)}Turn ${cur.turn} · #${step}`);
   $('note').focus();
   $('flagform').onsubmit=e=>{
     e.preventDefault();notes[hereKey()]=$('note').value.trim();persist();$('pop').close();render();
@@ -468,18 +481,19 @@ function flag(){
 function flags(){
   const entries=listNotes();
   show('Flagged decisions',entries.length?entries.map(({g,i,n,f,note})=>
-    `<button class="item moment" data-game="${i}" data-step="${n}"><span><small>${esc(pair(g))} · Seed ${esc(g.seed)} · Turn ${f.turn} · #${n}</small>
+    `<button class="item moment" data-game="${i}" data-step="${n}"><span><small>${esc(pair(g))} · ${gameNumber(g)}Seed ${esc(g.seed)} · Turn ${f.turn} · #${n}</small>
       ${esc(note||describeAction(f.action,f,g.frames[n-1]||f))}</span>${icon('right')}</button>`).join('')+
     `<p>Open a flag and choose <b>Edit flag</b> to change or remove it. Export includes private cards, full legal choices and before/after snapshots.</p>
     <div class="endrow"><button class="gold" data-cmd="export">${icon('download')} Export flags (.json)</button></div>`:
-    '<p>Use <b>Flag decision</b> or press <kbd>F</kbd> to mark a suspected rule issue. The game, decision, action and board state are attached automatically.</p>',
+    '<p>Use <b>Flag decision</b> or press <kbd>F</kbd> to mark a ruling or strategic choice. The game, decision, action and board state are attached automatically.</p>',
     memoryOnly?'Session only · export before closing':'All games in this viewer');
 }
 function download(){
   const flags=listNotes().map(({g,n,f,note})=>{
     const before=g.frames[n-1];
     return {match:pair(g),seed:g.seed,decks:g.decks,traceId:g.id,decision:n,turn:f.turn,note,
-      description:describeAction(f.action,f,before||f),references:ruleRefs(f,before||f),warnings:g.warnings[n]||[],actor:f.actor,action:f.action,
+      matchContext:g.match,evaluation:f.evaluation,
+      description:describeAction(f.action,f,before||f),references:references(g,f,before||f),warnings:g.warnings[n]||[],actor:f.actor,action:f.action,
       legalChoices:f.legal,choiceIndex:f.index,events:f.events,before:before?.state??null,after:f.state,nextPlayer:f.player,
       indices:g.frames.slice(1,n+1).map(x=>x.index)};
   });
@@ -490,7 +504,10 @@ function download(){
 }
 function help(){
   show('Review guide',`<p>The board defaults to the state <strong>after</strong> each decision. The top player uses coral and the bottom player uses blue. Use <b>Setup</b> to see both opening hands.</p>
-    <p>The first deck in each title starts the game. Choose a matchup at the top of the page. The ${icon('reverse',15)} button opens its reverse when available. If both decks supply the same battlefield, (1) is on the left and (2) is on the right.</p>
+    <p>The first deck in each title starts the game. Choose a matchup at the top of the page. The ${icon('reverse',15)} button reverses ${bestOfThree?'the Game 1 matchup':'the matchup'} when available. If both decks supply the same battlefield, (1) is on the left and (2) is on the right.</p>
+    ${bestOfThree?`<h4>Best of three</h4>
+    <p>The match score updates at each result. Game buttons switch between games in this match. Game 3 appears after Game 2 if the score is tied. Use <b>Setup &amp; sideboard</b> to see who chose the starter, which cards changed, what was revealed earlier and which fields were available. You can jump straight to the final game there.</p>
+    <p>${estimateNote} The model uses the information available to that player. An estimate can be wrong.</p>`:''}
     <div class="endrow">${toStep(0,icon('first')+' Go to setup','gold')}</div>
     <h4>Reading the board</h4>
     <p>Each side’s color identifies its units. The number on a unit is current Might. Solid runes are ready. Outlines indicate exhausted runes. ${icon('ready',14)} means ready and ${icon('used',14)} means exhausted. The crossed swords on a combat row show total unstunned Might. Gold outlines mark activity in the selected decision.</p>
@@ -503,7 +520,8 @@ function help(){
 }
 const commands={
   before:()=>{stop();showingBefore=true;render()},after:()=>go(step),
-  checks,help,games:gameList,flag,flags,export:download,turns:turnList,moments,play:toggle,home:()=>go(0),
+  checks,help,games:gameList,prep:matchSetup,flagSetup:()=>{go(0);flag()},
+  flag,flags,export:download,turns:turnList,moments,play:toggle,home:()=>go(0),
   close:()=>$('pop').close(),next:()=>go(step+1),prev:()=>go(step-1),nextturn:()=>go(adjacentTurn(1)),
   prevturn:()=>go(adjacentTurn(-1)),speed:()=>{const on=!!timer;stop();rate=speeds[(speeds.indexOf(rate)+1)%speeds.length];if(on)toggle();transport()},
   zoneback:()=>zone(zoneSeat,zoneName),fieldback:()=>fieldInfo(fieldNo),

@@ -1,5 +1,7 @@
 # LaneForge · Learning from play
 
+This guide covers the earlier BO1 experiment. For continuous best-of-three training with `train.cmd`, use [the Phase 2 guide](PHASE2.md).
+
 Open **LaneForge-Results.html** for the experiment, **LaneForge-Deep-Replays.html** for the boards and **LaneForge-Rewards.html** to adjust the economy. All three work offline. The original and deep replay viewers can reveal private zones. During play the network receives only the acting player's observation.
 
 ## The current hold and conquest experiment
@@ -8,7 +10,7 @@ The Windows trainer uses the revised point rule below. The [trial checkpoint](le
 
 The trial won [302 of 600 games](learning/hold-v2/vs-economy.json) against its starting policy on 300 separate deals with seats exchanged (seeds 200000–200299). The paired 95% interval is 47.2–53.5%. This comparison cannot establish a win-rate improvement or isolate the effect of the new rule from additional training. The small number of excess charges also limits what we can conclude about conserving resources.
 
-Use `.\train.cmd --continue-trial` to train from the saved trial in its own folder, or `.\train.cmd` for your usual run. Both use the new rule. [Windows commands and GPU checks](OVERNIGHT.md) explain how to require CUDA.
+Use `.\train-bo1.cmd --continue-trial` to train from the saved trial in its own folder, or `.\train-bo1.cmd` for your usual run. Both use the new rule. [Windows commands and GPU checks](OVERNIGHT.md) explain how to require CUDA.
 
 ## Original matched games
 

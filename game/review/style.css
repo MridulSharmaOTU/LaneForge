@@ -437,3 +437,76 @@ kbd{font:12px sans-serif;background:#202b3b;color:white;padding:2px 5px;border-r
   .brand svg{width:22px}
   .tools .gold{padding-inline:7px}
 }
+
+/* One local seat map per game. Keep the strip compact enough for the board
+   and the action log to stay visible together on a laptop. */
+#series[hidden]{display:none}
+#series,#seriesScore,#gameSteps,#modelEstimate,.evalbox>div,.seathead,.prepfoot{display:flex;align-items:center;gap:10px}
+#series{flex:none;min-width:0;gap:14px;padding:8px var(--edge);border-bottom:1px solid var(--line);background:#111a27;font-size:13px}
+#seriesScore{white-space:nowrap;gap:9px}
+#seriesScore strong{font-size:16px;color:#fdf0d7;font-weight:650}
+#seriesScore strong span{color:#8d97a9;font-weight:400}
+#series .cap,#modelEstimate,.evalbox>div{color:var(--muted)}
+#gameSteps{border-left:1px solid #344052;padding-left:14px;gap:4px}
+#series button,.prepfoot button{font-size:12px;color:#c4cede;padding:6px 10px;font-weight:600}
+#series button:hover,.prepfoot button:hover{background:#263243;color:white}
+#gameSteps [aria-pressed=true]{color:var(--gold);background:#30291f;box-shadow:inset 0 0 0 1px #776044}
+#series .prep,.prepfoot button{color:var(--gold);border:1px solid #414555;gap:6px}
+#modelEstimate{margin-left:auto;font-size:12px;white-space:nowrap;gap:9px}
+#modelEstimate strong,.evalbox strong{color:var(--text)}
+.evalbox{border-radius:8px;background:#171f2b;padding:12px;margin:8px 0 14px;font-size:13px}
+.evalbox>div{margin-top:5px;gap:15px}
+.evalbox small{display:block;margin-top:8px;color:var(--muted);line-height:1.45}
+#pop:has(#prepSummary){max-width:min(94vw,730px)}
+#setupLog{margin:0 0 14px;font-size:13px}
+#setupLog ol{padding:0;margin:0}
+#setupLog li{display:grid;gap:6px;align-items:baseline;grid-template-columns:24px 90px auto max-content;border-top:1px solid var(--line);padding:8px 0}
+#setupLog li>span:last-child{display:flex;gap:10px;font-variant-numeric:tabular-nums}
+#setupLog li>span:first-child,#setupLog li>span:last-child{font-size:12px;color:var(--muted)}
+#setupLog strong{color:var(--text)}
+.prepgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prepseat{padding:14px;background:linear-gradient(170deg,var(--dark),#151e2c 42%);border-radius:10px;border:1px solid var(--base)}
+.seathead{font:600 19px/1.2 var(--title)}
+.seathead .tiny{width:26px;height:26px;color:var(--accent)}
+.seathead small{font:500 12px/1.3 'Segoe UI',sans-serif;margin-left:auto}
+.prepseat h4{margin:16px 0 6px;font-size:10px;letter-spacing:1.2px}
+.prepseat p{font-size:13px}
+.prepseat small{display:block;color:#b9c4d6;margin:3px 0}
+.prepchip{color:#e2e9f1;display:inline-block;text-align:left;font-size:12px;line-height:1.3;background:#222e40;margin:0 4px 4px 0;padding:5px 7px}
+.prepchip:hover{background:#31425a}
+.incoming .prepchip{background:#1b3a38;color:#a7f4ca}
+.outgoing .prepchip{background:#3b2930;color:#ffbcab}
+.prepfoot{margin-top:14px;justify-content:space-between}
+@media(min-width:970px){
+  #shell:has(#series:not([hidden])){min-height:760px}
+}
+@media(max-width:1180px){
+  #series{gap:9px}
+  #seriesScore{gap:6px}
+  #series button{padding:5px 7px}
+  #gameSteps{padding-left:8px;gap:2px}
+  #modelEstimate{gap:6px}
+}
+@media(max-width:1000px){
+  #series{flex-wrap:wrap;justify-content:space-between}
+  #gameSteps{border:0;padding:0}
+  #modelEstimate{margin:0}
+}
+@media(max-width:720px){
+  #setupLog li{grid-template-columns:20px 76px auto}
+  #setupLog li>span:last-child{grid-column:2 / 4}
+  #series{gap:5px 8px}
+  #gameSteps{order:2}
+  #series .prep{order:1}
+  #modelEstimate{order:3;flex-wrap:wrap;white-space:normal;font-size:11px}
+  #series button{padding:6px 7px;font-size:11px}
+  .prepgrid{grid-template-columns:1fr}
+  .prepfoot button{font-size:11px}
+  #seriesScore .cap{letter-spacing:.6px}
+}
+@media(max-width:390px){
+  #series .prep svg{display:none}
+  #seriesScore{font-size:12px}
+  #modelEstimate .est-label{width:100%}
+  #seriesScore .cap{font-size:9px}
+}

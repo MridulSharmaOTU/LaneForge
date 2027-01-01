@@ -5,7 +5,7 @@ from itertools import combinations
 from random import Random
 from typing import Iterator
 
-from . import rules, spells
+from . import field_effects, rules, spells
 from .decks import CARDS, Deck, validate_deck
 from .payment import add, add_options, rune_options, can_pay
 from .state import BASE, Action, Battlefield, Cost, Item, Permanent, Player, Rune, Showdown
@@ -23,11 +23,13 @@ class Duel:
             validate_deck(deck)
         self.decks = decks
         self.manual_add = manual_add
+        self.unordered_reveals = False  # legacy BO1 traces use the original menu order
         self.rng = Random(seed)
         self.players = [
             Player(d.legend, d.champion, list(d.main), list(d.runes)) for d in decks
         ]
         self.fields = [Battlefield(d.battlefields[0] if d.fixed else self.rng.choice(d.battlefields)) for d in decks]
+        self.tree_triggered: set[tuple[int, int]] = set()
         self.units: dict[int, Permanent] = {}
         self.next_id = self.next_rune_id = self.next_spell_id = 1
         self.chain: list[Item] = []
@@ -48,12 +50,16 @@ class Duel:
         self.destination: int | None = None
         self.winner: int | None = None
         self.turn = 0
+        self.turns_taken = [0, 0]
+        self.extra_turns: list[int] = []
+        self.prevent_damage = False
         self.turn_phase = "setup"
         self.events: list[dict] = []
         for p in self.players:
             self.rng.shuffle(p.deck)
             self.rng.shuffle(p.rune_deck)
         self.actor = self.turn_player = 0 if all(d.fixed for d in decks) else self.rng.randrange(2)
+        self.next_regular = 1 - self.turn_player
         for seat, p in enumerate(self.players):
             self.emit("setup", seat, legend=p.legend, champion=p.champion,
                       battlefield=self.fields[seat].name, main=len(p.deck), runes=len(p.rune_deck))
@@ -62,6 +68,12 @@ class Duel:
     def emit(self, kind: str, player: int | None, **data) -> None:
         """Public facts only. Private choices belong in the acting player's menu."""
         self.events.append(dict(turn=self.turn, kind=kind, player=player, **data))
+
+    def reveal_hand(self, seat: int) -> tuple[str, ...]:
+        hand = self.players[seat].hand
+        shown = tuple(sorted(hand) if self.unordered_reveals else hand)
+        self.emit("reveal", seat, cards=shown, zone="hand")
+        return shown
 
     def _phase(self, name: str) -> None:
         self.turn_phase = name
@@ -164,6 +176,8 @@ class Duel:
         self.events.clear()
         self._take(action)
         if self.winner is not None:
+            for index in range(len(self.fields)):
+                self._reveal_hidden(index)
             self.emit("victory", self.winner, points=tuple(p.points for p in self.players))
         elif self.priority is not None:
             self.emit("priority", self.actor, window=self.phase)
@@ -262,17 +276,20 @@ class Duel:
 
     def _start_turn(self) -> None:
         self.turn += 1
+        self.tree_triggered.clear()
         self.actor = seat = self.turn_player
+        self.turns_taken[seat] += 1
         p = self.players[seat]
         self._phase("awaken")
         p.legend_ready = True
         for obj in [*p.gear.values(), *p.runes, *self._friendly(seat)]:
             obj.ready = True
         self._phase("beginning")
-        # Snapshot once. Sprites made in reaction do not expire at this step.
-        items = [Item(seat, u.name, "trigger", u.id) for u in self._friendly(seat)
-                 if u.name == "Sprite"]
-        if self.turn <= 2:
+        # CR 816. Snapshot each Temporary permanent once before scoring.
+        # Its printed triggers and the granted kill trigger are independent.
+        items = [Item(seat, u.name, "trigger", u.id, ref="temporary")
+                 for u in (*self._friendly(seat), *p.gear.values()) if u.temporary]
+        if self.turns_taken[seat] == 1:
             # CR 190.6. A controlled Obelisk's owner can differ from the
             # "that player" instructed to channel on their first turn.
             items.extend(Item(seat if f.controller is None else f.controller,
@@ -294,7 +311,8 @@ class Duel:
             self.triggers.queue(holds, seat)
         elif self.turn_phase == "scoring":
             self._phase("channel")
-            self.channel(seat, 3 if self.turn == 2 else 2)
+            second_first_turn = self.turns_taken[seat] == 1 and self.turn != 1
+            self.channel(seat, 3 if second_first_turn else 2)
         elif self.turn_phase == "channel":
             self._phase("draw")
             self.draw(seat, 1)
@@ -309,7 +327,13 @@ class Duel:
             if self.repeat_expiration:
                 self._expire()
             else:
-                self.turn_player = 1 - seat
+                # CR 735–738. The most recently inserted extra turn goes
+                # first. Extra turns leave the normal turn queue intact.
+                if self.extra_turns:
+                    self.turn_player = self.extra_turns.pop()
+                else:
+                    self.turn_player = self.next_regular
+                    self.next_regular = 1 - self.turn_player
                 self._start_turn()
         else:
             raise AssertionError(self.turn_phase)
@@ -343,6 +367,7 @@ class Duel:
     def _expire(self) -> None:
         self.kill(self._lethals())
         self._heal_all()
+        self.prevent_damage = False
         for u in self.units.values():
             u.modifier = u.assault = 0
             u.stunned = u.gained_ganking = u.moved = False
@@ -378,11 +403,12 @@ class Duel:
             self.draw(seat, 1)
         if not hold:
             items = [Item(seat, u.name, "trigger", u.id)
-                     for u in self._friendly(seat, field) if u.name in ("Kai'Sa, Survivor", "Qiyana, Victorious")]
+                     for u in self._friendly(seat, field) if u.name in (
+                         "Kai'Sa, Survivor", "Qiyana, Victorious", "Sett, Brawler", "Vayne, Hunter")]
             if p.legend == "Sett, The Boss":
                 items.append(Item(seat, p.legend, "trigger"))
             f = self.fields[field]
-            if f.name == "Targon's Peak":
+            if f.name == "Targon's Peak" or f.name in field_effects.CONQUER:
                 items.append(Item(seat, f.name, "trigger", location=field))
             self.triggers.queue(items, self.turn_player)
 
@@ -429,6 +455,14 @@ class Duel:
             if u.name == "Traveling Merchant" or (u.name == "Miss Fortune, Captain" and not u.moved):
                 items.append(Item(u.owner, u.name, "trigger", u.id))
             u.moved = True
+        # CR 144.3, 412.4. A grouped move is one player action. An effect
+        # moving an enemy unit is the action of the effect's controller.
+        destinations = {u.location for u in units if u.location != BASE}
+        if destinations:
+            for bear in self._friendly(1 - self.actor):
+                if bear.name == "Volibear, Imposing":
+                    items.extend(Item(bear.owner, bear.name, "trigger", bear.id, location=field)
+                                 for field in sorted(destinations) if field != bear.location)
         self.triggers.queue(items, self.turn_player)
 
     def relocate(self, unit: Permanent, dest: int) -> None:
@@ -461,11 +495,11 @@ class Duel:
         if name == "Scrapheap":
             self.triggers.queue([Item(seat, name, "trigger")], self.turn_player)
 
-    def recycle(self, seat: int, names: list[str]) -> None:
+    def recycle(self, seat: int, names, *, public=False) -> None:
         cards = list(names)
         self.rng.shuffle(cards)
         self.players[seat].deck[:0] = cards
-        self.emit("recycle", seat, count=len(cards))
+        self.emit("recycle", seat, count=len(cards), **({"cards": tuple(names)} if public else {}))
 
     def contest(self, dest: int, seat: int) -> None:
         if dest != BASE and self.fields[dest].controller != seat:
@@ -565,11 +599,19 @@ class Duel:
     def _lethals(self) -> list[Permanent]:
         return [u for u in self.units.values() if u.damage and u.damage >= rules.might(self, u)]
 
+    def _reveal_hidden(self, index: int) -> None:
+        """CR 422.4. Disclose facedown cards on a zone change or at game end."""
+        field = self.fields[index]
+        if field.hidden:
+            self.emit("reveal", field.controller, field=index,
+                      cards=tuple(name for name, _ in field.hidden))
+
     def _control(self, index: int, owner: int | None) -> None:
         field = self.fields[index]
         old = field.controller
         if old == owner:
             return
+        self._reveal_hidden(index)
         field.controller = owner
         self.emit("control", owner, field=index, previous=old)
         if old is not None:
@@ -816,7 +858,7 @@ class Duel:
             assert p.legend == deck.legend and p.champion in (None, deck.champion)
             assert all(g.owner == seat and g.location == BASE and g.id == uid
                        for uid, g in p.gear.items())
-            cards = [*p.deck, *p.hand, *p.trash, *(g.name for g in p.gear.values()),
+            cards = [*p.deck, *p.hand, *p.trash, *p.banishment, *(g.name for g in p.gear.values()),
                      *(u.name for u in self._friendly(seat) if u.name not in rules.TOKENS)]
             if p.champion:
                 cards.append(p.champion)

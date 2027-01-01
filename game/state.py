@@ -37,6 +37,11 @@ class Permanent:
     stunned: bool = False
     gained_ganking: bool = False
     moved: bool = False
+    temporary: bool = False  # survives expiration, cleared by a non-board zone change
+
+    def __post_init__(self):
+        if self.name == "Sprite":
+            self.temporary = True  # CR 187.2, including reconstructed positions.
 
 
 @dataclass(slots=True)
@@ -57,6 +62,7 @@ class Player:
     points: int = 0
     scored: set[int] = field(default_factory=set)
     confront: bool = False
+    banishment: list[str] = field(default_factory=list)
 
 
 @dataclass(slots=True)

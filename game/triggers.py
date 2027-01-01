@@ -4,7 +4,7 @@ from collections import deque
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from . import abilities
+from . import abilities, field_effects
 from .state import Action, Item
 
 if TYPE_CHECKING:
@@ -12,6 +12,8 @@ if TYPE_CHECKING:
 
 
 def rune_limit(item: Item) -> int:
+    if item.ref == "temporary":
+        return 0
     if item.name == "Sona, Harmonious":
         return 4
     if item.name == "Annie, Dark Child" or (item.name == "Targon's Peak" and item.kind == "delayed"):
@@ -53,6 +55,10 @@ class Triggers:
         elif action.kind == "target":
             self.ordered[0] = abilities.select(game, self.ordered[0], action)
             self.targets_finished = True
+        elif action.kind == "spend_buff":
+            game.units[action.target].buff = False
+            game.emit("spend_buff", game.actor, unit=action.target)
+            self.targets_finished = True
         elif action.kind == "decline":
             self.ordered.popleft()
         elif action.kind == "select_rune":
@@ -78,8 +84,11 @@ class Triggers:
 
         while self.ordered:
             item = self.ordered[0]
-            if item.name in abilities.TARGETED and not self.targets_finished:
-                options = tuple(abilities.targets(game, item))
+            if item.ref != "temporary" and not self.targets_finished and (
+                item.name in abilities.TARGETED or item.name == field_effects.MONASTERY
+            ):
+                options = tuple(field_effects.monastery_cost(game, item)
+                                if item.name == field_effects.MONASTERY else abilities.targets(game, item))
                 if not options:  # CR 403.4. No legal choice for a required trigger.
                     self.ordered.popleft()
                     continue

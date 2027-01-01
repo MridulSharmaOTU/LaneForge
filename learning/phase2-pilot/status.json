@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "registration": "d17a7465820db11987fd06b2bdd48800f3195ced6aa32556ccb5fa12340b67c9",
+  "round": 12,
+  "totals": {
+    "matches": 360,
+    "truncated": 0,
+    "decisions": 153550,
+    "plays": 22369,
+    "moves": 7751,
+    "swaps": 1574,
+    "chose_second": 276,
+    "games": 871,
+    "sweeps": 209,
+    "finished": 360,
+    "choices": 68937
+  },
+  "next_seed": 5000360,
+  "updates": 423,
+  "learn_fields": false,
+  "initial_policy": "policy.npz",
+  "validation": {
+    "round": 12,
+    "matches": 30,
+    "truncated": 0,
+    "decisions": 5733,
+    "pregame": 460,
+    "game": {
+      "brier": 0.1819149028244719,
+      "reference_brier": 0.25,
+      "log_loss": 0.5373543199867927,
+      "calibration": [
+        {
+          "count": 264,
+          "predicted": 0.08891921755716656,
+          "observed": 0.007575757575757576
+        },
+        {
+          "count": 921,
+          "predicted": 0.1509653685066392,
+          "observed": 0.1454940282301846
+        },
+        {
+          "count": 652,
+          "predicted": 0.2457901354124941,
+          "observed": 0.3006134969325153
+        },
+        {
+          "count": 575,
+          "predicted": 0.3497800080154253,
+          "observed": 0.3826086956521739
+        },
+        {
+          "count": 583,
+          "predicted": 0.4503221846158468,
+          "observed": 0.5077186963979416
+        },
+        {
+          "count": 529,
+          "predicted": 0.5527343499863305,
+          "observed": 0.5652173913043478
+        },
+        {
+          "count": 638,
+          "predicted": 0.6513998516861548,
+          "observed": 0.6144200626959248
+        },
+        {
+          "count": 729,
+          "predicted": 0.7537166110772655,
+          "observed": 0.691358024691358
+        },
+        {
+          "count": 721,
+          "predicted": 0.8505363242801449,
+          "observed": 0.897364771151179
+        },
+        {
+          "count": 121,
+          "predicted": 0.9060983771134999,
+          "observed": 1.0
+        }
+      ]
+    },
+    "match": {
+      "brier": 0.164138884106053,
+      "reference_brier": 0.21232339089481947,
+      "log_loss": 0.4924539451672018,
+      "calibration": [
+        {
+          "count": 604,
+          "predicted": 0.07948278754776875,
+          "observed": 0.006622516556291391
+        },
+        {
+          "count": 992,
+          "predicted": 0.14567807954435627,
+          "observed": 0.23487903225806453
+        },
+        {
+          "count": 673,
+          "predicted": 0.2462912021650425,
+          "observed": 0.29420505200594355
+        },
+        {
+          "count": 418,
+          "predicted": 0.3486044296379865,
+          "observed": 0.35167464114832536
+        },
+        {
+          "count": 358,
+          "predicted": 0.4504765829893464,
+          "observed": 0.4441340782122905
+        },
+        {
+          "count": 452,
+          "predicted": 0.5500731596113306,
+          "observed": 0.5176991150442478
+        },
+        {
+          "count": 523,
+          "predicted": 0.6517842756174719,
+          "observed": 0.609942638623327
+        },
+        {
+          "count": 538,
+          "predicted": 0.7514040080144946,
+          "observed": 0.7211895910780669
+        },
+        {
+          "count": 710,
+          "predicted": 0.8543105900287629,
+          "observed": 0.8619718309859155
+        },
+        {
+          "count": 465,
+          "predicted": 0.9225808583280092,
+          "observed": 1.0
+        }
+      ]
+    }
+  },
+  "best": {
+    "round": 12,
+    "match_brier": 0.164138884106053
+  },
+  "loss": 0.5357881784439087,
+  "bce": 0.5403363108634949,
+  "stage": "complete",
+  "saved_round": 12,
+  "updated": "2026-12-30T08:04:35",
+  "device": "cpu",
+  "workers": 2
+}

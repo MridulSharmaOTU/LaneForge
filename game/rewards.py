@@ -69,6 +69,7 @@ class _Setup:
     payments: list[tuple[int, float]]
     double_threat: bool = False
     holds: int = 0
+    begun: bool = False
 
 
 class Ledger:
@@ -134,11 +135,18 @@ class Ledger:
         for e in events:
             kind, s = e["kind"], e["player"]
             if kind == "phase":
-                if self.active != s:
+                if self.active != s or e.get("phase") == "awaken":
                     # Check at handoff, before the opponent can contest a field.
                     for seat, previous in enumerate(self.pending):
                         if previous and previous.turn == e["turn"] - 1:
                             previous.double_threat = self.controllers == [seat, seat]
+                # Time Warp can advance or delay the next turn. Lock in its
+                # actual number once. Older traces can omit Awaken entirely.
+                setup = self.pending[s]
+                if (e.get("phase") == "awaken" and setup and not setup.begun
+                        and e["turn"] > setup.turn):
+                    setup.next_turn = e["turn"]
+                    setup.begun = True
                 self.active = s
                 self._clear_payments()
             elif kind == "priority" and e["window"] == "main":

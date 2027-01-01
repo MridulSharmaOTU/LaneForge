@@ -1,0 +1,76 @@
+{
+  "annie": {
+    "game1": "Zaun Warrens",
+    "first": "The Arena's Greatest",
+    "second": "The Dreaming Tree",
+    "sideboard": {
+      "Draven, Showboat": 2,
+      "Rebuke": 2,
+      "Vayne, Hunter": 1,
+      "Fight or Flight": 1,
+      "Gust": 1,
+      "Fading Memories": 1
+    }
+  },
+  "kaisa": {
+    "game1": "The Candlelit Sanctum",
+    "first": "Reaver's Row",
+    "second": "Zaun Warrens",
+    "sideboard": {
+      "Draven, Showboat": 2,
+      "Smoke Screen": 2,
+      "Kai'Sa, Survivor": 1,
+      "Mega-Mech": 1,
+      "Time Warp": 1,
+      "Unchecked Power": 1
+    }
+  },
+  "masteryi": {
+    "game1": "Sigil of the Storm",
+    "first": "Obelisk of Power",
+    "second": "Aspirant's Climb",
+    "sideboard": {
+      "Clockwork Keeper": 3,
+      "Stalwart Poro": 3,
+      "Sabotage": 2
+    }
+  },
+  "missfortune": {
+    "game1": "Sigil of the Storm",
+    "first": "Obelisk of Power",
+    "second": "Aspirant's Climb",
+    "sideboard": {
+      "Unyielding Spirit": 3,
+      "Rebuke": 2,
+      "Fading Memories": 2,
+      "Volibear, Imposing": 1
+    }
+  },
+  "sett": {
+    "game1": "Monastery of Hirana",
+    "first": "Grove of the God-Willow",
+    "second": "Windswept Hillock",
+    "sideboard": {
+      "Unyielding Spirit": 2,
+      "Salvage": 2,
+      "Cannon Barrage": 1,
+      "Challenge": 1,
+      "Sett, Brawler": 1,
+      "Facebreaker": 1
+    }
+  },
+  "yasuo": {
+    "game1": "Zaun Warrens",
+    "first": "Targon's Peak",
+    "second": "Windswept Hillock",
+    "sideboard": {
+      "Rebuke": 2,
+      "Defy": 1,
+      "Mask of Foresight": 1,
+      "Zhonya's Hourglass": 1,
+      "Gust": 1,
+      "Ride the Wind": 1,
+      "Tideturner": 1
+    }
+  }
+}

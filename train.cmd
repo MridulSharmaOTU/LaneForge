@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
-title LaneForge - Overnight training
-echo LaneForge - Origins self-play
-if "%~1"=="" echo Training defaults to eight hours. Keep this window open.
+title LaneForge - Phase 2
+echo LaneForge - Origins BO3
+if "%~1"=="" echo Training runs until stopped. Press Ctrl+C once to save at the end of a round.
 echo.
 set "LF_RUNTIME=%LOCALAPPDATA%\LaneForge\runtime-v1"
 set "LF_UV=%LF_RUNTIME%\uv.exe"
@@ -26,7 +26,7 @@ if errorlevel 1 goto failed
 :numpy
 "%LF_UV%" pip install --no-config --python "%LF_PY%" --only-binary :all: -r "%~dp0requirements.txt"
 if errorlevel 1 goto failed
-"%LF_PY%" -u -m game.overnight %*
+"%LF_PY%" -u -m game.phase2 %*
 if errorlevel 1 goto failed
 popd
 exit /b 0

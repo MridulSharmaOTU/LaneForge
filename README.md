@@ -1,20 +1,37 @@
-# LaneForge · Origins Duel
+# LaneForge · Origins best of three
 
-LaneForge plays best-of-one Riftbound with six Origins decks. The new [deep learning experiment](LEARNING.md) shares one actor and critic across the decks, using six older deck policies as starting preferences. The two full replay viewers each include **30 complete games**. Each deck starts against each of the other five decks once. For example, **Yasuo vs Master Yi** and **Master Yi vs Yasuo** are different games.
+LaneForge plays Riftbound with the six submitted Origins tournament lists. The [Phase 2 guide](PHASE2.md) covers Windows setup, training, validation, checkpoints and replay review. The [rules guide](RULES.md) covers the match format, card effects and assumptions.
 
-## Train overnight on Windows
+## Start training on Windows 11
 
-Extract the full ZIP and double-click **train.cmd** or open PowerShell in that folder and run the following command.
+Extract the full ZIP to a new local folder. Open PowerShell there and run
 
 ```powershell
 .\train.cmd
 ```
 
-To check the RTX 4070 first, run `.\train.cmd --check-gpu`. The command tests a CUDA training update and exits. Look for **GPU check passed**. Use `.\train.cmd --device cuda` to require CUDA during training.
+Training requires CUDA by default. Run `.\train.cmd --check-gpu` for a disposable training test. The default run starts with the bundled BO1 hold-v2 policy and trains new game and match win estimates. To start from the included 360-match BO3 pilot, use `.\train.cmd --continue-trial` on the first launch. To import your own BO1 checkpoint into a fresh folder, use `.\train.cmd --init "C:\my run\policy.npz"`. Press **Ctrl+C once** to finish a round and save. The next `.\train.cmd` resumes. There is no time limit.
 
-The [overnight launcher](OVERNIGHT.md) installs its private dependencies, starts eight hours of parallel self-play and resumes saved progress on subsequent launches. The resulting games are in `runs\overnight\morning\review.html`. To continue the additional 1,800-game trial with the revised rewards, use `.\train.cmd --continue-trial --device cuda`. Its results are in `runs\hold-trial`.
+## Review BO3 play
 
-## Review the trained model
+Open **LaneForge-BO3-Replays.html** for the pilot's 30 matches. Run `.\review.cmd` to export the latest save to **runs\phase2\review\review.html**. The deck named first starts Game 1. Open **Setup & sideboard** to see the starting decision, previous public cards, battlefield use and exchanges. The bottom player starts the current game. The win estimates refer to the acting player's position before each decision.
+
+## Check the battlefield schedule
+
+Game 1 uses the label in the submitted list. Game 2 uses each deck's preference for its actual play order. Game 3 uses the remaining field. A fresh run with `--learn-fields` lets the policy choose among unused fields. [The registration file](resources/bo3.json) also contains all six sideboards.
+
+| Deck | Game 1 | First | Second |
+|---|---|---|---|
+| Annie | Zaun Warrens | The Arena's Greatest | The Dreaming Tree |
+| Kai'Sa | The Candlelit Sanctum | Reaver's Row | Zaun Warrens |
+| Master Yi | Sigil of the Storm | Obelisk of Power | Aspirant's Climb |
+| Miss Fortune | Sigil of the Storm | Obelisk of Power | Aspirant's Climb |
+| Sett | Monastery of Hirana | Grove of the God-Willow | Windswept Hillock |
+| Yasuo | Zaun Warrens | Targon's Peak | Windswept Hillock |
+
+## Earlier BO1 models and reward experiments
+
+[The timed BO1 launcher](OVERNIGHT.md) remains available as `train-bo1.cmd`. The remaining sections describe the historical single-game experiments.
 
 - Open **LaneForge-Point-Examples.html** to inspect five games under the current scoring rules. Select **Annie · Excess payment · #128** in the first game to see how spending on the seventh point is handled.
 - Open **LaneForge-Results.html** for the matched experiments, performance by deck and alternative plays on the original deals.
@@ -48,11 +65,11 @@ Open **LaneForge-Replays.html** from the download in a current browser. The file
 | [Sett vs Yasuo](examples/replays/sett-vs-yasuo.jsonl) | 187 | Inspect Yasuo’s attack target and Mask of Foresight on the same chain. |
 | [Master Yi vs Miss Fortune](examples/replays/masteryi-vs-missfortune.jsonl) | 268 and 282 | Follow the final-point rule on two copies of Aspirant’s Climb, then a hidden Hourglass. |
 
-## Tournament lists
+## Registered decks and historical BO1 battlefields
 
-Each list has 39 shuffled main cards, one face-up chosen champion, a face-up legend and a separately shuffled 12-rune deck. The three battlefield names are retained in submitted order. Only the first enters these games. Sideboards are excluded. Identical fields occupy different slots, with separate control, hidden cards and scoring. Master Yi vs Miss Fortune has a victory score of 10.
+Each list has 39 shuffled main cards, one face-up chosen champion, a face-up legend and a separately shuffled 12-rune deck. The three battlefield names are retained in submitted order. Only the older BO1 experiments use the first field in file order and omit sideboards. Identical fields occupy different slots, with separate control, hidden cards and scoring. Master Yi vs Miss Fortune has a victory score of 10 when both present Aspirant’s Climb.
 
-| Deck file | Legend | Chosen champion | Battlefield | Runes |
+| Deck file | Legend | Chosen champion | BO1 field | Runes |
 |---|---|---|---|---|
 | [annie](resources/decks/annie.json) | Annie, Dark Child | Annie, Stubborn | The Arena's Greatest | 6 Fury, 6 Chaos |
 | [kaisa](resources/decks/kaisa.json) | Kai'Sa, Daughter of the Void | Kai'Sa, Survivor | Reaver's Row | 6 Fury, 6 Mind |
@@ -108,7 +125,7 @@ python -m game.activity --decks masteryi yasuo --games 10 --seed 5000 --debug
 
 The benchmark writes six JSON checkpoints, training counts, a replay manifest, 30 traces and matched activity reports. The activity command defaults to the shipped per-deck checkpoints. For a single shared policy experiment, use `python -m game.train train --decks sett annie --games 100 --checkpoint runs/shared.json`. Evaluation with one checkpoint uses the same weights in both seats.
 
-## Connect another agent
+## Connect another BO1 agent
 
 ```python
 from random import Random

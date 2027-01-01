@@ -4,13 +4,14 @@ import argparse
 from base64 import b64encode
 from dataclasses import asdict
 import gzip
+from io import BytesIO
 from itertools import permutations
 import json
 from pathlib import Path
 
 from .decks import CARDS, DECK_ALIASES, SUPPORTED
 from .review_data import load_review
-from .review_checks import audit_frames
+from .review_checks import audit_frames, audit_setup
 from .rules import TOKENS
 
 ASSETS = Path(__file__).with_name("review")
@@ -55,30 +56,52 @@ def _landmarks(frames):
 
 def build(paths=DEMO, *, start=0) -> str:
     """Verify and bundle replay data and local assets. No browser network requests."""
-    games = []
-    for path in paths:
-        review = load_review(path)
-        if any(other["id"] == review["id"] for other in games):
-            raise ValueError(f"Duplicate replay: {path}")
-        review["landmarks"] = _landmarks(review["frames"])
-        review["warnings"] = audit_frames(review["frames"])
-        games.append(review)
-    if not games or not 0 <= start < len(games[0]["frames"]):
-        raise ValueError("Select a valid starting decision in the first game")
-    data = {
-        "games": games,
-        "start": start,
-        "cards": {n: asdict(CARDS[n]) for n in sorted(SUPPORTED | TOKENS)},
-    }
-    # Snapshots and legal menus repeat across consecutive decisions. Compress
-    # offline and embed as inert text, including for custom paths containing HTML.
-    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
-    payload = b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii")
+    return build_games((load_review(path) for path in paths), start=start)
+
+
+def build_games(games, *, start=0) -> str:
+    """Package verified games in order, optionally with matching BO3 metadata.
+
+    A full 30-match export can carry 90 games. Stream one game at a time
+    to gzip so callers can free the previous game's private snapshots.
+    """
+    def encode(value):
+        return json.dumps(value, ensure_ascii=False, allow_nan=False,
+                          separators=(",", ":")).encode()
+
+    ids = set()
+    histories = {}
+    buffer = BytesIO()
+    with gzip.GzipFile(fileobj=buffer, mode="wb", compresslevel=6, mtime=0) as stream:
+        stream.write(b'{"games":[')
+        for game in games:
+            if game["id"] in ids:
+                raise ValueError(f"Duplicate replay: {game['id']}")
+            frames = game["frames"]
+            if not ids and not 0 <= start < len(frames):
+                raise ValueError("Select a valid starting decision in the first game")
+            if ids:
+                stream.write(b",")
+            ids.add(game["id"])
+            warnings = audit_frames(frames, mode=488 if game.get("match") else 487)
+            if game.get("match"):
+                history = histories.setdefault(game["match"]["id"], [])
+                issues = audit_setup(game, history)
+                if issues:
+                    warnings.setdefault(0, []).extend(issues)
+                history.append((game["match"], game["winner"]))
+            stream.write(encode(dict(game, landmarks=_landmarks(frames), warnings=warnings)))
+        if not ids:
+            raise ValueError("Select a valid starting decision in the first game")
+        stream.write(b'],"start":' + encode(start) + b',"cards":')
+        stream.write(encode({n: asdict(CARDS[n]) for n in sorted(SUPPORTED | TOKENS)}))
+        stream.write(b"}")
+    payload = b64encode(buffer.getvalue()).decode("ascii")
 
     def resources(name):
         return (ASSETS / name).read_text(encoding="utf-8")
 
-    scripts = "\n".join(resources(f"{part}.js") for part in ("crests", "terrain", "ledger", "review"))
+    scripts = "\n".join(resources(f"{part}.js") for part in ("crests", "terrain", "ledger", "matches", "review"))
     return (resources("page.html").replace("/*CSS*/", resources("style.css"))
             .replace("/*JS*/", scripts).replace("/*DATA*/", payload))
 
