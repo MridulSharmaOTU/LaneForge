@@ -3,3 +3,14 @@ __pycache__/
 .venv/
 .pytest_cache/
 runs/
+# Local Phase 2 exports and personalized Phase 3 reviews
+TrainingMetrics.zip
+training-metrics.zip
+LaneForge-Training-Report.html
+LaneForge-Phase3-Trained-Replays.html
+private-analysis/
+LaneForge-Phase3-Openings.html
+/policy.npz
+/best.npz
+/progress.jsonl
+/status.json

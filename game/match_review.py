@@ -21,8 +21,44 @@ def _frame(env, obs, actor=None, action=None, index=None, legal=()):
                 action=action, actor=actor, index=index, legal=legal, events=env.game.events.copy())
 
 
+def _check_search(search, legal):
+    """Certify the menu and counts, never embed sampled hands or rollout paths.
+
+    As with the evaluator, estimates are reported by the model. Replaying the
+    chosen action checks its legality, not the accuracy of the estimates.
+    """
+    def probability(q):
+        return type(q) in (int, float) and 0 <= q <= 1
+
+    counters = ("simulations", "turns", "max_depth")
+    if (not isinstance(search, dict) or set(search) != {*counters, "actions"}
+            or any(type(search[k]) is not int or search[k] < 1 for k in counters)
+            or not isinstance(search["actions"], list) or len(search["actions"]) != len(legal)):
+        raise ValueError("Invalid search summary")
+    visits = prior = 0
+    for item, action in zip(search["actions"], legal, strict=True):
+        if (not isinstance(item, dict) or set(item) != {"action", "prior", "visits", "value"}
+                or _json(item["action"]) != _json(action)):
+            raise ValueError("Search alternatives do not match the legal menu")
+        count, value = item["visits"], item["value"]
+        if (type(count) is not int or count < 0 or not probability(item["prior"])
+                or (not probability(value) if count else value is not None)):
+            raise ValueError("Invalid visits, match estimate or prior in search results")
+        visits += count
+        prior += item["prior"]
+    if visits != search["simulations"] or abs(prior - 1) > 1e-4:
+        raise ValueError("Inconsistent search totals")
+
+
 def verify(trace):
     """Never trust a stored swap, starter, score, legal index, or position."""
+    analysis = trace.get("analysis")
+    if analysis is not None:
+        keys = ("round", "trained_matches", "simulations", "turns")
+        if (not isinstance(analysis, dict) or set(analysis) != {*keys, "search_mode"}
+                or analysis["search_mode"] != "tree"
+                or any(type(analysis[k]) is not int or analysis[k] < 1 for k in keys)):
+            raise ValueError("Invalid analysis metadata")
     players = trace["players"]
     seed = trace["seed"]
     if type(trace["learn_fields"]) is not bool:
@@ -42,6 +78,10 @@ def verify(trace):
         estimate = row["evaluation"]
         if len(estimate) != 2 or any(type(q) not in (int, float) or not 0 <= q <= 1 for q in estimate):
             raise ValueError("Invalid win estimate")
+        if "search" in row:
+            if obs["phase"] != "play":
+                raise ValueError("Search results require an in-game decision")
+            _check_search(row["search"], a)
         if obs["phase"] == "play":
             if frames is None:
                 order = (m.starter, 1 - m.starter)
@@ -50,6 +90,8 @@ def verify(trace):
                             swaps=[{"in": dict(m.ins[s]), "out": dict(m.outs[s])} for s in (0, 1)],
                             choices=choices, learn_fields=m.learn_fields,
                             seen=obs["prior_seen"], unused=[list(fs) for fs in m.available])
+                if analysis is not None:
+                    meta["analysis"] = analysis
                 choices = []
                 frames = [_frame(m.duel, obs["duel"])]
                 game = dict(id=sha256(f"{uid}/{m.number}".encode()).hexdigest(),
@@ -66,6 +108,8 @@ def verify(trace):
             final = duel.observe() if end else after["duel"]
             frame = _frame(duel, final, actor, a[i], i, a)
             frame["evaluation"] = dict(actor=actor, game=estimate[0], match=estimate[1])
+            if "search" in row:
+                frame["search"] = row["search"]
             frames.append(frame)
             if end:
                 game["winner"] = duel.game.winner

@@ -2,6 +2,17 @@
 
 LaneForge plays Riftbound with the six submitted Origins tournament lists. The [Phase 2 guide](PHASE2.md) covers Windows setup, training, validation, checkpoints and replay review. The [rules guide](RULES.md) covers the match format, card effects and assumptions.
 
+## Phase 3 search on Windows 11
+
+With a trained Phase 2 model, start with [information-set search](PHASE3.md). Extract the ZIP in a separate folder, put `TrainingMetrics.zip` beside `search.cmd` if needed, and open PowerShell there. A local `runs\phase2` takes precedence.
+
+```powershell
+.\search.cmd --status
+.\search.cmd
+```
+
+Use `--run "C:\LaneForge\runs\phase2"` to specify a save folder or `--archive` for a particular training ZIP. Run `.\search.cmd --check-search` for the hidden-card regression. Open **runs\phase3\review.html** and select **Search** or **Compare moves**. The Windows distribution includes six historical pilot examples in **LaneForge-Phase3-Replays.html**. In a personalized distribution, use **LaneForge-Phase3-Trained-Replays.html** for games from the supplied checkpoint. See the [Deep CFR study](CFR.md) for the separate hidden-response experiment.
+
 ## Start training on Windows 11
 
 Extract the full ZIP to a new local folder. Open PowerShell there and run

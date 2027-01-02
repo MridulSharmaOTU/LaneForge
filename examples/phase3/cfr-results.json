@@ -1,0 +1,199 @@
+{
+  "settings": {
+    "iterations": 64,
+    "samples": 64,
+    "seeds": 5,
+    "steps": 32,
+    "tabular_only": false
+  },
+  "equilibrium": {
+    "policy": {
+      "attack_without_answer": 0.125,
+      "attack_with_answer": 1.0,
+      "protect": 0.75,
+      "reply": 1.0
+    },
+    "utility": 0.7375,
+    "exploitability": 0.0
+  },
+  "uniform": {
+    "policy": {
+      "attack_without_answer": 0.5,
+      "attack_with_answer": 0.5,
+      "protect": 0.5,
+      "reply": 0.5
+    },
+    "utility": 0.55625,
+    "exploitability": 0.20625000000000004
+  },
+  "full_tabular": {
+    "policy": {
+      "attack_without_answer": 0.15846583326575633,
+      "attack_with_answer": 0.9997596153846153,
+      "protect": 0.8894815750893368,
+      "reply": 0.9998797787929791
+    },
+    "utility": 0.7355019378974128,
+    "exploitability": 0.005229441617444319
+  },
+  "external_tabular": {
+    "mean_exploitability": 0.007428600041339162,
+    "trials": [
+      {
+        "policy": {
+          "attack_without_answer": 0.26541134556830465,
+          "attack_with_answer": 0.9998064146443449,
+          "protect": 0.7694576151162661,
+          "reply": 0.9998556211498973
+        },
+        "utility": 0.7362916662841616,
+        "exploitability": 0.007573364046167652
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.2913883545660613,
+          "attack_with_answer": 0.9997569090991962,
+          "protect": 0.7703513127726785,
+          "reply": 0.9998973607038123
+        },
+        "utility": 0.7360276487887316,
+        "exploitability": 0.008893829683000176
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.30554128994877666,
+          "attack_with_answer": 0.9998137747120958,
+          "protect": 0.8255338654484982,
+          "reply": 0.9998396641693147
+        },
+        "utility": 0.731922100944424,
+        "exploitability": 0.010984069402756813
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.24417250268204482,
+          "attack_with_answer": 0.9997406718125514,
+          "protect": 0.7914541513509854,
+          "reply": 0.9999069738596545
+        },
+        "utility": 0.7354027381657593,
+        "exploitability": 0.0070612868042905785
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.11733724531838637,
+          "attack_with_answer": 0.9997729636302383,
+          "protect": 0.8078792645109713,
+          "reply": 0.9999435825105782
+        },
+        "utility": 0.7375796183549953,
+        "exploitability": 0.0026304502704805888
+      }
+    ]
+  },
+  "deep_cfr": {
+    "mean_exploitability": 0.025271502462381846,
+    "trials": [
+      {
+        "policy": {
+          "attack_without_answer": 0.20877878367900848,
+          "attack_with_answer": 0.9326974153518677,
+          "protect": 0.9120440483093262,
+          "reply": 0.9944392442703247
+        },
+        "utility": 0.7066810937793894,
+        "exploitability": 0.02118495576681273,
+        "empirical": {
+          "policy": {
+            "attack_without_answer": 0.20945440689906716,
+            "attack_with_answer": 0.9339260117722407,
+            "protect": 0.9112526507792921,
+            "reply": 0.9901501402408843
+          },
+          "utility": 0.7054477074806313,
+          "exploitability": 0.021886768608596507
+        }
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.14913222193717957,
+          "attack_with_answer": 0.9102829694747925,
+          "protect": 0.9163509011268616,
+          "reply": 0.937611997127533
+        },
+        "utility": 0.6814504008465877,
+        "exploitability": 0.03384377968267083,
+        "empirical": {
+          "policy": {
+            "attack_without_answer": 0.14842077950503976,
+            "attack_with_answer": 0.9103510309516122,
+            "protect": 0.9159826349789605,
+            "reply": 0.9376266905924966
+          },
+          "utility": 0.6815395527601081,
+          "exploitability": 0.0337850359008654
+        }
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.24101054668426514,
+          "attack_with_answer": 0.9694942235946655,
+          "protect": 0.8494696617126465,
+          "reply": 0.951231062412262
+        },
+        "utility": 0.7043629920758616,
+        "exploitability": 0.024264050486449085,
+        "empirical": {
+          "policy": {
+            "attack_without_answer": 0.24128009808146916,
+            "attack_with_answer": 0.9694113008046967,
+            "protect": 0.8492753173396232,
+            "reply": 0.9509301112656467
+          },
+          "utility": 0.7042273879522207,
+          "exploitability": 0.024351913747112153
+        }
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.13165777921676636,
+          "attack_with_answer": 0.9008755683898926,
+          "protect": 0.9721213579177856,
+          "reply": 0.9446977376937866
+        },
+        "utility": 0.6805588990450246,
+        "exploitability": 0.034442301262932074,
+        "empirical": {
+          "policy": {
+            "attack_without_answer": 0.13044676030400545,
+            "attack_with_answer": 0.9013191851109694,
+            "protect": 0.9709044151727644,
+            "reply": 0.9447049425167587
+          },
+          "utility": 0.6808492010484833,
+          "exploitability": 0.034277752634178094
+        }
+      },
+      {
+        "policy": {
+          "attack_without_answer": 0.12916350364685059,
+          "attack_with_answer": 0.9549574851989746,
+          "protect": 0.7538614273071289,
+          "reply": 0.979357898235321
+        },
+        "utility": 0.7155958597938903,
+        "exploitability": 0.012622425113044511,
+        "empirical": {
+          "policy": {
+            "attack_without_answer": 0.1289847418545401,
+            "attack_with_answer": 0.9546323388863566,
+            "protect": 0.7536553738840117,
+            "reply": 0.9793359717229086
+          },
+          "utility": 0.715484137230785,
+          "exploitability": 0.0126684358048339
+        }
+      }
+    ]
+  }
+}

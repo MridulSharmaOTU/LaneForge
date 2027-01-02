@@ -1,0 +1,97 @@
+{
+  "round": 12,
+  "match": 1,
+  "game": 1,
+  "decision": 3,
+  "player": "annie",
+  "index": 2,
+  "balanced": true,
+  "seed": 17,
+  "budget": {
+    "simulations": 384,
+    "turns": 4,
+    "steps": 160,
+    "exploration": 1.25,
+    "noise": 0.08
+  },
+  "search": {
+    "simulations": 384,
+    "turns": 4,
+    "max_depth": 61,
+    "actions": [
+      {
+        "action": {
+          "kind": "end"
+        },
+        "visits": 128,
+        "value": 0.1510415344746434,
+        "prior": 0.002736226189881563
+      },
+      {
+        "action": {
+          "kind": "play",
+          "card": "Pouty Poro",
+          "source": "hand",
+          "accelerate": false,
+          "cost": {
+            "energy": 2,
+            "domain": "Fury",
+            "power": 0,
+            "any_power": 0
+          },
+          "destination": -1
+        },
+        "visits": 128,
+        "value": 0.17023701107973466,
+        "prior": 0.14498308300971985
+      },
+      {
+        "action": {
+          "kind": "play",
+          "card": "Traveling Merchant",
+          "source": "hand",
+          "accelerate": false,
+          "cost": {
+            "energy": 2,
+            "domain": "Chaos",
+            "power": 0,
+            "any_power": 0
+          },
+          "destination": -1
+        },
+        "visits": 128,
+        "value": 0.17197269573807716,
+        "prior": 0.8522807359695435
+      }
+    ]
+  },
+  "stats": {
+    "end": 1536,
+    "steps": 14011,
+    "furthest_turn": 4,
+    "expanded": 384,
+    "select_rune": 1111,
+    "pass": 7260,
+    "event_draw": 2582,
+    "play": 2012,
+    "move": 563,
+    "event_showdown": 889,
+    "event_control": 975,
+    "event_score": 894,
+    "discard": 559,
+    "horizons": 384,
+    "recycle": 235,
+    "enemy_responses": 150,
+    "responses": 64,
+    "revisited": 557,
+    "finish_targets": 156,
+    "assign": 292,
+    "event_combat_result": 181,
+    "keep": 108,
+    "order": 106,
+    "commit": 8,
+    "join": 11,
+    "aim": 34,
+    "hide": 20
+  }
+}

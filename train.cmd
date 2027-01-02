@@ -1,10 +1,16 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
+if "%LF_SEARCH%"=="1" (
+  title LaneForge - Phase 3
+  echo LaneForge - Origins information-set search
+  goto runtime
+)
 title LaneForge - Phase 2
 echo LaneForge - Origins BO3
 if "%~1"=="" echo Training runs until stopped. Press Ctrl+C once to save at the end of a round.
 echo.
+:runtime
 set "LF_RUNTIME=%LOCALAPPDATA%\LaneForge\runtime-v1"
 set "LF_UV=%LF_RUNTIME%\uv.exe"
 set "LF_PY=%LF_RUNTIME%\env\Scripts\python.exe"
@@ -26,8 +32,14 @@ if errorlevel 1 goto failed
 :numpy
 "%LF_UV%" pip install --no-config --python "%LF_PY%" --only-binary :all: -r "%~dp0requirements.txt"
 if errorlevel 1 goto failed
+if "%LF_SEARCH%"=="1" goto search
 "%LF_PY%" -u -m game.phase2 %*
 if errorlevel 1 goto failed
+goto finish
+:search
+"%LF_PY%" -u -m game.phase3 %*
+if errorlevel 1 goto failed
+:finish
 popd
 exit /b 0
 
@@ -47,8 +59,15 @@ exit /b %errorlevel%
 
 :failed
 echo.
+if "%LF_SEARCH%"=="1" goto searchfailed
 echo LaneForge stopped. Check the message above. You can run train.cmd again to resume.
 echo For a GPU diagnostic use train.cmd --check-gpu. To train on CPU use train.cmd --device cpu.
+popd
+if "%~1"=="" pause
+exit /b 1
+
+:searchfailed
+echo Search stopped. Check the message above. Phase 2 training files are unchanged.
 popd
 if "%~1"=="" pause
 exit /b 1

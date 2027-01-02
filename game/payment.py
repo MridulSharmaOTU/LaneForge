@@ -142,7 +142,7 @@ def _recycle(player: Player, rune: Rune) -> None:
     player.rune_deck.insert(0, f"{rune.domain} Rune")
 
 
-def _pay_power(player: Player, domains: tuple[str, ...], cost: Cost) -> None:
+def _pay_power(player: Player, domains: tuple[str, ...], cost: Cost, recycled) -> None:
     """Pay one Power, reserving universal Power until other floated domains run out."""
     if cost.spell and player.power[_SPELL]:
         player.power[_SPELL] -= 1
@@ -167,17 +167,19 @@ def _pay_power(player: Player, domains: tuple[str, ...], cost: Cost) -> None:
         # Exhaust before recycling only when this payment still needs Energy.
         rune.ready = False
         player.energy += 1
+    if recycled is not None:
+        recycled.append(rune.domain + " Rune")
     _recycle(player, rune)
 
 
-def pay(player: Player, cost: Cost) -> None:
+def pay(player: Player, cost: Cost, *, recycled=None) -> None:
     """Pay atomically on legal inputs, preferring floated resources and renewable sources."""
     if not can_pay(player, cost):
         raise ValueError(f"Cannot pay {cost}")
     for _ in range(cost.power):
-        _pay_power(player, _DOMAINS[cost.domain], cost)
+        _pay_power(player, _DOMAINS[cost.domain], cost, recycled)
     for _ in range(cost.any_power):
-        _pay_power(player, (), cost)
+        _pay_power(player, (), cost, recycled)
     if player.energy < cost.energy:
         for gear in player.gear.values():
             if gear.ready and gear.name == _CONDUIT:

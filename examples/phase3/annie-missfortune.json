@@ -1,0 +1,98 @@
+{
+  "round": 12,
+  "match": 2,
+  "game": 1,
+  "decision": 3,
+  "player": "annie",
+  "index": 1,
+  "balanced": true,
+  "seed": 17,
+  "budget": {
+    "simulations": 384,
+    "turns": 4,
+    "steps": 160,
+    "exploration": 1.25,
+    "noise": 0.08
+  },
+  "search": {
+    "simulations": 384,
+    "turns": 4,
+    "max_depth": 56,
+    "actions": [
+      {
+        "action": {
+          "kind": "end"
+        },
+        "visits": 128,
+        "value": 0.4006187827762915,
+        "prior": 0.0030241950880736113
+      },
+      {
+        "action": {
+          "kind": "play",
+          "card": "Pouty Poro",
+          "source": "hand",
+          "accelerate": false,
+          "cost": {
+            "energy": 2,
+            "domain": "Fury",
+            "power": 0,
+            "any_power": 0
+          },
+          "destination": -1
+        },
+        "visits": 128,
+        "value": 0.48540773915010504,
+        "prior": 0.15856702625751495
+      },
+      {
+        "action": {
+          "kind": "play",
+          "card": "Traveling Merchant",
+          "source": "hand",
+          "accelerate": false,
+          "cost": {
+            "energy": 2,
+            "domain": "Chaos",
+            "power": 0,
+            "any_power": 0
+          },
+          "destination": -1
+        },
+        "visits": 128,
+        "value": 0.48167593506514095,
+        "prior": 0.8384087085723877
+      }
+    ]
+  },
+  "stats": {
+    "end": 1536,
+    "steps": 12930,
+    "furthest_turn": 4,
+    "expanded": 384,
+    "select_rune": 1126,
+    "pass": 6714,
+    "event_draw": 1975,
+    "play": 1871,
+    "keep": 241,
+    "horizons": 384,
+    "move": 277,
+    "responses": 67,
+    "enemy_responses": 204,
+    "discard": 435,
+    "activate": 213,
+    "event_showdown": 605,
+    "revisited": 561,
+    "event_control": 529,
+    "event_score": 736,
+    "finish_targets": 137,
+    "target": 43,
+    "assign": 58,
+    "event_combat_result": 37,
+    "recycle_rune": 147,
+    "pay": 89,
+    "hide": 24,
+    "decline": 1,
+    "recycle": 18
+  }
+}

@@ -25,6 +25,7 @@ const glyphs = {
   filter:'M3 6H21M6 12h12M10 18h4', time:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 3',
   jump:'M4 18V8h15M14 3l5 5-5 5', download:'M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5',
   star:'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z',
+  tree:'M5 3v18M5 7h7l6-4m-6 4 6 4M5 17h13',
   reverse:'M3 7h18l-5-5M21 17H3l5 5',
 };
 function icon(name,size=18,fill=false){
@@ -32,7 +33,7 @@ function icon(name,size=18,fill=false){
 }
 let gameNo=0, step=start, tab='log', filter='all', rate=1, timer=null, toastTimer;
 let showingBefore=false, shown;
-let game, frames, cur, prev, state, names, last, turns, notes = {}, memoryOnly=false;
+let game, frames, cur, prev, state, names, last, turns, searched, notes = {}, memoryOnly=false;
 const speeds=[.5,1,1.5,2,4];
 const short = n=>n.split(',')[0];
 const formatName = s=>s==null?'—':names[s];
@@ -75,6 +76,7 @@ function notice(t){
 }
 function selectGame(i,n){
   gameNo=i;game=games[i];frames=game.frames;last=frames.length-1;
+  searched=frames.flatMap((f,j)=>f.search?[j]:[]);
   turns=frames.flatMap((f,j)=>!j||frames[j-1].turn!==f.turn?[j]:[]);
   names=frames[0].state.players.map(p=>short(p.legend));
   filter='all';tab='log';$('position').max=last;
@@ -237,6 +239,7 @@ function toggle(){
 function transition(f,kind){return f.events.some(e=>e.kind===kind)}
 function passesFilter(f){
   if(filter==='all')return true;
+  if(filter==='searched')return Boolean(f.search);
   if(filter==='skips')return f.action?.kind!=='pass'||f.events.some(e=>!['pass','priority','focus'].includes(e.kind));
   if(filter==='combat')return f.events.some(e=>['showdown','promote','assign','combat_damage','combat_result','showdown_result'].includes(e.kind));
   if(filter==='score')return f.events.some(e=>['score','bonus_point','burn_out'].includes(e.kind));
@@ -267,6 +270,7 @@ function logEntry(f,n){
     <span class="eventico">${icon(actionGlyph(f),16)}</span>
     <span class="action"><span class="who">${f.actor==null?'Setup':esc(names[f.actor])}</span>
     <span class="what">${esc(title)}</span>
+    ${f.search?`<span class="searchBadge">${icon('tree',13)} ${countPaths(f.search)}</span>`:''}
     ${msg&&msg!==title?`<small>${esc(msg)}</small>`:''}
     ${isNow?`<span class="inspectlink">Inspect decision ${icon('right',12)}</span>`:''}</span>
   </button>`;
@@ -286,6 +290,7 @@ function renderPane(){
       rows+=logEntry(f,n);
     });
     const choices={all:'All decisions',skips:'Hide simple passes',combat:'Showdowns & damage',score:'Scoring',plays:'Cards & abilities',trigger:'Triggers'};
+    if(searched.length)choices.searched='Searched moves';
     $('pane').innerHTML=`<div class="logtools">
       <label>${icon('filter',15)}<select id="filter" aria-label="Filter action log">${Object.entries(choices).map(([v,t])=>`<option value="${v}" ${filter===v?'selected':''}>${t}</option>`).join('')}</select></label>
       <button class="seed" data-cmd="games">Seed ${esc(game.seed)}</button></div>
@@ -337,6 +342,7 @@ function inspect(){
   return `<div class="inspecthead"><span class="cap">Decision ${step} · ${cur.actor==null?'Setup':label(cur.actor)}</span>
     <h3>${esc(chosen)}</h3><small>${code}</small></div>
     ${cur.evaluation?`<div class="evalbox">${label(cur.evaluation.actor)} · Win estimates before #${step}<div>${estimateText(cur.evaluation)}</div><small>${estimateNote}</small></div>`:''}
+    ${cur.search?`<button class="item compare" data-cmd="compare" aria-haspopup="dialog">${icon('tree',16)} Compare moves · ${countPaths(cur.search)} ${icon('right',14)}</button>`:''}
     ${game.match&&!step?`<button class="item" data-cmd="prep">View setup &amp; sideboard ${icon('right',14)}</button>`:''}
     ${a?.card?cardLink(a.card):''}
     ${step?`<div class="beforeafter"><button aria-pressed="${showingBefore}" data-cmd="before">Before</button><button aria-pressed="${!showingBefore}" data-cmd="after">After</button><button data-cmd="flag">${icon('flag',14)} ${typeof notes[hereKey()]==='string'?'Edit flag':'Flag'}</button></div>`:''}
@@ -492,7 +498,7 @@ function download(){
   const flags=listNotes().map(({g,n,f,note})=>{
     const before=g.frames[n-1];
     return {match:pair(g),seed:g.seed,decks:g.decks,traceId:g.id,decision:n,turn:f.turn,note,
-      matchContext:g.match,evaluation:f.evaluation,
+      matchContext:g.match,evaluation:f.evaluation,search:f.search,
       description:describeAction(f.action,f,before||f),references:references(g,f,before||f),warnings:g.warnings[n]||[],actor:f.actor,action:f.action,
       legalChoices:f.legal,choiceIndex:f.index,events:f.events,before:before?.state??null,after:f.state,nextPlayer:f.player,
       indices:g.frames.slice(1,n+1).map(x=>x.index)};
@@ -509,6 +515,8 @@ function help(){
     <p>The match score updates at each result. Game buttons switch between games in this match. Game 3 appears after Game 2 if the score is tied. Use <b>Setup &amp; sideboard</b> to see who chose the starter, which cards changed, what was revealed earlier and which fields were available. You can jump straight to the final game there.</p>
     <p>${estimateNote} The model uses the information available to that player. An estimate can be wrong.</p>`:''}
     <div class="endrow">${toStep(0,icon('first')+' Go to setup','gold')}</div>
+    ${searched.length?`<h4>Search comparisons</h4>
+    <p>Use <b>Search</b> to jump to a decision or filter the action log by <b>Searched moves</b>. <b>Compare moves</b> shows each legal option and the search estimates from the acting player's perspective. ${sampleNote}</p>`:''}
     <h4>Reading the board</h4>
     <p>Each side’s color identifies its units. The number on a unit is current Might. Solid runes are ready. Outlines indicate exhausted runes. ${icon('ready',14)} means ready and ${icon('used',14)} means exhausted. The crossed swords on a combat row show total unstunned Might. Gold outlines mark activity in the selected decision.</p>
     <p>Select a unit, battlefield or legend for details. Open Hand, Deck, Trash or Runes to see either player's zones. Decks appear in draw order. Both hands and hidden cards are available only for offline review.</p>
@@ -520,7 +528,7 @@ function help(){
 }
 const commands={
   before:()=>{stop();showingBefore=true;render()},after:()=>go(step),
-  checks,help,games:gameList,prep:matchSetup,flagSetup:()=>{go(0);flag()},
+  checks,help,compare:compareMoves,searchList,games:gameList,prep:matchSetup,flagSetup:()=>{go(0);flag()},
   flag,flags,export:download,turns:turnList,moments,play:toggle,home:()=>go(0),
   close:()=>$('pop').close(),next:()=>go(step+1),prev:()=>go(step-1),nextturn:()=>go(adjacentTurn(1)),
   prevturn:()=>go(adjacentTurn(-1)),speed:()=>{const on=!!timer;stop();rate=speeds[(speeds.indexOf(rate)+1)%speeds.length];if(on)toggle();transport()},
@@ -533,6 +541,7 @@ document.addEventListener('click',e=>{
   if(!b||b.disabled)return;
   const d=b.dataset;
   if(d.cmd)commands[d.cmd]();
+  else if(d.search!=null){go(+d.search);compareMoves()}
   else if(d.starter!=null){
     gameList(+d.starter);
     document.querySelector('#starters [aria-pressed=true]').focus({preventScroll:true});

@@ -1,3 +1,64 @@
+LaneForge  |  Personal Phase 3 review
+This distribution contains your original TrainingMetrics.zip and private
+reports. Keep it private. The separate GitHub patch excludes these files.
+
+Open the HTML files in a browser. No software setup is needed to view them.
+  LaneForge-Training-Report.html       Validation trends and 300 paired deals
+  LaneForge-Phase3-Openings.html       Annie's choice against Kai'Sa and MF
+  LaneForge-Phase3-Trained-Replays.html    Six verified BO3s at 12 paths
+The similarly named Phase3-Replays.html without "Trained" is an old pilot.
+The review matches are separate from the 600-match checkpoint comparison.
+
+To run search, open PowerShell in the extracted folder and enter
+
+    .\search.cmd
+
+Check that the startup message identifies round 251,925 with 7,557,750
+completed matches. This runs two fresh reviews at 128 paths per decision.
+The output is runs\phase3\review.html. A match may take tens of minutes.
+Use --seed 18 to change the deals, or --simulations 12 for a faster preview.
+
+Reproduce the opening studies (use --match 2 for Miss Fortune)
+    .\search.cmd --analyze examples\phase3\openings.jsonl --match 1 --decision 3 --simulations 384 --turns 4 --repeats 6
+Revisit a decision from the trained replays (change the three numbers)
+    .\search.cmd --analyze private-analysis\matches.jsonl --match 1 --game 1 --decision 1 --simulations 384 --repeats 6
+Run the synthetic hidden-card test
+    .\search.cmd --check-search
+Reproduce the 300 paired trials with both evaluators
+    .\search.cmd --against-best --matches 300 --seed 771 --compare-values
+Read the supplied head-to-head results together with validation history
+    .\search.cmd --report --comparison private-analysis\checkpoints.json
+
+Search reads policy.npz from the archive unless you supply a different
+model or create a local runs\phase2 folder. Use --archive TrainingMetrics.zip
+to explicitly select this snapshot. To continue GPU training, use your
+original Phase 2 installation and keep its saved files. The search command
+uses CPU workers. This distribution has been checked on Linux and has not
+been executed on Windows or an RTX 4070 here.
+
+
+LaneForge  |  Phase 3  |  Windows 11
+
+Extract to a NEW folder. Open PowerShell there. If TrainingMetrics.zip is
+beside this file, or your save is in runs\phase2, use
+
+   .\search.cmd --status
+   .\search.cmd
+
+A local run takes priority. To choose an existing folder directly use
+
+   .\search.cmd --run "C:\LaneForge\runs\phase2"
+
+Search uses a frozen copy and leaves training files untouched. The default
+128 paths per choice can take tens of minutes per match. Use --simulations 12
+for a quick review. Open runs\phase3\review.html when verification finishes.
+Choose Search or Compare moves. Read PHASE3.md for replay analysis,
+training trends, hidden-information checks and paired tests.
+
+If supplied, open LaneForge-Phase3-Trained-Replays.html for trained examples
+and LaneForge-Training-Report.html for validation and checkpoint results.
+LaneForge-Phase3-Replays.html contains historical pilot examples.
+
 LaneForge  |  Origins BO3  |  Windows 11, 64-bit
 
 1. Extract the entire ZIP into a writable folder separate from older runs.

@@ -222,11 +222,13 @@ def _payment(game: "Duel", action: Action) -> None:
     legend = p.legend_ready
     ready_gear = [g for g in p.gear.values() if g.ready]
     cost = action.cost
-    pay(p, cost)
+    ordered = []
+    pay(p, cost, recycled=ordered)
     remaining = {id(r) for r in p.runes}
     game.emit("payment", game.actor, energy=cost.energy, power=cost.power,
               domain=cost.domain if cost.power else "", any_power=cost.any_power,
               exhausted=tuple(r.uid for r, ready in before if ready and not r.ready),
+              recycled_order=tuple(ordered),
               recycled=tuple(r.uid for r, _ in before if id(r) not in remaining),
               legend=legend and not p.legend_ready,
               gear=tuple(g.id for g in ready_gear if not g.ready))
